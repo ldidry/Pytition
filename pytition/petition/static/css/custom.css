@@ -1,0 +1,13 @@
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+}
+
+.navbar-brand img {
+    padding: 0.25rem 0.25rem 0.25rem 0;
+}
+
+.navbar-brand span {
+    font-size: 32px;
+}
