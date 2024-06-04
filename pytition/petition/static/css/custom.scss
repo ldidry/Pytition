@@ -1,0 +1,176 @@
+nav.navbar {
+    background: #fff;
+  
+    button.navbar-toggler.navbar-toggler-right {
+      margin-right: 3rem;
+    }
+  }
+  
+  .text-primary {
+    color: #fbf5ff !important;
+  }
+  
+  .btn-primary {
+    background-color: #725794;
+    border-color: #725794;
+    color: #fff;
+  
+    &:hover,
+    &:active {
+      color: #fff;
+      background-color: #5f497c;
+      border-color: #594474;
+    }
+  
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(135, 112, 164, 0.5);
+    }
+  }
+  
+  .btn-outline-primary {
+    color: #725794;
+    border-color: #725794;
+  
+    &:hover {
+      color: #fff;
+      background-color: #725794;
+      border-color: #725794;
+    }
+  }
+  
+  .btn-success {
+    color: #fff;
+    background-color: #338650;
+    border-color: #338650;
+  
+    &:hover {
+      background-color: #286a3f;
+      border-color: #25613a;
+    }
+  
+    &:active {
+      background-color: #25613a;
+      border-color: #215834;
+    }
+  
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(82, 152, 106, 0.5);
+    }
+  }
+  
+  .btn-warning {
+    color: #fff;
+    background-color: #cc4e13;
+    border-color: #cc4e13;
+  
+    &:hover {
+      background-color: #a94110;
+      border-color: #9d3c0f;
+    }
+  
+    &:active {
+      background-color: #9d3c0f;
+      border-color: #92380e;
+    }
+  
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(212, 105, 54, 0.5);
+    }
+  }
+  
+  .btn-outline-warning {
+    color: #cc4e13;
+    border-color: #cc4e13;
+  
+    &:hover,
+    &:active {
+      color: #fff;
+      background-color: #cc4e13;
+      border-color: #cc4e13;
+    }
+  
+    &:focus {
+      box-shadow: 0 0 0 0.2rem rgba(204, 78, 19, 0.5);
+    }
+  }
+  
+  // Email button
+  .rrssb-buttons li.rrssb-email a {
+    background-color: #725794;
+  
+    &:hover {
+      background-color: #5f497c;
+    }
+  }
+  
+  // Progress arrow
+  .sw-theme-arrows > ul.step-anchor > li {
+    &.done > a {
+      border-color: #8feba4 !important;
+      background: #8feba4 !important;
+      color: #000 !important;
+  
+      &::after {
+        border-left: 30px solid #8feba4;
+      }
+    }
+  
+    &.active > a {
+      background-color: #338650 !important;
+      border-collapse: #338650 !important;
+  
+      &::after {
+        border-left: 30px solid #338650 !important;
+      }
+    }
+  }
+  
+  // Hide newsletter form
+  #list-tab
+    .list-group-item.list-group-item-info.list-group-item-action[href="#newsletter_form"] {
+    display: none;
+  }
+  
+  // Hide registration button to newsletter
+  #show-sympa-mass-subscribe {
+    display: none;
+  }
+  
+  // Hide column in signatures list
+  #signatureForm {
+    thead tr th:nth-child(7) {
+      display: none;
+    }
+  
+    tbody tr td:nth-child(7) {
+      display: none;
+    }
+  }
+  
+  // Fix footer text color
+  .footer-links {
+    color: #fff;
+  }
+  
+  .footer-text {
+    color: #edf1f7;
+  }
+  
+  // Increase signature text a bit
+  #form-sticky #reassurance {
+    font-size: 0.85rem;
+  }
+  
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: 0;
+    & img {
+      padding: 0.25rem 0.25rem 0.25rem 0;
+    }
+  
+    & span {
+      font-size: 32px;
+    }
+  }
+  
