@@ -6,19 +6,17 @@
 
 {% block extracss %}<link href="{% static "css/home.css" %}" rel="stylesheet">{% endblock extracss %}
 {% block main_content %}
-<section class="jumbotron text-center">
-  <div class="container">
-    <h1 class="jumbotron-heading">{% trans "Welcome to Pytition"%}</h1>
-    <p class="lead text-muted">{% trans "Make things change!" %}</p>
-    {% if settings.SHOW_DEMO_TEXT %}
-      {% include 'petition/demo_text.html' %}
-    {% endif %}
-    {% if user.is_authenticated or settings.ALLOW_REGISTER %}
-      <p><a href="{% url 'user_petition_wizard' %}" class="btn btn-primary">{% trans "Create a petition" %}</a></p>
-    {% endif %}
-  </div>
+<section class="jumbotron text-center container">
+  <h1 class="jumbotron-heading">{% trans "Welcome to Pytition"%}</h1>
+  <p class="lead text-muted">{% trans "Make things change!" %}</p>
+  {% if settings.SHOW_DEMO_TEXT %}
+    {% include 'petition/demo_text.html' %}
+  {% endif %}
+  {% if user.is_authenticated or settings.ALLOW_REGISTER %}
+    <p><a href="{% url 'user_petition_wizard' %}" class="btn btn-primary">{% trans "Create a petition" %}</a></p>
+  {% endif %}
 </section>
-<section id="petition-list-id" class="petition-list bg-light">
+<section id="petition-list-id" class="petition-list bg-light container">
   <div class="text-center container">
     <h2>{% trans "View latest petitions" %}</h2>
     <div class="d-flex justify-content-end">
