@@ -279,7 +279,7 @@ a.navbar-brand {
 
 .petition-wrapper {
   align-items: flex-start;
-  overflow: inherit;
+  overflow: inherit !important;
 
   #petition {
     position: sticky;
