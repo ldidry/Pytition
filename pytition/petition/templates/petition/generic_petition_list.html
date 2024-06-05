@@ -1,5 +1,6 @@
 {% load static %}
 {% load i18n %}
+{% load petition_extras %}
 <div class="row petition-list-row">
   {% for petition in petitions %}
     <div class="petition-card">
@@ -41,6 +42,7 @@
           </span>
         </div>
       </div>
+    </div>
     </div>
   {% empty %}
     <i>

@@ -283,6 +283,8 @@ a.navbar-brand {
     width: 260px;
     height: 236px;
     display: block; }
+    .petition-list-row .petition-card .sb-preview-img .img-thumbnail {
+      padding: 0; }
     @media (max-width: 768px) {
       .petition-list-row .petition-card .sb-preview-img {
         width: 100%; } }
@@ -292,7 +294,8 @@ a.navbar-brand {
     flex-direction: column;
     text-align: start;
     overflow: hidden;
-    min-width: 0; }
+    min-width: 0;
+    padding: 0; }
   .petition-list-row .petition-card .card-title {
     padding: 1rem;
     margin-bottom: 0;

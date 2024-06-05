@@ -421,6 +421,9 @@ a.navbar-brand {
       width: 260px;
       height: 236px;
       display: block;
+      .img-thumbnail {
+        padding: 0;
+      }
 
       @media (max-width: 768px) {
         width: 100%;
@@ -434,6 +437,7 @@ a.navbar-brand {
       text-align: start;
       overflow: hidden;
       min-width: 0;
+      padding: 0;
     }
 
     .card-title {
