@@ -405,6 +405,8 @@ a.navbar-brand {
 }
 
 .petition-list-row {
+  gap: 1.5rem;
+
   .petition-card {
     flex-direction: row-reverse;
     display: flex;
@@ -412,6 +414,7 @@ a.navbar-brand {
     border-radius: 5px;
     align-items: stretch;
     justify-content: stretch;
+    flex: 1;
 
     @media (max-width: 768px) {
       flex-direction: column;
@@ -421,6 +424,7 @@ a.navbar-brand {
       width: 260px;
       height: 236px;
       display: block;
+
       .img-thumbnail {
         padding: 0;
       }
@@ -435,7 +439,6 @@ a.navbar-brand {
       flex: 1;
       flex-direction: column;
       text-align: start;
-      overflow: hidden;
       min-width: 0;
       padding: 0;
     }
@@ -447,15 +450,17 @@ a.navbar-brand {
     }
 
     .card-desc {
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
       padding: 1rem;
-      flex: 1;
-      word-wrap: break-word;
       padding-top: 0.75rem;
-      min-width: 0;
+      flex: 1;
+
+      span {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        word-wrap: break-word;
+      }
     }
 
     .card-footer {

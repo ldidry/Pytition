@@ -19,7 +19,9 @@
         </h4>
 
         <div class="card-desc">
-          {{ petition.text|html_sanitize|safe|truncatewords:"200" }}
+          <span>
+            {{ petition.text|striptags|truncatewords:"200" }}
+          </span>
         </div>
         <div class="card-footer">
           {% with owner=petition.owner %}
@@ -42,7 +44,6 @@
           </span>
         </div>
       </div>
-    </div>
     </div>
   {% empty %}
     <i>

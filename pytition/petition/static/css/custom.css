@@ -269,47 +269,49 @@ a.navbar-brand {
           text-align: end;
           color: #677490; }
 
-.petition-list-row .petition-card {
-  flex-direction: row-reverse;
-  display: flex;
-  border: 1px solid black;
-  border-radius: 5px;
-  align-items: stretch;
-  justify-content: stretch; }
-  @media (max-width: 768px) {
-    .petition-list-row .petition-card {
-      flex-direction: column; } }
-  .petition-list-row .petition-card .sb-preview-img {
-    width: 260px;
-    height: 236px;
-    display: block; }
-    .petition-list-row .petition-card .sb-preview-img .img-thumbnail {
-      padding: 0; }
+.petition-list-row {
+  gap: 1.5rem; }
+  .petition-list-row .petition-card {
+    flex-direction: row-reverse;
+    display: flex;
+    border: 1px solid black;
+    border-radius: 5px;
+    align-items: stretch;
+    justify-content: stretch;
+    flex: 1; }
     @media (max-width: 768px) {
-      .petition-list-row .petition-card .sb-preview-img {
-        width: 100%; } }
-  .petition-list-row .petition-card .card-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    text-align: start;
-    overflow: hidden;
-    min-width: 0;
-    padding: 0; }
-  .petition-list-row .petition-card .card-title {
-    padding: 1rem;
-    margin-bottom: 0;
-    padding-bottom: 0; }
-  .petition-list-row .petition-card .card-desc {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    padding: 1rem;
-    flex: 1;
-    word-wrap: break-word;
-    padding-top: 0.75rem;
-    min-width: 0; }
-  .petition-list-row .petition-card .card-footer {
-    display: flex;
-    justify-content: space-between; }
+      .petition-list-row .petition-card {
+        flex-direction: column; } }
+    .petition-list-row .petition-card .sb-preview-img {
+      width: 260px;
+      height: 236px;
+      display: block; }
+      .petition-list-row .petition-card .sb-preview-img .img-thumbnail {
+        padding: 0; }
+      @media (max-width: 768px) {
+        .petition-list-row .petition-card .sb-preview-img {
+          width: 100%; } }
+    .petition-list-row .petition-card .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      text-align: start;
+      min-width: 0;
+      padding: 0; }
+    .petition-list-row .petition-card .card-title {
+      padding: 1rem;
+      margin-bottom: 0;
+      padding-bottom: 0; }
+    .petition-list-row .petition-card .card-desc {
+      padding: 1rem;
+      padding-top: 0.75rem;
+      flex: 1; }
+      .petition-list-row .petition-card .card-desc span {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        word-wrap: break-word; }
+    .petition-list-row .petition-card .card-footer {
+      display: flex;
+      justify-content: space-between; }
