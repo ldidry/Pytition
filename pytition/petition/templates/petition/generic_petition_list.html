@@ -26,16 +26,16 @@
         <div class="card-footer">
           {% with owner=petition.owner %}
             {% if owner.kind == 'org' %}
-              <a href="{% url 'org_profile' orgslugname=owner.slugname %}" class="text-muted">
+              <a href="{% url 'org_profile' orgslugname=owner.slugname %}">
                 {{ owner }}
               </a>
             {% elif owner.kind == 'user' %}{# It could be of another kind in the future. #}
-              <a href="{% url 'user_profile' user_name=owner.username %}" class="text-muted">
+              <a href="{% url 'user_profile' user_name=owner.username %}">
                 {{ owner }}
               </a>
             {% endif %}
           {% endwith %}
-          <span class="text-muted">
+          <span>
             {% blocktrans count signature_number=petition.signature_number %}
               {{ signature_number }} signature
             {% plural %}

@@ -2,6 +2,9 @@ body,
 html {
   background: #fff !important; }
 
+a {
+  color: #725794; }
+
 @media (min-width: 1200px) {
   .container {
     max-width: 960px; } }
@@ -326,3 +329,5 @@ a.navbar-brand {
     .petition-list-row .petition-card .card-footer {
       display: flex;
       justify-content: space-between; }
+      .petition-list-row .petition-card .card-footer > a, .petition-list-row .petition-card .card-footer > span {
+        color: #4a5268; }
