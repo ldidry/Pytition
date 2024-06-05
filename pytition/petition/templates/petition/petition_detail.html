@@ -192,13 +192,21 @@ dataLayer = [];
           {% endif %}
           <p class="sign text-primary"><strong>Signez la pétition&nbsp;!</strong></p>
           <div class="counter" id="counter">
-            <p>
-              Déjà <span id="nb-signatures">{{ petition.signature_number }}</span> signatures.
-              Objectif : <span class="format-number">{{ petition.target }}</span>
-            </p>
             <div class="progress">
               <div class="progress-bar bg-primary" role="progressbar" id="progress-bar"
               data-target="{{ petition.target }}">
+              </div>
+            </div>
+            <div class="counter-stats">
+              <div class="counter-stats-ongoing">
+                <span id="nb-signatures" class="counter-stats-number">{{ petition.signature_number }}</span>
+                <br>
+                <span>Signatures</span>
+              </div>
+              <div class="counter-stats-target">
+                <span class="counter-stats-number">{{ petition.target }}</span>
+                <br>
+                <span>Objectif</span>
               </div>
             </div>
           </div>

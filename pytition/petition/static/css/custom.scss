@@ -324,6 +324,22 @@ a.navbar-brand {
       .sign {
         font-size: 1.75rem;
       }
+
+      #counter .counter-stats {
+        display: flex;justify-content: space-between;margin-bottom: 2rem;
+
+        .counter-stats-number {
+          font-size: 2rem;font-weight: bold;
+        }
+
+        .counter-stats-ongoing {
+          color: #725794;
+        }
+
+        .counter-stats-target {
+          text-align: end;color: #677490;
+        }
+      }
     }
   }
 }

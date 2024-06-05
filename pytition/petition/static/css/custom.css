@@ -219,3 +219,15 @@ a.navbar-brand {
           position: inherit; } }
       .petition-details .petition-wrapper #petition .sign {
         font-size: 1.75rem; }
+      .petition-details .petition-wrapper #petition #counter .counter-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem; }
+        .petition-details .petition-wrapper #petition #counter .counter-stats .counter-stats-number {
+          font-size: 2rem;
+          font-weight: bold; }
+        .petition-details .petition-wrapper #petition #counter .counter-stats .counter-stats-ongoing {
+          color: #725794; }
+        .petition-details .petition-wrapper #petition #counter .counter-stats .counter-stats-target {
+          text-align: end;
+          color: #677490; }
