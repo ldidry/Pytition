@@ -208,7 +208,9 @@ a.navbar-brand {
     .petition-details .petition-wrapper #petition {
       position: sticky;
       top: 1rem;
-      margin-bottom: 1rem; }
+      margin-bottom: 1rem;
+      background-color: initial;
+      color: initial; }
       @media (max-width: 990px) {
         .petition-details .petition-wrapper #petition {
           position: inherit; } }

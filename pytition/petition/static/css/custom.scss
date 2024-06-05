@@ -310,6 +310,8 @@ a.navbar-brand {
       position: sticky;
       top: 1rem;
       margin-bottom: 1rem;
+      background-color: initial;
+      color: initial;
 
       @media (max-width: 990px) {
         position: inherit;
