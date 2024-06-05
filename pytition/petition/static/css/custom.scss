@@ -1,5 +1,5 @@
-body {
-  background: #fff;
+body, html {
+  background: #fff !important;
 }
 
 @media (min-width: 1200px) {
@@ -109,6 +109,10 @@ nav.navbar {
   }
 }
 
+.dropdown-item.active, .dropdown-item:active {
+  background-color: #725794;
+}
+
 // Email button
 .rrssb-buttons li.rrssb-email a {
   background-color: #725794;
@@ -191,8 +195,8 @@ a.navbar-brand {
 
   .nav-brand-test-warn {
     position: absolute;
-    top: 0;
-    right: -69px;
+    top: -4px;
+    right: -58px;
     font-size: 18px;
     font-weight: bold;
     color: var(--orange);

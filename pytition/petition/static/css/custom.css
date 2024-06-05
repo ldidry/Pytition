@@ -1,5 +1,5 @@
-body {
-  background: #fff; }
+body, html {
+  background: #fff !important; }
 
 @media (min-width: 1200px) {
   .container {
@@ -71,6 +71,9 @@ nav.navbar {
   .btn-outline-warning:focus {
     box-shadow: 0 0 0 0.2rem rgba(204, 78, 19, 0.5); }
 
+.dropdown-item.active, .dropdown-item:active {
+  background-color: #725794; }
+
 .rrssb-buttons li.rrssb-email a {
   background-color: #725794; }
   .rrssb-buttons li.rrssb-email a:hover {
@@ -119,8 +122,8 @@ a.navbar-brand {
     position: relative; }
   a.navbar-brand .nav-brand-test-warn {
     position: absolute;
-    top: 0;
-    right: -69px;
+    top: -4px;
+    right: -58px;
     font-size: 18px;
     font-weight: bold;
     color: var(--orange);
