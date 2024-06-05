@@ -36,8 +36,8 @@ nav.navbar {
 
   &:active {
     color: #fff;
-    background-color: #594474;
-    border-color: #533f6c;
+    background-color: #594474 !important;
+    border-color: #533f6c !important;
   }
 
   &:focus {
@@ -79,6 +79,27 @@ nav.navbar {
 
   &:focus {
     box-shadow: 0 0 0 .2rem rgba(101,108,127,.5);
+  }
+}
+
+.btn-outline-secondary {
+  color: #4a5268;
+  border-color: #4a5268;
+
+  &:hover {
+    color: #fff;
+    background-color: #4a5268;
+    border-color: #4a5268;
+  }
+
+  &:active {
+    color: #fff;
+    background-color: #4a5268 !important;
+    border-color: #4a5268 !important;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 .2rem rgba(74,82,104,.5);
   }
 }
 
