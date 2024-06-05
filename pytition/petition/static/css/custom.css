@@ -19,10 +19,14 @@ nav.navbar {
   background-color: #725794;
   border-color: #725794;
   color: #fff; }
-  .btn-primary:hover, .btn-primary:active {
+  .btn-primary:hover, .btn-primary:focus {
     color: #fff;
     background-color: #5f497c;
     border-color: #594474; }
+  .btn-primary:active {
+    color: #fff;
+    background-color: #594474;
+    border-color: #533f6c; }
   .btn-primary:focus {
     box-shadow: 0 0 0 0.2rem rgba(135, 112, 164, 0.5); }
 

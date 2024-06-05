@@ -28,11 +28,16 @@ nav.navbar {
   border-color: #725794;
   color: #fff;
 
-  &:hover,
-  &:active {
+  &:hover, &:focus {
     color: #fff;
     background-color: #5f497c;
     border-color: #594474;
+  }
+
+  &:active {
+    color: #fff;
+    background-color: #594474;
+    border-color: #533f6c;
   }
 
   &:focus {
