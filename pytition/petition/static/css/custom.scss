@@ -1,3 +1,13 @@
+body {
+  background: #fff;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
 nav.navbar {
   background: #fff;
   margin-bottom: 0;
@@ -8,7 +18,7 @@ nav.navbar {
 }
 
 .text-primary {
-  color: #fbf5ff !important;
+  color: #725794 !important;
 }
 
 .btn-primary {
@@ -37,6 +47,10 @@ nav.navbar {
     background-color: #725794;
     border-color: #725794;
   }
+}
+
+.bg-primary {
+  background-color: #725794 !important;
 }
 
 .btn-success {
@@ -186,12 +200,13 @@ a.navbar-brand {
   }
 }
 
-.app > section#intro {
+.app>section#intro {
   filter: drop-shadow(2px 5px 4px rgba(0, 0, 0, .2));
   padding: 1rem 0 3rem;
   position: relative;
 
-  &::after, &::before {
+  &::after,
+  &::before {
     display: block;
     content: "";
     position: absolute;
@@ -277,17 +292,32 @@ a.navbar-brand {
   }
 }
 
-.petition-wrapper {
-  align-items: flex-start;
-  overflow: inherit !important;
+.petition-details {
+  background: #fff;
 
-  #petition {
-    position: sticky;
-    top: 1rem;
-    margin-bottom: 3rem;
+  &>div>h1 {
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 2.25rem;
+  }
 
-    @media (max-width: 990px) {
-      position: inherit;
+  .petition-wrapper {
+    align-items: flex-start;
+    overflow: inherit !important;
+    margin-bottom: 0;
+
+    #petition {
+      position: sticky;
+      top: 1rem;
+      margin-bottom: 1rem;
+
+      @media (max-width: 990px) {
+        position: inherit;
+      }
+
+      .sign {
+        font-size: 1.75rem;
+      }
     }
   }
 }

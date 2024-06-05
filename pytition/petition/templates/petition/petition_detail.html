@@ -164,7 +164,7 @@ dataLayer = [];
   </div>
 </div>
 
-<div class="container">
+<div class="container petition-details">
 {% if not petition.published %}
 <div class="alert alert-warning alert-dismissible fade show" role="alert">
   <strong>{% trans "Careful!" %}</strong>
@@ -177,8 +177,8 @@ dataLayer = [];
   </button>
 </div>
 {% endif %}
-  <div class="jumbotron text-center">
-    <h1 class="jumbotron-heading">{{ petition.title|html_sanitize|striptags|safe }}</h1>
+  <div>
+    <h1>{{ petition.title|html_sanitize|striptags|safe }}</h1>
     {% if petition.is_moderated %}
     <h2 class="text-danger">{% trans "This petition is moderated. You only see it because you are its creator" %}</h2>
     {% endif %}
