@@ -1,5 +1,6 @@
 nav.navbar {
-  background: #fff; }
+  background: #fff;
+  margin-bottom: 0; }
   nav.navbar button.navbar-toggler.navbar-toggler-right {
     margin-right: 3rem; }
 
