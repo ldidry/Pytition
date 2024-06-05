@@ -275,18 +275,18 @@ a.navbar-brand {
       }
     }
   }
+}
 
-  .petition-wrapper {
-    align-items: flex-start;
-    overflow: inherit;
+.petition-wrapper {
+  align-items: flex-start;
+  overflow: inherit;
 
-    #petition {
-      position: sticky;
-      top: 1rem;
+  #petition {
+    position: sticky;
+    top: 1rem;
 
-      @media (max-width: 768px) {
-        position: inherit;
-      }
+    @media (max-width: 768px) {
+      position: inherit;
     }
   }
 }

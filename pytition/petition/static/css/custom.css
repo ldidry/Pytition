@@ -185,12 +185,13 @@ a.navbar-brand {
         padding: .5rem 1rem;
         font-weight: 700;
         text-transform: uppercase; }
-  .app > section#intro .petition-wrapper {
-    align-items: flex-start;
-    overflow: inherit; }
-    .app > section#intro .petition-wrapper #petition {
-      position: sticky;
-      top: 1rem; }
-      @media (max-width: 768px) {
-        .app > section#intro .petition-wrapper #petition {
-          position: inherit; } }
+
+.petition-wrapper {
+  align-items: flex-start;
+  overflow: inherit; }
+  .petition-wrapper #petition {
+    position: sticky;
+    top: 1rem; }
+    @media (max-width: 768px) {
+      .petition-wrapper #petition {
+        position: inherit; } }
