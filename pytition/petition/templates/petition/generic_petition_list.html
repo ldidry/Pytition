@@ -13,7 +13,7 @@
       </span>
       <div class="card-body">
         <h4 class="card-title">
-            {{ petition.title|striptags }}
+          {{ petition.title|striptags }}
         </h4>
 
         <div class="card-desc">
@@ -42,7 +42,7 @@
           </span>
         </div>
       </div>
-    </div>
+    </a>
   {% empty %}
     <i>
       {{ no_petitions_text|safe }}
