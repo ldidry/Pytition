@@ -284,8 +284,9 @@ a.navbar-brand {
   #petition {
     position: sticky;
     top: 1rem;
+    margin-bottom: 3rem;
 
-    @media (max-width: 768px) {
+    @media (max-width: 990px) {
       position: inherit;
     }
   }
