@@ -15,10 +15,8 @@
         <h2>Un service de pétitions qui vous respecte</h2>
         <ul class="row buttons">
           {% if user.is_authenticated or settings.ALLOW_REGISTER %}
-          <p><a href="{% url 'user_petition_wizard' %}" class="btn btn-primary">{% trans "Create a petition" %}</a></p>
-          {% else %}
-          <li class="pl-0 pb-2 pb-md-3 col-md-8"><a href="https://test.framapetitions.org/petition/register/"
-              target="_self" class="btn btn-primary h-100 btn-lg btn-block"><span>Créer un compte</span></a></li>
+          <li class="pl-0 pb-2 pb-md-3 col-md-8"><a href="{% url 'user_petition_wizard' %}"
+              target="_self" class="btn btn-primary h-100 btn-lg btn-block"><span>{% trans "Create a petition" %}</span></a></li>
           {% endif %}
           <!-- <li class="pl-0 pb-2 pb-md-3 col-md-8"><a href="https://docs.framasoft.org/fr/wisemapping/"
                 class="btn btn-lg btn-outline-warning"><i class="fas fa-circle-play"></i>
