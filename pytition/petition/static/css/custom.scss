@@ -28,7 +28,8 @@ nav.navbar {
   border-color: #725794;
   color: #fff;
 
-  &:hover, &:focus {
+  &:hover,
+  &:focus {
     color: #fff;
     background-color: #5f497c;
     border-color: #594474;
@@ -65,7 +66,8 @@ nav.navbar {
   background-color: #4a5268;
   border-color: #4a5268;
 
-  &:hover, &:focus {
+  &:hover,
+  &:focus {
     color: #fff;
     background-color: #3a4052;
     border-color: #353b4a;
@@ -78,7 +80,7 @@ nav.navbar {
   }
 
   &:focus {
-    box-shadow: 0 0 0 .2rem rgba(101,108,127,.5);
+    box-shadow: 0 0 0 .2rem rgba(101, 108, 127, .5);
   }
 }
 
@@ -99,7 +101,7 @@ nav.navbar {
   }
 
   &:focus {
-    box-shadow: 0 0 0 .2rem rgba(74,82,104,.5);
+    box-shadow: 0 0 0 .2rem rgba(74, 82, 104, .5);
   }
 }
 
@@ -398,6 +400,63 @@ a.navbar-brand {
           color: #677490;
         }
       }
+    }
+  }
+}
+
+.petition-list-row {
+  .petition-card {
+    flex-direction: row-reverse;
+    display: flex;
+    border: 1px solid black;
+    border-radius: 5px;
+    align-items: stretch;
+    justify-content: stretch;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+
+    .sb-preview-img {
+      width: 260px;
+      height: 236px;
+      display: block;
+
+      @media (max-width: 768px) {
+        width: 100%;
+      }
+    }
+
+    .card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      text-align: start;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .card-title {
+      padding: 1rem;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .card-desc {
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      padding: 1rem;
+      flex: 1;
+      word-wrap: break-word;
+      padding-top: 0.75rem;
+      min-width: 0;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
     }
   }
 }

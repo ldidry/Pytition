@@ -2,16 +2,25 @@
 {% load i18n %}
 <div class="row petition-list-row">
   {% for petition in petitions %}
-    <div class="col-md-4 col-xs-6 text-center sb-preview">
-      <div class="card h-100 text-center">
-        <a href="{{ petition.url }}" class="sb-preview-img">
-          {% if not petition.twitter_image%}
+    <div class="petition-card">
+      <a href="{{ petition.url }}" class="sb-preview-img">
+        {% if not petition.twitter_image%}
             <img class="card-img-top img-fluid img-thumbnail" src="{% static settings.DEFAULT_INDEX_THUMBNAIL %}">
           {% else %}
             <img class="card-img-top img-fluid img-thumbnail" src="{{ petition.twitter_image }}">
           {% endif %}
-        </a>
-        <div class="card-body">
+      </a>
+      <div class="card-body">
+        <h4 class="card-title">
+          <a href="{{ petition.url }}">
+            {{ petition.title|striptags }}
+          </a>
+        </h4>
+
+        <div class="card-desc">
+          {{ petition.text|html_sanitize|safe|truncatewords:"200" }}
+        </div>
+        <div class="card-footer">
           {% with owner=petition.owner %}
             {% if owner.kind == 'org' %}
               <a href="{% url 'org_profile' orgslugname=owner.slugname %}" class="text-muted">
@@ -23,35 +32,16 @@
               </a>
             {% endif %}
           {% endwith %}
-          <h4 class="card-title">
-            <a href="{{ petition.url }}">
-              {{ petition.title|striptags }}
-            </a>
-          </h4>
-          {% if petition.twitter_description %}
-            <p class="card-text">
-              {{ petition.twitter_description|safe }}
-            </p>
-          {% endif %}
-          <a href="{{ petition.url }}" class="btn btn-secondary btn-sm">
-            {% trans "Sign!" %}
-          </a>
-        </div>
-        <div class="card-footer">
-          <small class="text-muted">
+          <span class="text-muted">
             {% blocktrans count signature_number=petition.signature_number %}
               {{ signature_number }} signature
             {% plural %}
               {{ signature_number }} signatures
             {% endblocktrans %}
-          </small>
+          </span>
         </div>
       </div>
     </div>
-    {% if forloop.counter|divisibleby:3 or forloop.last %}
-      </div>
-      <div class="row petition-list-row">
-    {% endif %}
   {% empty %}
     <i>
       {{ no_petitions_text|safe }}
