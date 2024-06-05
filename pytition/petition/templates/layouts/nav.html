@@ -5,7 +5,12 @@
   <div class="container">
     {% block brand %}
     <a class="navbar-brand" href="{% url 'index' %}" aria-label="{{ settings.SITE_NAME }}">
-      <img alt="" height="64" width="64" src="{% static "img/framapetitions.png" %}"><span><b class="violet">Frama</b><b class="orange">petitions</b></span>
+      <img alt="" height="64" width="64" src="{% static "img/framapetitions.png" %}">
+      <span>
+        <b class="violet">Frama</b>
+        <b class="orange">petitions</b>
+        <span class="nav-brand-test-warn">Test ⚠️</span>
+      </span>
     </a>
     {% endblock brand %}
     <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">

@@ -161,16 +161,27 @@ nav.navbar {
     font-size: 0.85rem;
   }
   
-  .navbar-brand {
+  a.navbar-brand {
     display: flex;
     align-items: center;
     padding: 0;
-    & img {
+    & > img {
       padding: 0.25rem 0.25rem 0.25rem 0;
     }
   
-    & span {
+    & > span {
       font-size: 32px;
+      position: relative;
+    }
+
+    .nav-brand-test-warn {
+      position: absolute;
+      top: 0;
+      right: -69px;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--orange);
+      text-transform: uppercase;
     }
   }
   
