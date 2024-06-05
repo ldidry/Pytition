@@ -302,10 +302,16 @@ a.navbar-brand {
       text-align: start;
       min-width: 0;
       padding: 0; }
-    .petition-list-row .petition-card .card-title {
+    .petition-list-row .petition-card h4.card-title {
       padding: 1rem;
       margin-bottom: 0;
       padding-bottom: 0; }
+      .petition-list-row .petition-card h4.card-title a {
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        word-wrap: break-word; }
     .petition-list-row .petition-card .card-desc {
       padding: 1rem;
       padding-top: 0.75rem;
