@@ -334,6 +334,12 @@ a.navbar-brand {
         word-wrap: break-word; }
     .petition-list-row .petition-card .card-footer {
       display: flex;
-      justify-content: space-between; }
-      .petition-list-row .petition-card .card-footer > a, .petition-list-row .petition-card .card-footer > span {
-        color: #4a5268; }
+      justify-content: space-between;
+      background-color: initial;
+      color: #4a5268; }
+      .petition-list-row .petition-card .card-footer p {
+        display: inline-flex;
+        margin-bottom: 0;
+        gap: 0.25rem; }
+        .petition-list-row .petition-card .card-footer p svg {
+          width: 24px; }

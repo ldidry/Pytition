@@ -491,9 +491,17 @@ a.navbar-brand {
     .card-footer {
       display: flex;
       justify-content: space-between;
+      background-color: initial;
+      color: #4a5268;
 
-      & > a, & > span {
-        color: #4a5268;
+      p {
+        display: inline-flex;
+        margin-bottom: 0;
+        gap: 0.25rem;
+
+        svg {
+          width: 24px;
+        }
       }
     }
   }
