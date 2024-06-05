@@ -190,7 +190,7 @@ a.navbar-brand {
   padding: 1rem 0 3rem;
   position: relative;
 
-  &:after {
+  &::after {
     background: var(--f-g5);
     background-image: url(/static/img/pytitions.jpg);
     background-repeat: no-repeat;
@@ -200,7 +200,7 @@ a.navbar-brand {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 88%)
   }
 
-  &:before {
+  &::before {
     background: var(--f-f7);
     -webkit-clip-path: polygon(0 0, 0 100%, 100% 83%, 100% 0);
     clip-path: polygon(0 0, 0 100%, 100% 83%, 100% 0);
