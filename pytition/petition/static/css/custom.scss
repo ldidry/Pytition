@@ -1,4 +1,5 @@
-body, html {
+body,
+html {
   background: #fff !important;
 }
 
@@ -11,6 +12,7 @@ body, html {
 nav.navbar {
   background: #fff;
   margin-bottom: 0;
+  border-bottom: 1px solid #e2e7f0;
 
   button.navbar-toggler.navbar-toggler-right {
     margin-right: 3rem;
@@ -109,7 +111,8 @@ nav.navbar {
   }
 }
 
-.dropdown-item.active, .dropdown-item:active {
+.dropdown-item.active,
+.dropdown-item:active {
   background-color: #725794;
 }
 
@@ -165,13 +168,16 @@ nav.navbar {
   }
 }
 
-// Fix footer text color
-.footer-links {
-  color: #fff;
-}
 
-.footer-text {
-  color: #edf1f7;
+.footer-wrapper {
+  background: #cbd7e0;
+  margin-bottom: 3rem;
+  border-radius: 5px;
+
+  // Fix footer text color
+  .footer-text {
+    color: #4a5268;
+  }
 }
 
 // Increase signature text a bit
@@ -326,10 +332,13 @@ a.navbar-brand {
       }
 
       #counter .counter-stats {
-        display: flex;justify-content: space-between;margin-bottom: 2rem;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
 
         .counter-stats-number {
-          font-size: 2rem;font-weight: bold;
+          font-size: 2rem;
+          font-weight: bold;
         }
 
         .counter-stats-ongoing {
@@ -337,7 +346,8 @@ a.navbar-brand {
         }
 
         .counter-stats-target {
-          text-align: end;color: #677490;
+          text-align: end;
+          color: #677490;
         }
       }
     }

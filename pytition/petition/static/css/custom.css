@@ -1,4 +1,5 @@
-body, html {
+body,
+html {
   background: #fff !important; }
 
 @media (min-width: 1200px) {
@@ -6,7 +7,8 @@ body, html {
     max-width: 960px; } }
 nav.navbar {
   background: #fff;
-  margin-bottom: 0; }
+  margin-bottom: 0;
+  border-bottom: 1px solid #e2e7f0; }
   nav.navbar button.navbar-toggler.navbar-toggler-right {
     margin-right: 3rem; }
 
@@ -71,7 +73,8 @@ nav.navbar {
   .btn-outline-warning:focus {
     box-shadow: 0 0 0 0.2rem rgba(204, 78, 19, 0.5); }
 
-.dropdown-item.active, .dropdown-item:active {
+.dropdown-item.active,
+.dropdown-item:active {
   background-color: #725794; }
 
 .rrssb-buttons li.rrssb-email a {
@@ -102,11 +105,12 @@ nav.navbar {
 #signatureForm tbody tr td:nth-child(7) {
   display: none; }
 
-.footer-links {
-  color: #fff; }
-
-.footer-text {
-  color: #edf1f7; }
+.footer-wrapper {
+  background: #cbd7e0;
+  margin-bottom: 3rem;
+  border-radius: 5px; }
+  .footer-wrapper .footer-text {
+    color: #4a5268; }
 
 #form-sticky #reassurance {
   font-size: 0.85rem; }
