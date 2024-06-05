@@ -3,19 +3,17 @@
 {% load petition_extras %}
 <div class="row petition-list-row">
   {% for petition in petitions %}
-    <div class="petition-card">
-      <a href="{{ petition.url }}" class="sb-preview-img">
+    <a href="{{ petition.url }}" class="petition-card">
+      <span class="sb-preview-img">
         {% if not petition.twitter_image%}
             <img class="card-img-top img-fluid img-thumbnail" src="{% static settings.DEFAULT_INDEX_THUMBNAIL %}">
           {% else %}
             <img class="card-img-top img-fluid img-thumbnail" src="{{ petition.twitter_image }}">
           {% endif %}
-      </a>
+      </span>
       <div class="card-body">
         <h4 class="card-title">
-          <a href="{{ petition.url }}">
             {{ petition.title|striptags }}
-          </a>
         </h4>
 
         <div class="card-desc">

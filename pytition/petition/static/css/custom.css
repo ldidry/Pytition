@@ -282,10 +282,14 @@ a.navbar-brand {
     border-radius: 5px;
     align-items: stretch;
     justify-content: stretch;
-    flex: 1; }
+    flex: 1;
+    color: inherit;
+    text-decoration: none; }
     @media (max-width: 768px) {
       .petition-list-row .petition-card {
         flex-direction: column; } }
+    .petition-list-row .petition-card:hover {
+      background-color: #edf1f7; }
     .petition-list-row .petition-card .sb-preview-img {
       width: 260px;
       height: 236px;
@@ -294,7 +298,9 @@ a.navbar-brand {
         padding: 0;
         width: 100%;
         height: 100%;
-        border: none; }
+        border: none;
+        border-bottom-right-radius: 5px;
+        border-top-right-radius: 5px; }
       @media (max-width: 768px) {
         .petition-list-row .petition-card .sb-preview-img {
           width: 100%;

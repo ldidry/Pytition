@@ -420,9 +420,15 @@ a.navbar-brand {
     align-items: stretch;
     justify-content: stretch;
     flex: 1;
+    color: inherit;
+    text-decoration: none;
 
     @media (max-width: 768px) {
       flex-direction: column;
+    }
+
+    &:hover {
+      background-color: #edf1f7;
     }
 
     .sb-preview-img {
@@ -435,6 +441,8 @@ a.navbar-brand {
         width: 100%;
         height: 100%;
         border: none;
+        border-bottom-right-radius: 5px;
+        border-top-right-radius: 5px;
       }
 
       @media (max-width: 768px) {
