@@ -270,7 +270,8 @@ a.navbar-brand {
           color: #677490; }
 
 .petition-list-row {
-  gap: 1.5rem; }
+  gap: 1.5rem;
+  flex-direction: column; }
   .petition-list-row .petition-card {
     flex-direction: row-reverse;
     display: flex;

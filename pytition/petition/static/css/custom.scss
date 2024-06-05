@@ -406,6 +406,7 @@ a.navbar-brand {
 
 .petition-list-row {
   gap: 1.5rem;
+  flex-direction: column;
 
   .petition-card {
     flex-direction: row-reverse;
