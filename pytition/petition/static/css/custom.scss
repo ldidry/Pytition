@@ -219,6 +219,11 @@ a.navbar-brand {
   .container {
     position: relative;
     z-index: 1;
+    margin: 5rem auto;
+
+    @media (max-width: 768px) {
+      margin: auto;
+    }
   }
 
   h1 {
@@ -227,6 +232,11 @@ a.navbar-brand {
     font-weight: 300;
     margin: 4rem 0 3rem;
     text-shadow: rgba(0, 0, 0, .6) 0 0 3px;
+
+    @media (max-width: 768px) {
+      font-size: 3rem;
+      margin: 2rem 0 1.5rem;
+    }
   }
 
   h2 {
@@ -236,6 +246,10 @@ a.navbar-brand {
     line-height: 1.25;
     margin: 0;
     text-shadow: rgba(0, 0, 0, .6) 0 0 3px;
+
+    @media (max-width: 768px) {
+      font-size: 1.5rem;
+    }
   }
 
   .buttons {
@@ -258,23 +272,6 @@ a.navbar-brand {
         font-weight: 700;
         text-transform: uppercase;
       }
-    }
-  }
-
-  #learn-more {
-    input:checked~label {
-      visibility: hidden;
-    }
-
-    label {
-      color: var(--f-d1);
-      background: none;
-      text-decoration: none;
-    }
-
-    span {
-      padding: .25rem;
-      font-size: .875rem;
     }
   }
 }

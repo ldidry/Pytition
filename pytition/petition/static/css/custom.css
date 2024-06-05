@@ -142,13 +142,21 @@ a.navbar-brand {
     clip-path: polygon(0 0, 0 100%, 100% 83%, 100% 0); }
   #intro .container {
     position: relative;
-    z-index: 1; }
+    z-index: 1;
+    margin: 5rem auto; }
+    @media (max-width: 768px) {
+      #intro .container {
+        margin: auto; } }
   #intro h1 {
     color: var(--f-d1);
     font-size: 5rem;
     font-weight: 300;
     margin: 4rem 0 3rem;
     text-shadow: rgba(0, 0, 0, 0.6) 0 0 3px; }
+    @media (max-width: 768px) {
+      #intro h1 {
+        font-size: 3rem;
+        margin: 2rem 0 1.5rem; } }
   #intro h2 {
     color: var(--f-d1);
     font-size: 2rem;
@@ -156,6 +164,9 @@ a.navbar-brand {
     line-height: 1.25;
     margin: 0;
     text-shadow: rgba(0, 0, 0, 0.6) 0 0 3px; }
+    @media (max-width: 768px) {
+      #intro h2 {
+        font-size: 1.5rem; } }
   #intro .buttons {
     margin: 4rem 0 5.5rem;
     padding: 0;
@@ -173,12 +184,3 @@ a.navbar-brand {
         padding: .5rem 1rem;
         font-weight: 700;
         text-transform: uppercase; }
-  #intro #learn-more input:checked ~ label {
-    visibility: hidden; }
-  #intro #learn-more label {
-    color: var(--f-d1);
-    background: none;
-    text-decoration: none; }
-  #intro #learn-more span {
-    padding: .25rem;
-    font-size: .875rem; }
