@@ -15,6 +15,9 @@ nav.navbar {
   nav.navbar button.navbar-toggler.navbar-toggler-right {
     margin-right: 3rem; }
 
+#navbarResponsive.navbar-collapse.collapse {
+  padding-right: 2rem; }
+
 .text-primary {
   color: #725794 !important; }
 
