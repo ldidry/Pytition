@@ -415,6 +415,7 @@ $("#show_confirm_success").modal("show");
 {% endblock %}
 
 {% block footer %}
+{% if petition.footer_links|trim or petition.footer_text|trim %}
 <div class="container">
 <div class="row footer-wrapper">
     <footer role="contentinfo" class="footer col-12">
@@ -427,4 +428,5 @@ $("#show_confirm_success").modal("show");
     </footer>
 </div>
 </div>
+{% endif %}
 {% endblock %}
