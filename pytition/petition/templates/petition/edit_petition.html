@@ -506,7 +506,10 @@ function formHasChanged(){
         || (content_tab_changed && !formcontent.data('submitted'))
         || (formstyle.serialize() !== formstyle.data('serialize') && !formstyle.data('submitted'))
         || (formemail.serialize() !== formemail.data('serialize') && !formemail.data('submitted'))
-        || (formnewsletter.serialize() !== formnewsletter.data('serialize') && !formnewsletter.data('submitted'));
+        {% if not settings.DISABLE_NEWSLETTER %}
+        || (formnewsletter.serialize() !== formnewsletter.data('serialize') && !formnewsletter.data('submitted'))
+        {% endif %}
+        ;
 
 }
 
