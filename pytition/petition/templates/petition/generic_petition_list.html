@@ -6,9 +6,9 @@
     <a href="{{ petition.url }}" class="petition-card">
       <span class="sb-preview-img">
         {% if not petition.twitter_image%}
-            <img class="card-img-top img-fluid img-thumbnail" src="{% static settings.DEFAULT_INDEX_THUMBNAIL %}">
+            <img class="card-img-top img-fluid img-thumbnail" alt="" src="{% static settings.DEFAULT_INDEX_THUMBNAIL %}">
           {% else %}
-            <img class="card-img-top img-fluid img-thumbnail" src="{{ petition.twitter_image }}">
+            <img class="card-img-top img-fluid img-thumbnail" alt="" src="{{ petition.twitter_image }}">
           {% endif %}
       </span>
       <div class="card-body">
