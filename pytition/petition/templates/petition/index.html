@@ -4,6 +4,10 @@
 
 {% block login_next %}{% url "user_dashboard" %}{% endblock login_next %}
 
+{% block media %}
+<link rel="preload" as="image" href="/static/img/pytitions.jpg">
+{% endblock media %}
+
 {% block extracss %}
 <link href="{% static "css/home.css" %}" rel="stylesheet">{% endblock extracss %}
 {% block main_content %}
