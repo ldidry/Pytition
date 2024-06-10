@@ -18,6 +18,10 @@ nav.navbar {
   margin-bottom: 0;
   border-bottom: 1px solid #e2e7f0;
 
+  & > .container {
+    gap: 1rem;
+  }
+
   button.navbar-toggler.navbar-toggler-right {
     margin-right: 3rem;
   }
@@ -259,8 +263,8 @@ a.navbar-brand {
 
   .nav-brand-test-warn {
     position: absolute;
-    top: -4px;
-    right: -58px;
+    bottom: -16px;
+    left: 0;
     font-size: 18px;
     font-weight: bold;
     color: var(--orange);
@@ -386,6 +390,10 @@ a.navbar-brand {
 
 .petition-details {
   background: #fff;
+
+  a {
+    color: #725794;
+  }
 
   &>div>h1 {
     padding: 2rem 0;
