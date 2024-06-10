@@ -25,6 +25,10 @@ nav.navbar {
   button.navbar-toggler.navbar-toggler-right {
     margin-right: 3rem;
   }
+
+  button[data-target="#report_modal"] {
+    white-space: nowrap;
+  }
 }
 
 #navbarResponsive.navbar-collapse.collapse {
@@ -447,6 +451,7 @@ a.navbar-brand {
 .petition-list-row {
   gap: 1.5rem;
   flex-direction: column;
+  margin: 2em 0 auto;
 
   .petition-card {
     flex-direction: row-reverse;
