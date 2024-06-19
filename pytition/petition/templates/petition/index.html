@@ -5,11 +5,16 @@
 {% block login_next %}{% url "user_dashboard" %}{% endblock login_next %}
 
 {% block media %}
-<link rel="preload" as="image" href="/static/img/pytitions.jpg">
+<link rel="preload" as="image" href="{% static "img/pytitions.jpg" %}">
 {% endblock media %}
 
 {% block extrameta %}
 <meta name="description" content="Un service de pétitions qui vous respecte">
+<meta property="og:title" content="Framapetitions"/>
+<meta property="og:description" content="Un service de pétitions qui vous respecte"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Framapetitions" />
+<meta property="og:image" content="{% static "img/pytitions.jpg" %}" />
 {% endblock extrameta %}
 
 {% block extracss %}
