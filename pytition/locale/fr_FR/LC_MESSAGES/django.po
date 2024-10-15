@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pytition\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-14 17:57+0200\n"
-"PO-Revision-Date: 2024-10-14 17:53+0200\n"
+"POT-Creation-Date: 2022-08-15 21:12+0200\n"
+"PO-Revision-Date: 2024-03-31 22:24+0200\n"
 "Last-Translator: Fares Sellaouti <fares@rhone.pcf.fr>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "pytition/pytitions/fr_FR/>\n"
@@ -17,33 +17,34 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.0.1\n"
 
-#: petition/admin.py:21 petition/models.py:89 petition/models.py:518
+#: pytition/petition/admin.py:21 pytition/petition/models.py:87
+#: pytition/petition/models.py:502
 msgid "Name"
 msgstr "Nom"
 
-#: petition/admin.py:39
+#: pytition/petition/admin.py:39
 msgid "Number of petitions"
 msgstr "Nombre de pétitions"
 
-#: petition/admin.py:40
+#: pytition/petition/admin.py:40
 msgid "Number of members"
 msgstr "Nombre de membres"
 
-#: petition/admin.py:49
+#: pytition/petition/admin.py:49
 msgid "Error: {}"
 msgstr "Erreur : {}"
 
-#: petition/admin.py:57
+#: pytition/petition/admin.py:57
 msgid "Confirm the signatures"
 msgstr "Confirmer les signatures"
 
-#: petition/admin.py:58
+#: pytition/petition/admin.py:58
 msgid "Send the confirmation email once again"
 msgstr "Renvoyer les e-mails de confirmation à nouveau"
 
-#: petition/admin.py:85 petition/admin.py:225
+#: pytition/petition/admin.py:85 pytition/petition/admin.py:225
 msgid ""
 "This is a gradient color. If selected, the background color will be a "
 "gradient color. If not, the background color will be a monochrome background "
@@ -52,12 +53,12 @@ msgstr ""
 "C'est un gradient de couleur. Si sélectionné, la couleur de fond sera un "
 "gradient de couleur. Sinon, la couleur de fond sera une couleur unie."
 
-#: petition/admin.py:86 petition/admin.py:87 petition/admin.py:226
-#: petition/admin.py:227
+#: pytition/petition/admin.py:86 pytition/petition/admin.py:87
+#: pytition/petition/admin.py:226 pytition/petition/admin.py:227
 msgid "Only used if gradient is selected"
 msgstr "Seulement utilisé si un gradient est sélectionné"
 
-#: petition/admin.py:88 petition/admin.py:228
+#: pytition/petition/admin.py:88 pytition/petition/admin.py:228
 msgid ""
 "Put a bullet point list of links, it will appear horizontally in the page "
 "footer"
@@ -65,7 +66,7 @@ msgstr ""
 "Entrez une liste à puces de liens, elle apparaîtra horizontalement en pied "
 "de page"
 
-#: petition/admin.py:89 petition/admin.py:229
+#: pytition/petition/admin.py:89 pytition/petition/admin.py:229
 msgid ""
 "This is the description of the petition, it will be displayed in Twitter/"
 "Facebook cards when the link is posted to social networks. To be tested via "
@@ -77,7 +78,7 @@ msgstr ""
 "avec https://cards-dev.twitter.com/validator et https://developers.facebook."
 "com/tools/debug/"
 
-#: petition/admin.py:90 petition/admin.py:230
+#: pytition/petition/admin.py:90 pytition/petition/admin.py:230
 msgid ""
 "Picture displayed in Twitter/Facebook cards when the link is posted to "
 "social networks. To be tested via https://cards-dev.twitter.com/validator "
@@ -87,14 +88,14 @@ msgstr ""
 "posté sur les réseaux sociaux. A tester avec https://cards-dev.twitter.com/"
 "validator et https://developers.facebook.com/tools/debug/"
 
-#: petition/admin.py:91 petition/admin.py:231
+#: pytition/petition/admin.py:91 pytition/petition/admin.py:231
 msgid ""
 "Allow to chose whether the newsletter subscription checkbox is shown or not"
 msgstr ""
 "Permet de choisir si la case à cocher d'inscription à la liste de diffusion "
 "est affichée ou pas"
 
-#: petition/admin.py:92 petition/admin.py:232
+#: pytition/petition/admin.py:92 pytition/petition/admin.py:232
 msgid ""
 "Only in case subscription to the newsletter via HTTP POST or GET methods. "
 "Put here data to be sent, using Python dictionary syntax. e.g.: <br>\n"
@@ -117,7 +118,7 @@ msgstr ""
 "                    'your-email': ''<br>\n"
 "                    }"
 
-#: petition/admin.py:100 petition/admin.py:240
+#: pytition/petition/admin.py:100 pytition/petition/admin.py:240
 msgid ""
 "Only when HTTP POST or GET subscription method is used. Name of the field to "
 "send via GET or POST, containing the email address to subscribe. Following "
@@ -127,7 +128,7 @@ msgstr ""
 "du champ à envoyer via GET ou POST, contenant l'adresse e-mail à abonner. En "
 "suivant l'exemple du champ précédent, il s'agirait de 'your-email'"
 
-#: petition/admin.py:101 petition/admin.py:241
+#: pytition/petition/admin.py:101 pytition/petition/admin.py:241
 msgid ""
 "Only when HTTP POST or GET subscription method is used. Adresse HTTP à "
 "requêter via GET ou POST pour enregistrer quelqu'un sur la newsletter"
@@ -136,7 +137,7 @@ msgstr ""
 "Adresse HTTP à requêter via GET ou POST pour abonner quelqu'un à la liste de "
 "diffusion"
 
-#: petition/admin.py:102 petition/admin.py:242
+#: pytition/petition/admin.py:102 pytition/petition/admin.py:242
 msgid ""
 "Only when EMAIL subscription method is used. Inscrire ici la syntaxe de "
 "sujet du mail qui permet d'inscrire quelqu'un à la newsletter. Indiquez {} à "
@@ -148,7 +149,7 @@ msgstr ""
 "Indiquez {} à la place où le mail du signataire doit être inséré. Ex : 'ADD "
 "NOM_LISTE {} NOM_SIGNATAIRE'"
 
-#: petition/admin.py:103 petition/admin.py:243
+#: pytition/petition/admin.py:103 pytition/petition/admin.py:243
 msgid ""
 "Only when EMAIL subscription method is used. L'expéditeur du mail qui permet "
 "d'enregistrer quelqu'un à la newsletter. Il s'agit généralement d'une "
@@ -159,7 +160,7 @@ msgstr ""
 "généralement d'une adresse qui est administratrice de la liste SYMPA ou "
 "MAILMAN"
 
-#: petition/admin.py:104 petition/admin.py:244
+#: pytition/petition/admin.py:104 pytition/petition/admin.py:244
 msgid ""
 "Only when EMAIL subscription method is used. Adresse email d'administration "
 "de la liste, ex : sympa@NOM_LISTE.listes.vox.coop"
@@ -167,7 +168,7 @@ msgstr ""
 "Seulement quand la méthode d'abonnement utilisée est EMAIL. L'adresse e-mail "
 "d'administration de la liste, ex. : sympa@NOM_LISTE.listes.vox.coop"
 
-#: petition/admin.py:105 petition/admin.py:245
+#: pytition/petition/admin.py:105 pytition/petition/admin.py:245
 msgid ""
 "This selects the newsletter subscription method. It is either HTTP GET or "
 "POST or via sending EMAIL to the newsletter admin address"
@@ -176,7 +177,7 @@ msgstr ""
 "HTTP GET ou POST ou via un envoi d'EMAIL à l'adresse d'administration de la "
 "liste de diffusion"
 
-#: petition/admin.py:106 petition/admin.py:246
+#: pytition/petition/admin.py:106 pytition/petition/admin.py:246
 msgid ""
 "If checked, the petition is published and accessible on the website by "
 "everybody. If not checked, the petition is only accessible by logged in "
@@ -186,13 +187,13 @@ msgstr ""
 "monde. Si non coché, la pétition est seulement accessible par un utilisateur "
 "identifié, les autres verront une erreur HTTP 404."
 
-#: petition/admin.py:107 petition/admin.py:247
+#: pytition/petition/admin.py:107 pytition/petition/admin.py:247
 msgid "E.g.: I want to receive updates or informations from this organization."
 msgstr ""
 "Ex. : Je souhaite recevoir les actualités et informations à propos de cette "
 "organisation."
 
-#: petition/admin.py:108 petition/admin.py:248
+#: pytition/petition/admin.py:108 pytition/petition/admin.py:248
 msgid ""
 "E.g.: Your data will stay strictly confidential and will not be sold, given "
 "away or exchanged with third parties. Informations about this campaign as "
@@ -205,7 +206,7 @@ msgstr ""
 "propos de cette organisation vous seront envoyées si vous cochez cette case. "
 "Vous pourrez vous désabonner à tout moment."
 
-#: petition/admin.py:109 petition/admin.py:249
+#: pytition/petition/admin.py:109 pytition/petition/admin.py:249
 msgid ""
 "The twitter account handle of the organization, starting with the '@' "
 "symbol. E.g.: @RAP_Asso. This is necessary in order to attribute the "
@@ -217,19 +218,19 @@ msgstr ""
 "Card' (affichette) au bon compte. Cf https://developer.twitter.com/en/docs/"
 "tweets/optimize-with-cards/overview/summary"
 
-#: petition/admin.py:110 petition/admin.py:250
+#: pytition/petition/admin.py:110 pytition/petition/admin.py:250
 msgid "Check if you want to use your own E-Mail SMTP account."
 msgstr "Cochez si vous voulez utiliser votre propre serveur SMTP."
 
-#: petition/admin.py:111 petition/admin.py:251
+#: pytition/petition/admin.py:111 pytition/petition/admin.py:251
 msgid "e.g.: petition@mydomain.tld"
 msgstr "ex. : petition@mon-domaine.tld"
 
-#: petition/admin.py:112 petition/admin.py:252
+#: pytition/petition/admin.py:112 pytition/petition/admin.py:252
 msgid "If you don't have a real email account, leave 'localhost'."
 msgstr "Si vous n'avez pas de vrai compte mail, laissez 'localhost'."
 
-#: petition/admin.py:113 petition/admin.py:253
+#: pytition/petition/admin.py:113 pytition/petition/admin.py:253
 msgid ""
 "25 for cleartext connection, 587 for STARTTLS, 465 for TLS. Prefer TLS if "
 "the email server supports it."
@@ -237,13 +238,13 @@ msgstr ""
 "25 pour une connexion en clair (non chiffrée), 587 pour STARTTLS, 465 pour "
 "TLS. Préférez TLS si le serveur mail le supporte."
 
-#: petition/admin.py:114 petition/admin.py:115 petition/admin.py:254
-#: petition/admin.py:255
+#: pytition/petition/admin.py:114 pytition/petition/admin.py:115
+#: pytition/petition/admin.py:254 pytition/petition/admin.py:255
 msgid "Leave empty if you don't use any account autentication."
 msgstr ""
 "Laissez vide si vous n'utilisez pas d'identification pour votre compte."
 
-#: petition/admin.py:116 petition/admin.py:256
+#: pytition/petition/admin.py:116 pytition/petition/admin.py:256
 msgid ""
 "SMTP connection encrypted via TLS, prefer this rather than STARTTLS if "
 "possible. Don't check both. The 2 settings are mutually exclusive."
@@ -252,7 +253,7 @@ msgstr ""
 "plutôt que STARTTLS si possible. Ne cochez pas les 2. Les 2 paramètres sont "
 "incompatibles entre eux."
 
-#: petition/admin.py:117 petition/admin.py:257
+#: pytition/petition/admin.py:117 pytition/petition/admin.py:257
 msgid ""
 "Connexion SMTP chiffrée via STARTTLS, préférez TLS à ce réglage. Ne pas "
 "cocher les 2. Les 2 réglages sont mutuellement exclusifs."
@@ -260,68 +261,68 @@ msgstr ""
 "Connexion SMTP chiffrée via STARTTLS, préférez TLS à ce réglage. Ne pas "
 "cocher les 2. Les 2 réglages sont mutuellement exclusifs."
 
-#: petition/admin.py:120
+#: pytition/petition/admin.py:120
 msgid "Petition title"
 msgstr "Titre de la pétition"
 
-#: petition/admin.py:121 petition/admin.py:261
+#: pytition/petition/admin.py:121 pytition/petition/admin.py:261
 msgid "Petition text"
 msgstr "Texte de la pétition"
 
-#: petition/admin.py:122 petition/admin.py:262
+#: pytition/petition/admin.py:122 pytition/petition/admin.py:262
 msgid "Side text, on top of form"
 msgstr "Texte à-côté, au dessus du formulaire"
 
-#: petition/admin.py:123 petition/admin.py:263
+#: pytition/petition/admin.py:123 pytition/petition/admin.py:263
 msgid "Signature target number"
 msgstr "Objectif en nombre de signatures"
 
-#: petition/admin.py:124
+#: pytition/petition/admin.py:124
 msgid "Number of paper (or other external medium) signatures"
 msgstr "Nombre de signatures papier (ou tout autre medium)"
 
-#: petition/admin.py:125
+#: pytition/petition/admin.py:125
 msgid "Enable paper signatures accounting"
 msgstr "Activer le comptage des signatures papier"
 
-#: petition/admin.py:126 petition/admin.py:264
+#: pytition/petition/admin.py:126 pytition/petition/admin.py:264
 msgid "Direction of linear gradient for background color"
 msgstr "Direction du dégradé linéaire de la couleur de fond"
 
-#: petition/admin.py:127 petition/admin.py:265
+#: pytition/petition/admin.py:127 pytition/petition/admin.py:265
 msgid "Source color for linear gradient"
 msgstr "Couleur source du dégradé linéaire"
 
-#: petition/admin.py:128 petition/admin.py:266
+#: pytition/petition/admin.py:128 pytition/petition/admin.py:266
 msgid "Destinatoin color for linear gradient"
 msgstr "Couleur de destination pour le dégradé linéaire"
 
-#: petition/admin.py:129 petition/admin.py:267
+#: pytition/petition/admin.py:129 pytition/petition/admin.py:267
 msgid "Color for monochrome background color"
 msgstr "Couleur pour les fonds monochromes"
 
-#: petition/admin.py:130 petition/admin.py:268
+#: pytition/petition/admin.py:130 pytition/petition/admin.py:268
 msgid "Footer text"
 msgstr "Texte de pied de page"
 
-#: petition/admin.py:131 petition/admin.py:269
+#: pytition/petition/admin.py:131 pytition/petition/admin.py:269
 msgid "Footer links"
 msgstr "Liens de pied de page"
 
-#: petition/admin.py:132 petition/admin.py:270
+#: pytition/petition/admin.py:132 pytition/petition/admin.py:270
 msgid "Description for Twitter/Facebook cards"
 msgstr "Description pour la vignette Twitter/Facebook"
 
-#: petition/admin.py:133 petition/admin.py:271
+#: pytition/petition/admin.py:133 pytition/petition/admin.py:271
 msgid "Picture for Twitter/Facebook cards"
 msgstr "Image pour la vignette Twitter/Facebook"
 
-#: petition/admin.py:134 petition/admin.py:272
+#: pytition/petition/admin.py:134 pytition/petition/admin.py:272
 msgid "Is the petition associated with a newsletter?"
 msgstr ""
 "Cette pétition est-elle associée à une liste de diffusion (newsletter) ?"
 
-#: petition/admin.py:135 petition/admin.py:273
+#: pytition/petition/admin.py:135 pytition/petition/admin.py:273
 msgid ""
 "Data structure to be sent in order to subscribe someone to the newsletter in "
 "case of HTTP method"
@@ -329,7 +330,7 @@ msgstr ""
 "Structure de donnée à envoyer afin d'abonner quelqu'un à la liste de "
 "diffusion, dans le cas de l'utilisation de la méthode HTTP"
 
-#: petition/admin.py:136 petition/admin.py:274
+#: pytition/petition/admin.py:136 pytition/petition/admin.py:274
 msgid ""
 "Name of the field which should contain the email value in the PHP data "
 "structure"
@@ -337,172 +338,161 @@ msgstr ""
 "Nom du champ qui doit contenir l'adresse e-mail dans la structure de donnée "
 "PHP"
 
-#: petition/admin.py:137 petition/admin.py:275
+#: pytition/petition/admin.py:137 pytition/petition/admin.py:275
 msgid "HTTP URL for newsletter subscription"
 msgstr "URL HTTP d'inscription à la liste de diffusion"
 
-#: petition/admin.py:138 petition/admin.py:276
+#: pytition/petition/admin.py:138 pytition/petition/admin.py:276
 msgid "Email subject for newsletter subscription command"
 msgstr ""
 "Sujet de l'e-mail qui contient la commande d'inscription à la liste de "
 "diffusion"
 
-#: petition/admin.py:139 petition/admin.py:277
+#: pytition/petition/admin.py:139 pytition/petition/admin.py:277
 msgid "FROM field for newsletter subscription command"
 msgstr ""
 "Expéditeur de l'e-mail qui contient la commande d'inscription à la liste de "
 "diffusion"
 
-#: petition/admin.py:140 petition/admin.py:278
+#: pytition/petition/admin.py:140 pytition/petition/admin.py:278
 msgid "TO field for newsletter subscription command"
 msgstr ""
 "Destinataire (sympa/mailman etc) de l'e-mail qui contient la commande "
 "d'inscription à la liste de diffusion"
 
-#: petition/admin.py:141 petition/admin.py:279
+#: pytition/petition/admin.py:141 pytition/petition/admin.py:279
 msgid "Newsletter subscription method"
 msgstr "Méthode d'inscription à la liste de diffusion"
 
-#: petition/admin.py:142 petition/admin.py:280
+#: pytition/petition/admin.py:142 pytition/petition/admin.py:280
 msgid "Puslibhed"
 msgstr "Publiée"
 
-#: petition/admin.py:143 petition/admin.py:281
+#: pytition/petition/admin.py:143 pytition/petition/admin.py:281
 msgid "Form label text of newsletter subscription checkbox"
 msgstr ""
 "Texte du label de la case à cocher d'inscription à la liste de diffusion"
 
-#: petition/admin.py:144 petition/admin.py:282
+#: pytition/petition/admin.py:144 pytition/petition/admin.py:282
 msgid "Sign form footer text"
 msgstr "Texte de pied de page du formulaire"
 
-#: petition/admin.py:145 petition/admin.py:283
+#: pytition/petition/admin.py:145 pytition/petition/admin.py:283
 msgid "Organization Twitter handle"
 msgstr "Nom d'utilisateur Twitter de l'organisation"
 
-#: petition/admin.py:146 petition/admin.py:284
+#: pytition/petition/admin.py:146 pytition/petition/admin.py:284
 msgid "Use custom e-mail settings?"
 msgstr "Utiliser une configuration particulière de mail ?"
 
-#: petition/admin.py:147 petition/admin.py:285
+#: pytition/petition/admin.py:147 pytition/petition/admin.py:285
 msgid "Confirmation email Reply-to address"
 msgstr "Adresse de réponse de l'e-mail de confirmation"
 
-#: petition/admin.py:148 petition/admin.py:286
+#: pytition/petition/admin.py:148 pytition/petition/admin.py:286
 msgid "SMTP server hostname"
 msgstr "Nom d'hôte du serveur SMTP"
 
-#: petition/admin.py:149 petition/admin.py:287
+#: pytition/petition/admin.py:149 pytition/petition/admin.py:287
 msgid "SMTP port"
 msgstr "Port SMTP"
 
-#: petition/admin.py:150 petition/admin.py:288
+#: pytition/petition/admin.py:150 pytition/petition/admin.py:288
 msgid "SMTP username"
 msgstr "Nom d'utilisateur SMTP"
 
-#: petition/admin.py:151 petition/admin.py:289
+#: pytition/petition/admin.py:151 pytition/petition/admin.py:289
 msgid "SMTP password"
 msgstr "Mot de passe SMTP"
 
-#: petition/admin.py:152 petition/admin.py:290
+#: pytition/petition/admin.py:152 pytition/petition/admin.py:290
 msgid "SMTP via TLS?"
 msgstr "SMTP via TLS ?"
 
-#: petition/admin.py:153 petition/admin.py:291
+#: pytition/petition/admin.py:153 pytition/petition/admin.py:291
 msgid "SMTP via STARTTLS?"
 msgstr "SMTP via STARTTLS ?"
 
-#: petition/admin.py:164
+#: pytition/petition/admin.py:164
 msgid "To whom is this petition?"
 msgstr "À qui appartient cette pétition ?"
 
-#: petition/admin.py:169 petition/admin.py:305
+#: pytition/petition/admin.py:169 pytition/petition/admin.py:305
 msgid "Content of the petition"
 msgstr "Contenu de la pétition"
 
-#: petition/admin.py:175 petition/admin.py:310
+#: pytition/petition/admin.py:175 pytition/petition/admin.py:310
 msgid "Background color"
 msgstr "Couleur de fond"
 
-#: petition/admin.py:180 petition/admin.py:315
+#: pytition/petition/admin.py:180 pytition/petition/admin.py:315
 msgid "Setup of the newsletter associated to the petition"
 msgstr "Configuration de la liste de diffusion associée à la pétition"
 
-#: petition/admin.py:191 petition/admin.py:326
+#: pytition/petition/admin.py:191 pytition/petition/admin.py:326
 msgid "Confirmation email setup"
 msgstr "Paramétrage de l'e-mail de confirmation"
 
-#: petition/admin.py:196 petition/admin.py:331
+#: pytition/petition/admin.py:196 pytition/petition/admin.py:331
 msgid "Petition meta-data for social networks"
 msgstr "Méta-données de la pétition pour les réseaux sociaux"
 
-#: petition/admin.py:200
+#: pytition/petition/admin.py:200
 msgid "Publish the petition"
 msgstr "Publier la pétition"
 
-#: petition/admin.py:208
+#: pytition/petition/admin.py:208
 msgid "Unconfirmed signatures"
 msgstr "Signatures non confirmées"
 
-#: petition/admin.py:212
+#: pytition/petition/admin.py:212
 msgid "Confirmed signatures"
 msgstr "Signatures confirmées"
 
-#: petition/admin.py:260
+#: pytition/petition/admin.py:260
 msgid "Petition template name"
 msgstr "Nom du gabarit de pétition"
 
-#: petition/admin.py:300
+#: pytition/petition/admin.py:300
 msgid "To whom is this petition template?"
 msgstr "À qui appartient cette pétition ?"
 
-#: petition/forms.py:29
+#: pytition/petition/forms.py:24
 msgid "First name *"
 msgstr "Prénom *"
 
-#: petition/forms.py:31
+#: pytition/petition/forms.py:25
 msgid "Last name *"
 msgstr "Nom *"
 
-#: petition/forms.py:33 petition/models.py:455
+#: pytition/petition/forms.py:26 pytition/petition/models.py:441
 msgid "Phone number"
 msgstr "Numéro de téléphone"
 
-#: petition/forms.py:35
+#: pytition/petition/forms.py:27
 msgid "Email address *"
 msgstr "Adresse email *"
 
-#: petition/forms.py:65
+#: pytition/petition/forms.py:66
 msgid "There is already a petition with this title"
 msgstr "Il y a déjà une pétition avec ce titre"
 
-#: petition/forms.py:77
+#: pytition/petition/forms.py:78
 msgid "You should either provide an org name or a user name"
 msgstr ""
 "Vous devez obligatoirement mettre soit un nom d'utilisateur soit un nom "
 "d'organisation"
 
-#: petition/forms.py:88
+#: pytition/petition/forms.py:89
 msgid "Publish the petition now?"
 msgstr "Publier la pétition maintenant ?"
 
-#: petition/forms.py:89 petition/templates/petition/new_petition_step3.html:28
+#: pytition/petition/forms.py:90
+#: pytition/petition/templates/petition/new_petition_step3.html:26
 msgid "Save & Configure"
 msgstr "Sauvegarder et configurer"
 
-#: petition/forms.py:91
-msgid "Use template"
-msgstr "Nouveau gabarit de pétition"
-
-#: petition/forms.py:92
-msgid "Template id"
-msgstr "Nom du gabarit"
-
-#: petition/forms.py:108
-msgid "Show publication date"
-msgstr "Afficher date de publication"
-
-#: petition/forms.py:121
+#: pytition/petition/forms.py:117
 msgid ""
 "Your contact email. It will be used as \"Reply-To\" field of the "
 "confirmation email sent to signatories. People responding to confirmation "
@@ -512,278 +502,285 @@ msgstr ""
 "mail de confirmation envoyé aux signataires. Les gens qui répondront à l'e-"
 "mail de confirmation vont au final répondre à cette adresse."
 
-#: petition/forms.py:145
+#: pytition/petition/forms.py:134
 msgid "Does this petition have a newsletter?"
 msgstr ""
 "Cette pétition est-elle associée à une liste de diffusion (newsletter) ?"
 
-#: petition/forms.py:159
+#: pytition/petition/forms.py:148
 msgid "Use TLS?"
 msgstr "Utiliser TLS ?"
 
-#: petition/forms.py:160
+#: pytition/petition/forms.py:149
 msgid "Use STARTTLS?"
 msgstr "SMTP via STARTTLS ?"
 
-#: petition/forms.py:172
+#: pytition/petition/forms.py:161
 msgid "You cannot select both TLS and STARTTLS."
 msgstr "Vous ne pouvez pas choisir TLS et STARTTLS simultanément."
 
-#: petition/forms.py:175
+#: pytition/petition/forms.py:164
 msgid "SMTP port must be >= 1 and <= 65535"
 msgstr "Le port SMTP doit être >= 1 et <= 65535"
 
-#: petition/forms.py:207
+#: pytition/petition/forms.py:196
 msgid "Wrong answer"
 msgstr "Mauvaise réponse"
 
-#: petition/forms.py:251 petition/templates/petition/account_settings.html:95
+#: pytition/petition/forms.py:240
+#: pytition/petition/templates/petition/account_settings.html:95
 msgid "DROP MY ACCOUNT"
 msgstr "SUPPRIMER MON COMPTE"
 
-#: petition/forms.py:252
+#: pytition/petition/forms.py:241
 msgid "You miss-typed the validation code"
 msgstr "Code de validation incorrect"
 
-#: petition/forms.py:266
+#: pytition/petition/forms.py:255
 msgid "This is an invalid Organization name. Please try something else."
 msgstr "Nom d'organisation invalide, essayez autre chose."
 
-#: petition/helpers.py:45 petition/views.py:357 petition/views.py:380
-#: petition/views.py:385 petition/views.py:408 petition/views.py:501
-#: petition/views.py:511 petition/views.py:527 petition/views.py:535
+#: pytition/petition/helpers.py:45 pytition/petition/views.py:355
+#: pytition/petition/views.py:378 pytition/petition/views.py:383
+#: pytition/petition/views.py:406 pytition/petition/views.py:499
+#: pytition/petition/views.py:509 pytition/petition/views.py:525
+#: pytition/petition/views.py:533
 msgid "not found"
 msgstr "introuvable"
 
-#: petition/helpers.py:52 petition/views.py:908
+#: pytition/petition/helpers.py:52 pytition/petition/views.py:921
 msgid "You are not part of this organization"
 msgstr "Vous ne faites pas partie de cette organisation"
 
-#: petition/helpers.py:61
+#: pytition/petition/helpers.py:61
 msgid "Petition does not exist"
 msgstr "Cette pétition n'existe pas"
 
-#: petition/helpers.py:77
+#: pytition/petition/helpers.py:77
 msgid "This Petition has been moderated!"
 msgstr "Cette pétition a été modérée !"
 
-#: petition/helpers.py:79
+#: pytition/petition/helpers.py:79
 msgid "This Petition is not published yet!"
 msgstr "Cette pétition n'est pas encore publiée !"
 
-#: petition/helpers.py:100
+#: pytition/petition/helpers.py:100
 msgid "Confirm your signature to our petition"
 msgstr "Confirmez votre signature à notre pétition"
 
-#: petition/helpers.py:111
+#: pytition/petition/helpers.py:111
 msgid "Account created !"
 msgstr "Compte créé !"
 
-#: petition/models.py:29 petition/models.py:90
+#: pytition/petition/models.py:27 pytition/petition/models.py:88
 msgid "Default petition template"
 msgstr "Gabarit de pétition par défaut"
 
-#: petition/models.py:177 petition/templates/layouts/wizard_layout.html:18
-#: petition/templates/petition/new_petition_step1.html:13
+#: pytition/petition/models.py:175
+#: pytition/petition/templates/layouts/wizard_layout.html:18
+#: pytition/petition/templates/petition/new_petition_step1.html:13
 msgid "Title"
 msgstr "Titre"
 
-#: petition/models.py:322
+#: pytition/petition/models.py:310
 msgid "Thank you for confirming your signature!"
 msgstr "Merci d'avoir confirmé votre signature !"
 
-#: petition/models.py:428
+#: pytition/petition/models.py:419
 msgid "This petition is buggy. Sorry about that!"
 msgstr "Désolé, il y a un problème avec cette pétition !"
 
-#: petition/models.py:453 petition/templates/petition/signature_data.html:85
+#: pytition/petition/models.py:439
+#: pytition/petition/templates/petition/signature_data.html:85
 msgid "First name"
 msgstr "Prénom"
 
-#: petition/models.py:454 petition/templates/petition/signature_data.html:86
+#: pytition/petition/models.py:440
+#: pytition/petition/templates/petition/signature_data.html:86
 msgid "Last name"
 msgstr "Nom"
 
-#: petition/models.py:456
+#: pytition/petition/models.py:442
 msgid "Email address"
 msgstr "Adresse email"
 
-#: petition/models.py:458
+#: pytition/petition/models.py:444
 msgid "Confirmed"
 msgstr "Confirmé"
 
-#: petition/models.py:459
+#: pytition/petition/models.py:445
 msgid "Petition"
 msgstr "Pétition"
 
-#: petition/models.py:460
+#: pytition/petition/models.py:446
 msgid "Subscribed to mailing list"
 msgstr "Abonné à la liste de diffusion"
 
-#: petition/models.py:461 petition/templates/petition/signature_data.html:91
+#: pytition/petition/models.py:447
+#: pytition/petition/templates/petition/signature_data.html:91
 msgid "Date"
 msgstr "Date"
 
-#: petition/models.py:467
+#: pytition/petition/models.py:453
 msgid "You already signed the petition"
 msgstr "Vous avez déjà signé la pétition"
 
-#: petition/models.py:592
+#: pytition/petition/models.py:569
 msgid "A permlink cannot be empty. Please enter something."
 msgstr "Un permalien ne peut pas être vide. Entrez quelque chose svp."
 
-#: petition/models.py:603
+#: pytition/petition/models.py:580
 msgid "Organization related to these permissions"
 msgstr "Organisation liée à ces permissions"
 
-#: petition/models.py:604
+#: pytition/petition/models.py:581
 msgid "User related to these permissions"
 msgstr "Utilisateur lié à ces permissions"
 
-#: petition/models.py:678
+#: pytition/petition/models.py:655
 msgid "message"
 msgstr "message"
 
-#: petition/templates/layouts/base.html:12
+#: pytition/petition/templates/layouts/base.html:12
 msgid "Homepage"
 msgstr "Accueil"
 
-#: petition/templates/layouts/nav-useractions.html:13
+#: pytition/petition/templates/layouts/nav-useractions.html:13
 msgid "Your dashboard"
 msgstr "Votre tableau de bord"
 
-#: petition/templates/layouts/nav-useractions.html:27
+#: pytition/petition/templates/layouts/nav-useractions.html:27
 msgid "New Petition"
 msgstr "Nouvelle pétition"
 
-#: petition/templates/layouts/nav-useractions.html:31
+#: pytition/petition/templates/layouts/nav-useractions.html:31
 msgid "New Organization"
 msgstr "Nouvelle organisation"
 
-#: petition/templates/layouts/nav-useractions.html:36
+#: pytition/petition/templates/layouts/nav-useractions.html:36
 msgid "Settings"
 msgstr "Paramètres"
 
-#: petition/templates/layouts/nav-useractions.html:40
+#: pytition/petition/templates/layouts/nav-useractions.html:40
 msgid "Logout"
 msgstr "Déconnexion"
 
-#: petition/templates/layouts/nav-useractions.html:47
-#: petition/templates/registration/login.html:31
+#: pytition/petition/templates/layouts/nav-useractions.html:47
+#: pytition/petition/templates/registration/login.html:31
 msgid "Login"
 msgstr "Connexion"
 
-#: petition/templates/layouts/nav.html:23
+#: pytition/petition/templates/layouts/nav.html:16
 msgid "Report to moderation"
 msgstr "Signaler à la modération"
 
-#: petition/templates/layouts/nav.html:46
-#: petition/templates/layouts/nav_dashboard.html:35
+#: pytition/petition/templates/layouts/nav.html:39
+#: pytition/petition/templates/layouts/nav_dashboard.html:33
 msgid "Search for petition"
 msgstr "Rechercher des pétitions"
 
-#: petition/templates/layouts/nav.html:48
-#: petition/templates/layouts/nav_dashboard.html:37
+#: pytition/petition/templates/layouts/nav.html:41
+#: pytition/petition/templates/layouts/nav_dashboard.html:35
 msgid "Search"
 msgstr "Rechercher"
 
-#: petition/templates/layouts/nav.html:61
+#: pytition/petition/templates/layouts/nav.html:54
 msgid "Thank you for your reporting!"
 msgstr "Merci pour votre signalement !"
 
-#: petition/templates/layouts/nav.html:62
+#: pytition/petition/templates/layouts/nav.html:55
 msgid "Reporting failed, please retry later."
 msgstr "Le signalement a bugué, ré-essayez plus tard svp."
 
-#: petition/templates/layouts/nav.html:66
+#: pytition/petition/templates/layouts/nav.html:59
 msgid "Report this petition to moderation"
 msgstr "Signaler cette pétition à la modération"
 
-#: petition/templates/layouts/nav.html:72
+#: pytition/petition/templates/layouts/nav.html:65
 msgid "Why do you want to report this petition?"
 msgstr "Pourquoi voulez-vous signaler cette pétition ?"
 
-#: petition/templates/layouts/nav.html:83
+#: pytition/petition/templates/layouts/nav.html:76
 msgid "You are about to report this petition to moderation."
 msgstr "Vous êtes sur le point de signaler cette pétition à la modération."
 
-#: petition/templates/layouts/nav.html:88
+#: pytition/petition/templates/layouts/nav.html:81
 msgid "Report"
 msgstr "Signaler"
 
-#: petition/templates/layouts/nav.html:89
-#: petition/templates/petition/petition_list.html:109
-#: petition/templates/petition/transfer_petition.html:63
+#: pytition/petition/templates/layouts/nav.html:82
+#: pytition/petition/templates/petition/petition_list.html:109
+#: pytition/petition/templates/petition/transfer_petition.html:63
 msgid "Cancel"
 msgstr "Annuler"
 
-#: petition/templates/layouts/nav_dashboard.html:9
-#: petition/templates/layouts/nav_dashboard.html:11
-#: petition/templates/petition/back_to_dashboard.html:3
-#: petition/templates/petition/back_to_dashboard.html:5
+#: pytition/petition/templates/layouts/nav_dashboard.html:8
+#: pytition/petition/templates/layouts/nav_dashboard.html:10
+#: pytition/petition/templates/petition/back_to_dashboard.html:3
+#: pytition/petition/templates/petition/back_to_dashboard.html:5
 msgid "Back to dashboard"
 msgstr "Retourner au tableau de bord"
 
-#: petition/templates/layouts/wizard_layout.html:15
+#: pytition/petition/templates/layouts/wizard_layout.html:15
 msgid "Create a new petition!"
 msgstr "Créer une pétition !"
 
-#: petition/templates/layouts/wizard_layout.html:19
+#: pytition/petition/templates/layouts/wizard_layout.html:19
 msgid "Give a title to your petition"
 msgstr "Donnez un titre à votre pétition"
 
-#: petition/templates/layouts/wizard_layout.html:20
-#: petition/templates/petition/edit_petition.html:55
-#: petition/templates/petition/edit_petition.html:325
-#: petition/templates/petition/edit_petition.html:331
+#: pytition/petition/templates/layouts/wizard_layout.html:20
+#: pytition/petition/templates/petition/edit_petition.html:55
+#: pytition/petition/templates/petition/edit_petition.html:261
+#: pytition/petition/templates/petition/edit_petition.html:267
 msgid "Content"
 msgstr "Contenu"
 
-#: petition/templates/layouts/wizard_layout.html:21
+#: pytition/petition/templates/layouts/wizard_layout.html:21
 msgid "Write your petition content"
 msgstr "Rédigez votre pétition"
 
-#: petition/templates/layouts/wizard_layout.html:22
+#: pytition/petition/templates/layouts/wizard_layout.html:22
 msgid "Publish"
 msgstr "Publier"
 
-#: petition/templates/layouts/wizard_layout.html:23
+#: pytition/petition/templates/layouts/wizard_layout.html:23
 msgid "Save your petition and publish it if it's ready"
 msgstr "Sauvegardez votre pétition et publiez-la si elle est prête"
 
-#: petition/templates/petition/account_settings.html:10
+#: pytition/petition/templates/petition/account_settings.html:10
 msgid "Personal Settings"
 msgstr "Paramètres personnels"
 
-#: petition/templates/petition/account_settings.html:11
-#: petition/templates/petition/account_settings.html:21
+#: pytition/petition/templates/petition/account_settings.html:11
+#: pytition/petition/templates/petition/account_settings.html:21
 msgid "Personal Information"
 msgstr "Informations personnelles"
 
-#: petition/templates/petition/account_settings.html:12
+#: pytition/petition/templates/petition/account_settings.html:12
 msgid "Change Password"
 msgstr "Changer de mot de passe"
 
-#: petition/templates/petition/account_settings.html:13
-#: petition/templates/petition/account_settings.html:41
-#: petition/templates/petition/user_org_list.html:4
+#: pytition/petition/templates/petition/account_settings.html:13
+#: pytition/petition/templates/petition/account_settings.html:41
+#: pytition/petition/templates/petition/user_org_list.html:4
 msgid "Organizations"
 msgstr "Organisations"
 
-#: petition/templates/petition/account_settings.html:14
+#: pytition/petition/templates/petition/account_settings.html:14
 msgid "Delete your account"
 msgstr "Supprimer votre compte"
 
-#: petition/templates/petition/account_settings.html:25
+#: pytition/petition/templates/petition/account_settings.html:25
 msgid "Update"
 msgstr "Mettre à jour"
 
-#: petition/templates/petition/account_settings.html:31
-#: petition/templates/petition/account_settings.html:35
+#: pytition/petition/templates/petition/account_settings.html:31
+#: pytition/petition/templates/petition/account_settings.html:35
 msgid "Change password"
 msgstr "Changer de mot de passe"
 
-#: petition/templates/petition/account_settings.html:63
+#: pytition/petition/templates/petition/account_settings.html:63
 msgid ""
 "You cannot leave an organization where you are either the last administrator "
 "or the last member"
@@ -791,19 +788,19 @@ msgstr ""
 "Vous ne pouvez pas quitter une organisation dont vous êtes le dernier "
 "administrateur ou le dernier membre"
 
-#: petition/templates/petition/account_settings.html:72
+#: pytition/petition/templates/petition/account_settings.html:72
 msgid "You are not part of any organization"
 msgstr "Vous ne faites partie d'aucune organisation"
 
-#: petition/templates/petition/account_settings.html:75
+#: pytition/petition/templates/petition/account_settings.html:75
 msgid "Create an Organization"
 msgstr "Créer une organisation"
 
-#: petition/templates/petition/account_settings.html:80
+#: pytition/petition/templates/petition/account_settings.html:80
 msgid "Delete Account"
 msgstr "Supprimer votre compte"
 
-#: petition/templates/petition/account_settings.html:89
+#: pytition/petition/templates/petition/account_settings.html:89
 msgid ""
 "\n"
 "                                            WARNING: If you do this, your "
@@ -822,26 +819,26 @@ msgstr ""
 "confirmation :\n"
 "                                        "
 
-#: petition/templates/petition/account_settings.html:102
-#: petition/templates/petition/edit_petition.html:229
-#: petition/templates/petition/petition_list.html:108
-#: petition/templates/petition/template_list.html:40
+#: pytition/petition/templates/petition/account_settings.html:102
+#: pytition/petition/templates/petition/edit_petition.html:167
+#: pytition/petition/templates/petition/petition_list.html:108
+#: pytition/petition/templates/petition/template_list.html:40
 msgid "Delete"
 msgstr "Supprimer"
 
-#: petition/templates/petition/account_settings.html:115
+#: pytition/petition/templates/petition/account_settings.html:115
 msgid "Leaving an organization"
 msgstr "Quitter l'organisation"
 
-#: petition/templates/petition/account_settings.html:121
+#: pytition/petition/templates/petition/account_settings.html:121
 msgid "Are you sure you want to leave"
 msgstr "Voulez-vous vraiment quitter"
 
-#: petition/templates/petition/confirmation_email.html:10
+#: pytition/petition/templates/petition/confirmation_email.html:10
 msgid "Thank you"
 msgstr "Merci"
 
-#: petition/templates/petition/confirmation_email.html:12
+#: pytition/petition/templates/petition/confirmation_email.html:12
 msgid ""
 "\n"
 "Now, in order to confirm your signature, you only need to click here :\n"
@@ -849,11 +846,11 @@ msgstr ""
 "\n"
 "Pour confirmer votre signature, il vous reste simplement à cliquer ici : \n"
 
-#: petition/templates/petition/confirmation_email.html:17
+#: pytition/petition/templates/petition/confirmation_email.html:17
 msgid "See you soon!"
 msgstr "À bientôt !"
 
-#: petition/templates/petition/demo_text.html:3
+#: pytition/petition/templates/petition/demo_text.html:3
 msgid ""
 "<span style=\"color: red;font-weight: bold;\">Demonstration website (please "
 "DON'T put real petitions here!)</span><br/> This tool is free and open-"
@@ -869,122 +866,92 @@ msgstr ""
 "a><br> La documentation est disponible sur <a href=\"https://pytition."
 "readthedocs.io\">ReadTheDocs</a>"
 
-#: petition/templates/petition/edit_petition.html:28
+#: pytition/petition/templates/petition/edit_petition.html:28
 msgid "Petition settings"
 msgstr "Paramètres de la pétition"
 
-#: petition/templates/petition/edit_petition.html:46
-#: petition/templates/petition/petition_list.html:56
+#: pytition/petition/templates/petition/edit_petition.html:46
+#: pytition/petition/templates/petition/petition_list.html:56
 msgid "Not published"
 msgstr "Non publiée"
 
-#: petition/templates/petition/edit_petition.html:48
-#: petition/templates/petition/petition_list.html:58
+#: pytition/petition/templates/petition/edit_petition.html:48
+#: pytition/petition/templates/petition/petition_list.html:58
 msgid "Published"
 msgstr "Publiée"
 
-#: petition/templates/petition/edit_petition.html:57
-#: petition/templates/petition/edit_petition.html:339
-#: petition/templates/petition/edit_petition.html:345
+#: pytition/petition/templates/petition/edit_petition.html:57
+#: pytition/petition/templates/petition/edit_petition.html:275
+#: pytition/petition/templates/petition/edit_petition.html:281
 msgid "Style & Look"
 msgstr "Style & apparence"
 
-#: petition/templates/petition/edit_petition.html:59
-#: petition/templates/petition/edit_petition.html:367
-#: petition/templates/petition/edit_petition.html:373
+#: pytition/petition/templates/petition/edit_petition.html:59
+#: pytition/petition/templates/petition/edit_petition.html:303
+#: pytition/petition/templates/petition/edit_petition.html:309
 msgid "Social Networks"
 msgstr "Réseaux sociaux"
 
-#: petition/templates/petition/edit_petition.html:61
-#: petition/templates/petition/edit_petition.html:353
-#: petition/templates/petition/edit_petition.html:359
+#: pytition/petition/templates/petition/edit_petition.html:61
+#: pytition/petition/templates/petition/edit_petition.html:289
+#: pytition/petition/templates/petition/edit_petition.html:295
 msgid "E-mail setup"
 msgstr "Configuration des mails"
 
-#: petition/templates/petition/edit_petition.html:64
-#: petition/templates/petition/edit_petition.html:381
-#: petition/templates/petition/edit_petition.html:387
+#: pytition/petition/templates/petition/edit_petition.html:63
+#: pytition/petition/templates/petition/edit_petition.html:317
+#: pytition/petition/templates/petition/edit_petition.html:323
 msgid "Newsletter setup"
 msgstr "Configuration de la liste de diffusion"
 
-#: petition/templates/petition/edit_petition.html:67
+#: pytition/petition/templates/petition/edit_petition.html:65
 msgid "Preview petition"
 msgstr "Prévisualiser la pétition"
 
-#: petition/templates/petition/edit_petition.html:74
-#: petition/templates/petition/edit_petition.html:203
-#: petition/templates/petition/edit_petition.html:242
-#: petition/templates/petition/edit_petition.html:249
-#: petition/templates/petition/edit_petition.html:257
-#: petition/templates/petition/new_petition_step3.html:32
+#: pytition/petition/templates/petition/edit_petition.html:72
+#: pytition/petition/templates/petition/edit_petition.html:141
+#: pytition/petition/templates/petition/edit_petition.html:180
+#: pytition/petition/templates/petition/edit_petition.html:187
+#: pytition/petition/templates/petition/edit_petition.html:194
+#: pytition/petition/templates/petition/new_petition_step3.html:30
 msgid "Save"
 msgstr "Sauvegarder"
 
-#: petition/templates/petition/edit_petition.html:82
+#: pytition/petition/templates/petition/edit_petition.html:80
 msgid "Twitter description"
 msgstr "Description Twitter"
 
-#: petition/templates/petition/edit_petition.html:89
+#: pytition/petition/templates/petition/edit_petition.html:87
 msgid "Org twitter handle"
 msgstr "Nom d'utilisateur Twitter de l'organisation"
 
-#: petition/templates/petition/edit_petition.html:96
-#: petition/templates/petition/edit_petition.html:101
-msgid "Enable email share button?"
-msgstr "Activer le bouton de partage d'email ?"
+#: pytition/petition/templates/petition/edit_petition.html:94
+#: pytition/petition/templates/petition/edit_petition.html:99
+msgid "Enable share buttons?"
+msgstr "Activer les boutons de partage ?"
 
-#: petition/templates/petition/edit_petition.html:106
-#: petition/templates/petition/edit_petition.html:111
-msgid "Enable Facebook share button?"
-msgstr "Activer le bouton de partage Facebook ?"
-
-#: petition/templates/petition/edit_petition.html:116
-#: petition/templates/petition/edit_petition.html:121
-msgid "Enable Tumblr share button?"
-msgstr "Activer le bouton de partage de Tumblr ?"
-
-#: petition/templates/petition/edit_petition.html:126
-#: petition/templates/petition/edit_petition.html:131
-msgid "Enable LinkedIn share button?"
-msgstr "Activer le bouton de partage LinkedIn ?"
-
-#: petition/templates/petition/edit_petition.html:136
-#: petition/templates/petition/edit_petition.html:141
-msgid "Enable Twitter share button?"
-msgstr "Activer le bouton de partage Twitter ?"
-
-#: petition/templates/petition/edit_petition.html:146
-#: petition/templates/petition/edit_petition.html:151
-msgid "Enable Mastodon share button?"
-msgstr "Activer le bouton de partage Mastodon ?"
-
-#: petition/templates/petition/edit_petition.html:156
-#: petition/templates/petition/edit_petition.html:161
-msgid "Enable Whatsapp share button?"
-msgstr "Activer le bouton de partage Whatsapp ?"
-
-#: petition/templates/petition/edit_petition.html:168
+#: pytition/petition/templates/petition/edit_petition.html:106
 msgid "Twitter image"
 msgstr "Twitter image"
 
-#: petition/templates/petition/edit_petition.html:170
+#: pytition/petition/templates/petition/edit_petition.html:108
 msgid "Upload"
 msgstr "Envoi"
 
-#: petition/templates/petition/edit_petition.html:175
-#: petition/templates/petition/edit_petition.html:294
+#: pytition/petition/templates/petition/edit_petition.html:113
+#: pytition/petition/templates/petition/edit_petition.html:230
 msgid "Choose file"
 msgstr "Choisir le fichier"
 
-#: petition/templates/petition/edit_petition.html:183
+#: pytition/petition/templates/petition/edit_petition.html:121
 msgid "Image"
 msgstr "Image"
 
-#: petition/templates/petition/edit_petition.html:194
+#: pytition/petition/templates/petition/edit_petition.html:132
 msgid "Remove image"
 msgstr "Supprimer l'image"
 
-#: petition/templates/petition/edit_petition.html:207
+#: pytition/petition/templates/petition/edit_petition.html:145
 msgid ""
 "\n"
 "                A permlink (permanent link) is what allows you to share your "
@@ -1003,15 +970,15 @@ msgstr ""
 "d'un lien du type :\n"
 "            "
 
-#: petition/templates/petition/edit_petition.html:221
+#: pytition/petition/templates/petition/edit_petition.html:159
 msgid "Permlinks"
 msgstr "Permaliens"
 
-#: petition/templates/petition/edit_petition.html:222
+#: pytition/petition/templates/petition/edit_petition.html:160
 msgid "Actions"
 msgstr "Actions"
 
-#: petition/templates/petition/edit_petition.html:264
+#: pytition/petition/templates/petition/edit_petition.html:200
 msgid ""
 "\n"
 "            Beware: this preview shows the current state of the petition."
@@ -1027,23 +994,27 @@ msgstr ""
 "d'afficher la prévisualisation.\n"
 "            "
 
-#: petition/templates/petition/edit_petition.html:326
-#: petition/templates/petition/edit_petition.html:340
-#: petition/templates/petition/edit_petition.html:354
-#: petition/templates/petition/edit_petition.html:368
-#: petition/templates/petition/edit_petition.html:382
+#: pytition/petition/templates/petition/edit_petition.html:262
+#: pytition/petition/templates/petition/edit_petition.html:276
+#: pytition/petition/templates/petition/edit_petition.html:290
+#: pytition/petition/templates/petition/edit_petition.html:304
+#: pytition/petition/templates/petition/edit_petition.html:318
 msgid "unsaved"
 msgstr "modifications non sauvegardées"
 
-#: petition/templates/petition/edit_petition.html:467
+#: pytition/petition/templates/petition/edit_petition.html:403
 msgid "OK"
 msgstr "OK"
 
-#: petition/templates/petition/edit_template.html:5
+#: pytition/petition/templates/petition/edit_template.html:5
 msgid "Template settings"
 msgstr "Paramètres du gabarit"
 
-#: petition/templates/petition/generic_petition_list.html:40
+#: pytition/petition/templates/petition/generic_petition_list.html:37
+msgid "Sign!"
+msgstr "Signez !"
+
+#: pytition/petition/templates/petition/generic_petition_list.html:42
 #, python-format
 msgid ""
 "\n"
@@ -1062,45 +1033,57 @@ msgstr[1] ""
 "              %(signature_number)s signatures\n"
 "            "
 
-#: petition/templates/petition/index.html:32
+#: pytition/petition/templates/petition/index.html:11
+msgid "Welcome to Pytition"
+msgstr "Bienvenue sur Pytition"
+
+#: pytition/petition/templates/petition/index.html:12
+msgid "Make things change!"
+msgstr "Faites bouger les choses !"
+
+#: pytition/petition/templates/petition/index.html:17
 msgid "Create a petition"
 msgstr "Créer une pétition"
 
-#: petition/templates/petition/index.html:78
-#: petition/templates/petition/org_profile.html:24
-#: petition/templates/petition/user_profile.html:24
+#: pytition/petition/templates/petition/index.html:23
+msgid "View latest petitions"
+msgstr "Voir les dernières pétitions"
+
+#: pytition/petition/templates/petition/index.html:27
+#: pytition/petition/templates/petition/org_profile.html:24
+#: pytition/petition/templates/petition/user_profile.html:24
 msgid "Last Created"
 msgstr "Les plus récentes"
 
-#: petition/templates/petition/index.html:80
-#: petition/templates/petition/org_profile.html:26
-#: petition/templates/petition/user_profile.html:26
+#: pytition/petition/templates/petition/index.html:29
+#: pytition/petition/templates/petition/org_profile.html:26
+#: pytition/petition/templates/petition/user_profile.html:26
 msgid "First Created"
 msgstr "Les plus anciennes"
 
-#: petition/templates/petition/new_petition_step1.html:35
-#: petition/templates/petition/new_petition_step2.html:41
+#: pytition/petition/templates/petition/new_petition_step1.html:35
+#: pytition/petition/templates/petition/new_petition_step2.html:41
 msgid "Next"
 msgstr "Suivant"
 
-#: petition/templates/petition/new_petition_step2.html:39
-#: petition/templates/petition/new_petition_step3.html:49
+#: pytition/petition/templates/petition/new_petition_step2.html:39
+#: pytition/petition/templates/petition/new_petition_step3.html:47
 msgid "Previous step"
 msgstr "Étape précédente"
 
-#: petition/templates/petition/new_petition_step3.html:48
+#: pytition/petition/templates/petition/new_petition_step3.html:46
 msgid "First step"
 msgstr "Première étape"
 
-#: petition/templates/petition/new_template.html:7
+#: pytition/petition/templates/petition/new_template.html:7
 msgid "Create a petition template"
 msgstr "Créer un gabarit de pétition"
 
-#: petition/templates/petition/new_template.html:19
+#: pytition/petition/templates/petition/new_template.html:19
 msgid "Beware, you are creating a template, not a petition!"
 msgstr "Attention, vous êtes en train de créer un gabarit, pas une pétition !"
 
-#: petition/templates/petition/new_template.html:20
+#: pytition/petition/templates/petition/new_template.html:20
 msgid ""
 "\n"
 "                          <p class=\"mb-0\">A petition template allows you "
@@ -1116,53 +1099,53 @@ msgstr ""
 "même adresse e-mail \"Répondre à\" pour plusieurs de vos pétitions.</p>\n"
 "                      "
 
-#: petition/templates/petition/new_template.html:34
+#: pytition/petition/templates/petition/new_template.html:34
 msgid "Template name"
 msgstr "Nom du gabarit"
 
-#: petition/templates/petition/new_template.html:36
+#: pytition/petition/templates/petition/new_template.html:36
 msgid "My template name"
 msgstr "Nom de mon gabarit"
 
-#: petition/templates/petition/new_template.html:37
+#: pytition/petition/templates/petition/new_template.html:37
 msgid "Each template must have a different name"
 msgstr "Tous les gabarits doivent avoir un nom différent"
 
-#: petition/templates/petition/new_template.html:39
-#: petition/templates/petition/org_create.html:16
+#: pytition/petition/templates/petition/new_template.html:39
+#: pytition/petition/templates/petition/org_create.html:16
 msgid "Create"
 msgstr "Créer"
 
-#: petition/templates/petition/org_base.html:16
-#: petition/templates/petition/user_base.html:11
+#: pytition/petition/templates/petition/org_base.html:16
+#: pytition/petition/templates/petition/user_base.html:11
 msgid "Petitions"
 msgstr "Pétitions"
 
-#: petition/templates/petition/org_base.html:17
-#: petition/templates/petition/user_base.html:12
+#: pytition/petition/templates/petition/org_base.html:17
+#: pytition/petition/templates/petition/user_base.html:12
 msgid "New petition"
 msgstr "Nouvelle pétition"
 
-#: petition/templates/petition/org_base.html:25
-#: petition/templates/petition/user_base.html:19
+#: pytition/petition/templates/petition/org_base.html:25
+#: pytition/petition/templates/petition/user_base.html:19
 msgid "Petition templates"
 msgstr "Gabarit de pétition"
 
-#: petition/templates/petition/org_base.html:26
-#: petition/templates/petition/user_base.html:20
+#: pytition/petition/templates/petition/org_base.html:26
+#: pytition/petition/templates/petition/user_base.html:20
 msgid "Create a new petition template"
 msgstr "Créer un gabarit de pétition"
 
-#: petition/templates/petition/org_base.html:26
-#: petition/templates/petition/user_base.html:20
+#: pytition/petition/templates/petition/org_base.html:26
+#: pytition/petition/templates/petition/user_base.html:20
 msgid "New template"
 msgstr "Nouveau gabarit de pétition"
 
-#: petition/templates/petition/org_create.html:7
+#: pytition/petition/templates/petition/org_create.html:7
 msgid "Create an organization"
 msgstr "Créer une organisation"
 
-#: petition/templates/petition/org_dashboard.html:5
+#: pytition/petition/templates/petition/org_dashboard.html:5
 #, python-format
 msgid ""
 "\n"
@@ -1173,44 +1156,44 @@ msgstr ""
 "        Pétitions de '%(orgname)s'\n"
 "    "
 
-#: petition/templates/petition/org_invite_user.html:5
+#: pytition/petition/templates/petition/org_invite_user.html:5
 msgid "Invite user"
 msgstr "Inviter un utilisateur à devenir membre"
 
-#: petition/templates/petition/org_invite_user.html:10
+#: pytition/petition/templates/petition/org_invite_user.html:10
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: petition/templates/petition/org_member_list.html:3
+#: pytition/petition/templates/petition/org_member_list.html:3
 msgid "Members"
 msgstr "Membres"
 
-#: petition/templates/petition/org_member_list.html:11
+#: pytition/petition/templates/petition/org_member_list.html:11
 msgid ""
 "You cannot edit this member's permissions, you don\\'t have the correct "
 "permission"
 msgstr "Vous n'avez pas les droits pour modifier les droits de cet utilisateur"
 
-#: petition/templates/petition/org_member_list.html:15
+#: pytition/petition/templates/petition/org_member_list.html:15
 msgid "Edit this member's permissions"
 msgstr "Modifier les droits de cet utilisateur"
 
-#: petition/templates/petition/org_member_list.html:23
+#: pytition/petition/templates/petition/org_member_list.html:23
 msgid ""
 "You cannot remove this member from the organization, you don\\'t have the "
 "correct permission"
 msgstr ""
 "Vous n'avez pas les droits pour enlever cet utilisateur de l'organisation"
 
-#: petition/templates/petition/org_member_list.html:26
+#: pytition/petition/templates/petition/org_member_list.html:26
 msgid "Remove this member from the organization."
 msgstr "Enlever cet utilisateur de l'organisation."
 
-#: petition/templates/petition/org_member_list.html:39
+#: pytition/petition/templates/petition/org_member_list.html:39
 msgid "Unable to remove this member from the organization."
 msgstr "Impossible d'enlever cet utilisateur de l'organisation."
 
-#: petition/templates/petition/org_profile.html:5
+#: pytition/petition/templates/petition/org_profile.html:5
 #, python-format
 msgid ""
 "\n"
@@ -1221,63 +1204,63 @@ msgstr ""
 "        Profil de %(name)s\n"
 "    "
 
-#: petition/templates/petition/petition_change_form.html:19
-#: petition/templates/petition/signature_change_form.html:18
+#: pytition/petition/templates/petition/petition_change_form.html:19
+#: pytition/petition/templates/petition/signature_change_form.html:18
 msgid "Home"
 msgstr "Accueil"
 
-#: petition/templates/petition/petition_change_form.html:22
-#: petition/templates/petition/signature_change_form.html:21
+#: pytition/petition/templates/petition/petition_change_form.html:22
+#: pytition/petition/templates/petition/signature_change_form.html:21
 #, python-format
 msgid "Add %(name)s"
 msgstr "Ajouter %(name)s"
 
-#: petition/templates/petition/petition_change_form.html:34
-#: petition/templates/petition/signature_change_form.html:33
+#: pytition/petition/templates/petition/petition_change_form.html:34
+#: pytition/petition/templates/petition/signature_change_form.html:33
 msgid "History"
 msgstr "Historique"
 
-#: petition/templates/petition/petition_change_form.html:36
-#: petition/templates/petition/signature_change_form.html:35
+#: pytition/petition/templates/petition/petition_change_form.html:36
+#: pytition/petition/templates/petition/signature_change_form.html:35
 msgid "View on site"
 msgstr "Afficher sur le site"
 
-#: petition/templates/petition/petition_change_form.html:43
+#: pytition/petition/templates/petition/petition_change_form.html:43
 msgid "Generate confirmed signatures CSV file"
 msgstr "Générer un fichier CSV qui contient les signatures confirmées"
 
-#: petition/templates/petition/petition_change_form.html:46
+#: pytition/petition/templates/petition/petition_change_form.html:46
 msgid "Generate ALL-signatures CSV file"
 msgstr "Générer un fichier CSV qui contient toutes les signatures"
 
-#: petition/templates/petition/petition_change_form.html:48
+#: pytition/petition/templates/petition/petition_change_form.html:48
 msgid "Preview the petition"
 msgstr "Prévisualiser la pétition"
 
-#: petition/templates/petition/petition_change_form.html:50
+#: pytition/petition/templates/petition/petition_change_form.html:50
 msgid "Show the signatures"
 msgstr "Afficher les signatures"
 
-#: petition/templates/petition/petition_change_form.html:51
+#: pytition/petition/templates/petition/petition_change_form.html:51
 msgid "Show unconfirmed signatures"
 msgstr "Afficher les signatures non confirmées"
 
-#: petition/templates/petition/petition_change_form.html:61
-#: petition/templates/petition/signature_change_form.html:52
+#: pytition/petition/templates/petition/petition_change_form.html:61
+#: pytition/petition/templates/petition/signature_change_form.html:52
 msgid "Please correct the error below."
 msgstr "Corrigez l'erreur ci-dessous s'il vous plaît."
 
-#: petition/templates/petition/petition_change_form.html:61
-#: petition/templates/petition/signature_change_form.html:52
+#: pytition/petition/templates/petition/petition_change_form.html:61
+#: pytition/petition/templates/petition/signature_change_form.html:52
 msgid "Please correct the errors below."
 msgstr "Corrigez les erreurs ci-dessous s'il vous plaît."
 
-#: petition/templates/petition/petition_detail.html:90
-#: petition/templates/petition/petition_detail.html:115
+#: pytition/petition/templates/petition/petition_detail.html:90
+#: pytition/petition/templates/petition/petition_detail.html:115
 msgid "Thank you!"
 msgstr "Merci !"
 
-#: petition/templates/petition/petition_detail.html:95
+#: pytition/petition/templates/petition/petition_detail.html:95
 msgid ""
 "Thank you for signing this petition! Your signature will be accounted for as "
 "soon as you click on the link in the e-mail we've just sent you."
@@ -1285,14 +1268,14 @@ msgstr ""
 "Merci d'avoir signé cette pétition ! Cliquez sur le lien de confirmation "
 "reçu par courriel pour valider votre signature."
 
-#: petition/templates/petition/petition_detail.html:103
-#: petition/templates/petition/petition_detail.html:127
-#: petition/templates/petition/signature_data.html:53
-#: petition/templates/petition/signature_data.html:72
+#: pytition/petition/templates/petition/petition_detail.html:103
+#: pytition/petition/templates/petition/petition_detail.html:127
+#: pytition/petition/templates/petition/signature_data.html:53
+#: pytition/petition/templates/petition/signature_data.html:72
 msgid "Ok"
 msgstr "Ok"
 
-#: petition/templates/petition/petition_detail.html:120
+#: pytition/petition/templates/petition/petition_detail.html:120
 msgid ""
 "Thank you for confirming your signature to this petition! Your signature is "
 "now accounted for. See you soon!"
@@ -1300,32 +1283,32 @@ msgstr ""
 "Merci d'avoir confirmé votre signature ! Votre signature est maintenant "
 "prise en compte. À bientôt !"
 
-#: petition/templates/petition/petition_detail.html:139
+#: pytition/petition/templates/petition/petition_detail.html:139
 msgid "Instance address"
 msgstr "Adresse de votre instance Mastodon"
 
-#: petition/templates/petition/petition_detail.html:146
+#: pytition/petition/templates/petition/petition_detail.html:146
 msgid "Enter your Mastodon instance's address"
 msgstr "Entrez l'adresse de votre instance Mastodon"
 
-#: petition/templates/petition/petition_detail.html:151
-#: petition/templates/petition/template_list.html:39
+#: pytition/petition/templates/petition/petition_detail.html:151
+#: pytition/petition/templates/petition/template_list.html:39
 msgid "Close"
 msgstr "Fermer"
 
-#: petition/templates/petition/petition_detail.html:152
+#: pytition/petition/templates/petition/petition_detail.html:152
 msgid "Share"
 msgstr "Partager"
 
-#: petition/templates/petition/petition_detail.html:163
+#: pytition/petition/templates/petition/petition_detail.html:163
 msgid "SIGN"
 msgstr "SIGNER"
 
-#: petition/templates/petition/petition_detail.html:170
+#: pytition/petition/templates/petition/petition_detail.html:170
 msgid "Careful!"
 msgstr "Attention !"
 
-#: petition/templates/petition/petition_detail.html:171
+#: pytition/petition/templates/petition/petition_detail.html:171
 msgid ""
 "This petition is not published yet. You can only see it because you are "
 "logged-in as either its creator or a member of the organization which "
@@ -1335,61 +1318,57 @@ msgstr ""
 "êtes connecté en tant que créateur ou membre de l'organisation qui l'a "
 "créée. Les autres visiteurs ne pourront pas la voir."
 
-#: petition/templates/petition/petition_detail.html:183
+#: pytition/petition/templates/petition/petition_detail.html:171
 msgid "This petition is moderated. You only see it because you are its creator"
 msgstr ""
 "Cette pétition est modérée. Vous la voyez uniquement car vous êtes son "
 "créateur ou sa créatrice."
 
-#: petition/templates/petition/petition_detail.html:281
-#: petition/templates/petition/petition_detail.html:314
-#: petition/templates/petition/petition_detail.html:325
-#: petition/templates/petition/petition_detail.html:336
+#: pytition/petition/templates/petition/petition_detail.html:256
+#: pytition/petition/templates/petition/petition_detail.html:283
+#: pytition/petition/templates/petition/petition_detail.html:292
+#: pytition/petition/templates/petition/petition_detail.html:301
 msgid "Sign the petition!"
 msgstr "Signer la pétition !"
 
-#: petition/templates/petition/petition_detail.html:372
-msgid "Published on: "
-msgstr "Publiée "
-
-#: petition/templates/petition/petition_list.html:14
+#: pytition/petition/templates/petition/petition_list.html:14
 msgid "You don't have any petitions yet"
 msgstr "Vous n'avez pas encore de pétition"
 
-#: petition/templates/petition/petition_list.html:16
-#: petition/templates/petition/user_base.html:12
+#: pytition/petition/templates/petition/petition_list.html:16
+#: pytition/petition/templates/petition/user_base.html:12
 msgid "Create a new petition"
 msgstr "Créer une nouvelle pétition"
 
-#: petition/templates/petition/petition_list.html:63
+#: pytition/petition/templates/petition/petition_list.html:63
 msgid "This petition is moderated"
 msgstr "Cette pétition est modérée"
 
-#: petition/templates/petition/petition_list.html:69
+#: pytition/petition/templates/petition/petition_list.html:69
 msgid "View petition"
 msgstr "Afficher la pétition"
 
-#: petition/templates/petition/petition_list.html:73
+#: pytition/petition/templates/petition/petition_list.html:73
 msgid "Edit petition"
 msgstr "Modifier la pétition"
 
-#: petition/templates/petition/petition_list.html:75
+#: pytition/petition/templates/petition/petition_list.html:75
 msgid "View signatures"
 msgstr "Voir les signatures"
 
-#: petition/templates/petition/petition_list.html:79
+#: pytition/petition/templates/petition/petition_list.html:79
 msgid "Transfer this petition"
 msgstr "Transférer cette pétition"
 
-#: petition/templates/petition/petition_list.html:82
+#: pytition/petition/templates/petition/petition_list.html:82
 msgid "Delete the petition"
 msgstr "Supprimer la pétition"
 
-#: petition/templates/petition/petition_list.html:97
+#: pytition/petition/templates/petition/petition_list.html:97
 msgid "Delete petition?"
 msgstr "Supprimer la pétition ?"
 
-#: petition/templates/petition/petition_list.html:102
+#: pytition/petition/templates/petition/petition_list.html:102
 #, python-format
 msgid ""
 "\n"
@@ -1400,135 +1379,135 @@ msgstr ""
 "Voulez-vous vraiment supprimer la pétition  '%(title)s'\n"
 "          "
 
-#: petition/templates/petition/signature_data.html:7
+#: pytition/petition/templates/petition/signature_data.html:7
 msgid "Signatures"
 msgstr "Signatures"
 
-#: petition/templates/petition/signature_data.html:22
+#: pytition/petition/templates/petition/signature_data.html:22
 msgid "Export <strong>ALL</strong> signatures as CSV"
 msgstr "Générer un fichier CSV avec <strong>TOUTES</strong> les signatures"
 
-#: petition/templates/petition/signature_data.html:26
+#: pytition/petition/templates/petition/signature_data.html:26
 msgid "Export <strong>confirmed</strong> signatures as CSV"
 msgstr "Générer un fichier CSV avec les signatures <strong>confirmées</strong>"
 
-#: petition/templates/petition/signature_data.html:32
-#: petition/templates/petition/signature_data.html:67
+#: pytition/petition/templates/petition/signature_data.html:32
+#: pytition/petition/templates/petition/signature_data.html:67
 msgid "Re-send confirmation e-mail to all unconfirmed"
 msgstr ""
 "Renvoyer les e-mails de confirmation de toutes les signatures non confirmées"
 
-#: petition/templates/petition/signature_data.html:37
+#: pytition/petition/templates/petition/signature_data.html:37
 msgid "Subscribe signatories to the newsletter"
 msgstr "Inscrire les signataires à la newsletter"
 
-#: petition/templates/petition/signature_data.html:44
+#: pytition/petition/templates/petition/signature_data.html:44
 msgid ""
 "copy/paste the following text block into Sympa's mass-subscribe formular"
 msgstr ""
 "copiez / collez le bloc de texte suivant dans votre formulaire de "
 "souscriptions multiples sur Sympa"
 
-#: petition/templates/petition/signature_data.html:64
+#: pytition/petition/templates/petition/signature_data.html:64
 msgid "Re-send selected confirmation e-mail"
 msgstr "Renvoyer les e-mails de confirmation"
 
-#: petition/templates/petition/signature_data.html:65
+#: pytition/petition/templates/petition/signature_data.html:65
 msgid "Delete selected signatures"
 msgstr "Supprimer les signatures sélectionnées"
 
-#: petition/templates/petition/signature_data.html:87
+#: pytition/petition/templates/petition/signature_data.html:87
 msgid "E-Mail"
 msgstr "E-Mail"
 
-#: petition/templates/petition/signature_data.html:88
+#: pytition/petition/templates/petition/signature_data.html:88
 msgid "Phone"
 msgstr "Téléphone"
 
-#: petition/templates/petition/signature_data.html:89
+#: pytition/petition/templates/petition/signature_data.html:89
 msgid "Confirmed?"
 msgstr "Confirmé ?"
 
-#: petition/templates/petition/signature_data.html:90
+#: pytition/petition/templates/petition/signature_data.html:90
 msgid "Subscribed to newsletter?"
 msgstr "Abonné à la liste de diffusion ?"
 
-#: petition/templates/petition/template_list.html:9
+#: pytition/petition/templates/petition/template_list.html:9
 msgid "This is the default template. Click here to unmark it as default"
 msgstr "Ceci est le gabarit par défaut. Cliquer ici pour le désélectionner"
 
-#: petition/templates/petition/template_list.html:11
+#: pytition/petition/templates/petition/template_list.html:11
 msgid "Mark this template as default"
 msgstr "Choisir comme gabarit par défaut"
 
-#: petition/templates/petition/template_list.html:13
+#: pytition/petition/templates/petition/template_list.html:13
 msgid "Edit template"
 msgstr "Modifier le gabarit de pétition"
 
-#: petition/templates/petition/template_list.html:21
+#: pytition/petition/templates/petition/template_list.html:21
 msgid "Create a new petition using this template"
 msgstr "Créer une nouvelle pétition en utilisant ce gabarit"
 
-#: petition/templates/petition/template_list.html:22
+#: pytition/petition/templates/petition/template_list.html:22
 msgid "Delete template"
 msgstr "Supprimer le gabarit de pétition"
 
-#: petition/templates/petition/template_list.html:29
+#: pytition/petition/templates/petition/template_list.html:29
 msgid "Delete this template?"
 msgstr "Supprimer ce gabarit de pétition ?"
 
-#: petition/templates/petition/template_list.html:35
+#: pytition/petition/templates/petition/template_list.html:35
 msgid "You are about to delete the following petition template:"
 msgstr "Vous allez supprimer le gabarit de pétition suivant  :"
 
-#: petition/templates/petition/template_list.html:36
+#: pytition/petition/templates/petition/template_list.html:36
 msgid "Do you really want to do this?"
 msgstr "Voulez-vous vraiment faire cela ?"
 
-#: petition/templates/petition/transfer_petition.html:8
+#: pytition/petition/templates/petition/transfer_petition.html:8
 msgid "Transfer petition"
 msgstr "Transférer la pétition"
 
-#: petition/templates/petition/transfer_petition.html:14
+#: pytition/petition/templates/petition/transfer_petition.html:14
 msgid "You are going to transfer this petition to someone else:"
 msgstr "Vous allez transférer cette pétition à quelqu'un d'autre :"
 
-#: petition/templates/petition/transfer_petition.html:25
+#: pytition/petition/templates/petition/transfer_petition.html:25
 msgid ""
 "Enter the name of the user or organization you want to give the petition to:"
 msgstr ""
 "Entrez le nom de l'utilisateur ou de l'organisation à qui vous voulez donner "
 "cette pétition : "
 
-#: petition/templates/petition/transfer_petition.html:26
+#: pytition/petition/templates/petition/transfer_petition.html:26
 msgid "User or Organization name"
 msgstr "Nom d'utilisateur ou d'Organisation"
 
-#: petition/templates/petition/transfer_petition.html:39
+#: pytition/petition/templates/petition/transfer_petition.html:39
 msgid "Transfer this petition?"
 msgstr "Transférer cette pétition ?"
 
-#: petition/templates/petition/transfer_petition.html:45
+#: pytition/petition/templates/petition/transfer_petition.html:45
 msgid "Do you really want to transfer the following petition?"
 msgstr "Voulez-vous vraiment transférer la pétition suivante ?"
 
-#: petition/templates/petition/transfer_petition.html:53
+#: pytition/petition/templates/petition/transfer_petition.html:53
 msgid "It will be transfered to:"
 msgstr "Elle va être transférée à :"
 
-#: petition/templates/petition/transfer_petition.html:62
+#: pytition/petition/templates/petition/transfer_petition.html:62
 msgid "Transfer"
 msgstr "Transférer"
 
-#: petition/templates/petition/user_base.html:28
+#: pytition/petition/templates/petition/user_base.html:28
 msgid "Your public profile"
 msgstr "Votre profil public"
 
-#: petition/templates/petition/user_dashboard.html:4
+#: pytition/petition/templates/petition/user_dashboard.html:4
 msgid "Your petitions"
 msgstr "Vos pétitions"
 
-#: petition/templates/petition/user_edit_permissions.html:6
+#: pytition/petition/templates/petition/user_edit_permissions.html:6
 #, python-format
 msgid ""
 "\n"
@@ -1539,75 +1518,75 @@ msgstr ""
 "        <h2>%(org)s : permissions du membre %(member)s</h2>\n"
 "    "
 
-#: petition/templates/petition/user_edit_permissions.html:12
+#: pytition/petition/templates/petition/user_edit_permissions.html:12
 msgid "Permission name"
 msgstr "Nom de la permission"
 
-#: petition/templates/petition/user_edit_permissions.html:13
+#: pytition/petition/templates/petition/user_edit_permissions.html:13
 msgid "Authorized?"
 msgstr "Autorisé ?"
 
-#: petition/templates/petition/user_edit_permissions.html:17
+#: pytition/petition/templates/petition/user_edit_permissions.html:17
 msgid "Can remove member?"
 msgstr "Peut retirer des membres de l'organisation ?"
 
-#: petition/templates/petition/user_edit_permissions.html:26
+#: pytition/petition/templates/petition/user_edit_permissions.html:26
 msgid "Can invite new members?"
 msgstr "Peut inviter un nouveau membre ?"
 
-#: petition/templates/petition/user_edit_permissions.html:35
+#: pytition/petition/templates/petition/user_edit_permissions.html:35
 msgid "Can create petitions?"
 msgstr "Peut créer des pétitions ?"
 
-#: petition/templates/petition/user_edit_permissions.html:44
+#: pytition/petition/templates/petition/user_edit_permissions.html:44
 msgid "Can modify petitions?"
 msgstr "Peut modifier les pétitions ?"
 
-#: petition/templates/petition/user_edit_permissions.html:53
+#: pytition/petition/templates/petition/user_edit_permissions.html:53
 msgid "Can delete petitions?"
 msgstr "Peut supprimer des pétitions ?"
 
-#: petition/templates/petition/user_edit_permissions.html:62
+#: pytition/petition/templates/petition/user_edit_permissions.html:62
 msgid "Can create petition templates?"
 msgstr "Peut créer des gabarits de pétition ?"
 
-#: petition/templates/petition/user_edit_permissions.html:71
+#: pytition/petition/templates/petition/user_edit_permissions.html:71
 msgid "Can modify petition templates?"
 msgstr "Peut modifier les gabarits de pétition ?"
 
-#: petition/templates/petition/user_edit_permissions.html:80
+#: pytition/petition/templates/petition/user_edit_permissions.html:80
 msgid "Can delete petition templates?"
 msgstr "Peut supprimer les gabarits de pétition ?"
 
-#: petition/templates/petition/user_edit_permissions.html:89
+#: pytition/petition/templates/petition/user_edit_permissions.html:89
 msgid "Can view signatures?"
 msgstr "Peut voir les signatures ?"
 
-#: petition/templates/petition/user_edit_permissions.html:98
+#: pytition/petition/templates/petition/user_edit_permissions.html:98
 msgid "Can modify signatures?"
 msgstr "Peut modifier les signatures ?"
 
-#: petition/templates/petition/user_edit_permissions.html:107
+#: pytition/petition/templates/petition/user_edit_permissions.html:107
 msgid "Can delete signatures?"
 msgstr "Peut supprimer les signatures ?"
 
-#: petition/templates/petition/user_edit_permissions.html:116
+#: pytition/petition/templates/petition/user_edit_permissions.html:116
 msgid "Can modify permissions?"
 msgstr "Peut modifier les permissions ?"
 
-#: petition/templates/petition/user_edit_permissions.html:125
+#: pytition/petition/templates/petition/user_edit_permissions.html:125
 msgid "Validate those new permissions"
 msgstr "Valider ces nouvelles permissions"
 
-#: petition/templates/petition/user_edit_permissions.html:126
+#: pytition/petition/templates/petition/user_edit_permissions.html:126
 msgid "Return to dashboard"
 msgstr "Retour au tableau de bord"
 
-#: petition/templates/petition/user_invitations.html:4
+#: pytition/petition/templates/petition/user_invitations.html:4
 msgid "Invitations"
 msgstr "Invitations"
 
-#: petition/templates/petition/user_invitations.html:14
+#: pytition/petition/templates/petition/user_invitations.html:14
 #, python-format
 msgid ""
 "\n"
@@ -1619,23 +1598,23 @@ msgstr ""
 "strong>\n"
 "                "
 
-#: petition/templates/petition/user_invitations.html:19
+#: pytition/petition/templates/petition/user_invitations.html:19
 msgid "Join"
 msgstr "Rejoindre"
 
-#: petition/templates/petition/user_invitations.html:20
+#: pytition/petition/templates/petition/user_invitations.html:20
 msgid "Dismiss"
 msgstr "Rejeter"
 
-#: petition/templates/petition/user_org_list.html:5
+#: pytition/petition/templates/petition/user_org_list.html:5
 msgid "Create a new organization"
 msgstr "Créer une organisation"
 
-#: petition/templates/petition/user_org_list.html:5
+#: pytition/petition/templates/petition/user_org_list.html:5
 msgid "New organization"
 msgstr "Nouvelle organisation"
 
-#: petition/templates/petition/user_profile.html:5
+#: pytition/petition/templates/petition/user_profile.html:5
 #, python-format
 msgid ""
 "\n"
@@ -1644,7 +1623,7 @@ msgstr ""
 "\n"
 "        Profil de %(name)s\n"
 
-#: petition/templates/petition/user_profile.html:29
+#: pytition/petition/templates/petition/user_profile.html:29
 msgid ""
 "\n"
 "        This user has not created any petition yet\n"
@@ -1654,11 +1633,11 @@ msgstr ""
 "        Cet utilisateur n'a pas encore créé de pétition\n"
 "   "
 
-#: petition/templates/registration/confirmation_email.html:10
+#: pytition/petition/templates/registration/confirmation_email.html:10
 msgid "Welcome"
 msgstr "Bienvenu-e"
 
-#: petition/templates/registration/confirmation_email.html:12
+#: pytition/petition/templates/registration/confirmation_email.html:12
 #, python-format
 msgid ""
 "\n"
@@ -1667,36 +1646,36 @@ msgstr ""
 "\n"
 "Votre compte a été créé avec succès  ! Votre identifiant est %(username)s\n"
 
-#: petition/templates/registration/login.html:8
+#: pytition/petition/templates/registration/login.html:8
 msgid "Please sign in"
 msgstr "Connexion"
 
-#: petition/templates/registration/login.html:11
+#: pytition/petition/templates/registration/login.html:11
 msgid "Your username and password didn't match. Please try again."
 msgstr ""
 "Vos identifiant et mot de passe ne correspondent pas. Veuillez réessayer."
 
-#: petition/templates/registration/login.html:35
+#: pytition/petition/templates/registration/login.html:35
 msgid "No account?"
 msgstr "Pas encore de compte ?"
 
-#: petition/templates/registration/login.html:35
+#: pytition/petition/templates/registration/login.html:35
 msgid "Register!"
 msgstr "Créer un compte !"
 
-#: petition/templates/registration/login.html:37
+#: pytition/petition/templates/registration/login.html:37
 msgid "I forgot my password!"
 msgstr "J'ai oublié mon mot de passe !"
 
-#: petition/templates/registration/password_reset_done.html:4
+#: pytition/petition/templates/registration/password_reset_done.html:4
 msgid "Email Sent"
 msgstr "E-mail envoyé"
 
-#: petition/templates/registration/password_reset_done.html:10
+#: pytition/petition/templates/registration/password_reset_done.html:10
 msgid "Check your inbox."
 msgstr "Vérifiez votre boîte mail."
 
-#: petition/templates/registration/password_reset_done.html:11
+#: pytition/petition/templates/registration/password_reset_done.html:11
 msgid ""
 "We've emailed you instructions for setting your password. You should receive "
 "the email shortly!"
@@ -1704,15 +1683,15 @@ msgstr ""
 "Nous vous avons envoyé les instructions pour changer votre mot de passe par "
 "e-mail. Vous devriez bientôt recevoir l'e-mail !"
 
-#: petition/templates/registration/password_reset_form.html:4
+#: pytition/petition/templates/registration/password_reset_form.html:4
 msgid "Forgot Your Password?"
 msgstr "Mot de passe oublié ?"
 
-#: petition/templates/registration/password_reset_form.html:10
+#: pytition/petition/templates/registration/password_reset_form.html:10
 msgid "Forgot your password?"
 msgstr "Mot de passe oublié ?"
 
-#: petition/templates/registration/password_reset_form.html:11
+#: pytition/petition/templates/registration/password_reset_form.html:11
 msgid ""
 "Enter your email address below, and we'll email instructions for setting a "
 "new one."
@@ -1720,61 +1699,61 @@ msgstr ""
 "Entrez votre adresse e-mail ci-dessous, nous vous enverrons un e-mail avec "
 "les instructions pour en choisir un nouveau."
 
-#: petition/templates/registration/password_reset_form.html:15
+#: pytition/petition/templates/registration/password_reset_form.html:15
 msgid "Email"
 msgstr "E-mail"
 
-#: petition/templates/registration/password_reset_form.html:17
+#: pytition/petition/templates/registration/password_reset_form.html:17
 msgid "email@example.com"
 msgstr "email@exemple.fr"
 
-#: petition/templates/registration/password_reset_form.html:20
+#: pytition/petition/templates/registration/password_reset_form.html:20
 msgid "Send me instructions!"
 msgstr "Envoyez-moi les instructions !"
 
-#: petition/templates/registration/register.html:16
+#: pytition/petition/templates/registration/register.html:16
 msgid "Register"
 msgstr "S'enregistrer"
 
-#: petition/views.py:51
+#: pytition/petition/views.py:51
 msgid "You must set an INDEX_PAGE config in your settings"
 msgstr ""
 "Vous devez avoir une configuration \"INDEX_PAGE\" dans votre fichier de "
 "configuration"
 
-#: petition/views.py:56
+#: pytition/petition/views.py:56
 msgid "You must set an INDEX_PAGE_USER config in your settings"
 msgstr ""
 "Vous devez avoir une configuration \"INDEX_PAGE_USER\" dans votre fichier de "
 "configuration"
 
-#: petition/views.py:61
+#: pytition/petition/views.py:61
 msgid "You must set an INDEX_PAGE_ORGA config in your settings"
 msgstr ""
 "Vous devez avoir une configuration \"INDEX_PAGE_ORGA\" dans votre fichier de "
 "configuration"
 
-#: petition/views.py:118
+#: pytition/petition/views.py:118
 msgid "No newsletter subscription yet!"
 msgstr "Pas encore d'inscriptions sur la newsletter !"
 
-#: petition/views.py:201
+#: pytition/petition/views.py:201
 msgid ""
 "Error: This confirmation code is invalid. Maybe you've already confirmed?"
 msgstr ""
 "Erreur : ce code de confirmation est invalide. Peut-être avez-vous déjà "
 "confirmé ?"
 
-#: petition/views.py:208
+#: pytition/petition/views.py:208
 msgid "Error: This confirmation code is invalid."
 msgstr "Erreur : ce code de confirmation est invalide."
 
-#: petition/views.py:281
+#: pytition/petition/views.py:281
 msgid "Too many signatures from your IP address, please try again later."
 msgstr ""
 "Trop de signatures depuis votre adresse IP, merci de venir signer plus tard."
 
-#: petition/views.py:289
+#: pytition/petition/views.py:289
 msgid ""
 "Thank you for signing this petition, an email has just been sent to you at "
 "your address '{}' in order to confirm your signature.<br>You will need to "
@@ -1787,16 +1766,17 @@ msgstr ""
 "vous ne trouvez pas l'e-mail dans votre boite de réception, regardez dans "
 "votre dossier spam/indésirable svp."
 
-#: petition/views.py:308
+#: pytition/petition/views.py:308
 msgid "This organization does not exist: '{}'"
 msgstr "L'organisation '{}' n'existe pas"
 
-#: petition/views.py:314
+#: pytition/petition/views.py:314
 msgid "You are not part of this organization: '{}'"
 msgstr "Vous n'etes pas membre de l'organisation '{}'"
 
-#: petition/views.py:322 petition/views.py:564 petition/views.py:617
-#: petition/views.py:885 petition/views.py:1130 petition/views.py:1414
+#: pytition/petition/views.py:322 pytition/petition/views.py:562
+#: pytition/petition/views.py:615 pytition/petition/views.py:876
+#: pytition/petition/views.py:1117 pytition/petition/views.py:1378
 #, python-brace-format
 msgid ""
 "Internal error, cannot find your permissions attached to this organization "
@@ -1805,145 +1785,145 @@ msgstr ""
 "Erreur interne, impossible de trouver vos permissions dans cette "
 "organisation ('{orgname}')"
 
-#: petition/views.py:388
+#: pytition/petition/views.py:386
 msgid "Impossible to leave this organisation, you are the last administrator"
 msgstr ""
 "Vous ne pouvez pas quitter cette organisation, il ne reste plus que vous en "
 "administrateur"
 
-#: petition/views.py:391
+#: pytition/petition/views.py:389
 msgid "Impossible to leave this organisation, you are the last member"
 msgstr ""
 "Vous ne pouvez pas quitter cette organisation, vous êtes le dernier membre"
 
-#: petition/views.py:455
+#: pytition/petition/views.py:453
 msgid "This user does not exist (anylonger?)"
 msgstr "Cet utilisateur n'existe pas (plus ?)"
 
-#: petition/views.py:461
+#: pytition/petition/views.py:459
 msgid "This organization does not exist (anylonger?)"
 msgstr "Cette organisation n'existe pas (plus ?)"
 
-#: petition/views.py:467
+#: pytition/petition/views.py:465
 msgid "You are not part of this organization."
 msgstr "Vous ne faites pas partie de cette organisation."
 
-#: petition/views.py:471
+#: pytition/petition/views.py:469
 #, python-brace-format
 msgid "User is already member of {orgname} organization"
 msgstr "L'utilisateur est déjà membre de l'organisation {orgname}"
 
-#: petition/views.py:475
+#: pytition/petition/views.py:473
 msgid "You are not allowed to invite new members into this organization."
 msgstr ""
 "Vous n'avez pas l'autorisation d'inviter de nouveaux membres dans cette "
 "organisation."
 
-#: petition/views.py:482
+#: pytition/petition/views.py:480
 msgid "An error occured"
 msgstr "Une erreur est survenue"
 
-#: petition/views.py:485
+#: pytition/petition/views.py:483
 #, python-brace-format
 msgid "You invited {username} to join {orgname}"
 msgstr "Vous avez invité {username} à rejoindre {orgname}"
 
-#: petition/views.py:554 petition/views.py:828 petition/views.py:905
-#: petition/views.py:1117
+#: pytition/petition/views.py:552 pytition/petition/views.py:819
+#: pytition/petition/views.py:902 pytition/petition/views.py:1104
 msgid "Organization does not exist"
 msgstr "Cette organisation n'existe pas"
 
-#: petition/views.py:557
+#: pytition/petition/views.py:555
 msgid "You are not allowed to view this organization dashboard"
 msgstr ""
 "Vous n'avez pas l'autorisation de visualiser le tableau de bord de cette "
 "organisation"
 
-#: petition/views.py:568
+#: pytition/petition/views.py:566
 msgid "You don't have the permission to create a Template in this organization"
 msgstr ""
 "Vous n'avez pas la permission pour créer un gabarit de pétition dans cette "
 "organisation"
 
-#: petition/views.py:585
+#: pytition/petition/views.py:583
 msgid "You need to provide a template name."
 msgstr "Vous devez fournir un nom de gabarit."
 
-#: petition/views.py:597
+#: pytition/petition/views.py:595
 msgid "You need to provide the template id to modify"
 msgstr "Vous devez fournir le numéro identifiant du gabarit pour le modifier"
 
-#: petition/views.py:602
+#: pytition/petition/views.py:600
 msgid "This template does not exist"
 msgstr "Ce gabarit de pétition n'existe pas"
 
-#: petition/views.py:621
+#: pytition/petition/views.py:619
 msgid "You are not allowed to edit this organization's templates"
 msgstr ""
 "Vous n'êtes pas autorisé-e à modifier les gabarits de cette organisation"
 
-#: petition/views.py:626
+#: pytition/petition/views.py:624
 msgid "You are not allowed to edit this user's templates"
 msgstr ""
 "Vous n'êtes pas autorisé-e à modifier les gabarits de cet utilisateur-ice"
 
-#: petition/views.py:802
+#: pytition/petition/views.py:793
 msgid "You are not allowed to change this user's default template"
 msgstr ""
 "Vous n'êtes pas autorisé à modifier le gabarit par défaut de cet utilisateur"
 
-#: petition/views.py:821 petition/views.py:924
+#: pytition/petition/views.py:812 pytition/petition/views.py:896
 msgid "User does not exist"
 msgstr "L'utilisateur n'existe pas"
 
-#: petition/views.py:861
+#: pytition/petition/views.py:852
 #, python-brace-format
 msgid "User '{name}' does not exist"
 msgstr "L'utilisateur '{name}' n'existe pas"
 
-#: petition/views.py:867
+#: pytition/petition/views.py:858
 #, python-brace-format
 msgid "Organization '{name}' does not exist"
 msgstr "L'organisation '{name}' n'existe pas"
 
-#: petition/views.py:870
+#: pytition/petition/views.py:861
 #, python-brace-format
 msgid "The user '{username}' is not member of this organization ({orgname})."
 msgstr ""
 "L'utilisateur '{username}' n'est pas membre de cette organisation "
 "({orgname})."
 
-#: petition/views.py:878
+#: pytition/petition/views.py:869
 msgid ""
 "Internal error, this member does not have permissions attached to this "
 "organization."
 msgstr ""
 "Erreur interne, ce membre n'a pas de permission pour cette organisation."
 
-#: petition/views.py:914
-msgid ""
-"Fatal error, you don't have permissions attached to you for this organization"
-msgstr "Erreur fatale, vous n'avez pas de permission pour cette organisation"
-
-#: petition/views.py:918
-msgid "You are not allowed to modify this organization members' permissions"
-msgstr ""
-"Vous n'êtes pas autorisé à modifier les permissions des membres de cette "
-"organisation"
-
-#: petition/views.py:928
+#: pytition/petition/views.py:905
 #, python-brace-format
 msgid "This user is not part of organization '{orgname}'"
 msgstr "Cet utilisateur n'est pas membre de l'organisation '{orgname}'"
 
-#: petition/views.py:934
+#: pytition/petition/views.py:911
 msgid ""
 "Fatal error, this user does not have permissions attached for this "
 "organization"
 msgstr ""
 "Erreur fatale, cet utilisateur n'a pas de permission pour cette organisation"
 
-#: petition/views.py:962
+#: pytition/petition/views.py:917
+msgid ""
+"Fatal error, you don't have permissions attached to you for this organization"
+msgstr "Erreur fatale, vous n'avez pas de permission pour cette organisation"
+
+#: pytition/petition/views.py:925
+msgid "You are not allowed to modify this organization members' permissions"
+msgstr ""
+"Vous n'êtes pas autorisé à modifier les permissions des membres de cette "
+"organisation"
+
+#: pytition/petition/views.py:953
 msgid ""
 "You cannot remove your ability to change permissions on this Organization "
 "because you are the only one left who can do this. Give the permission to "
@@ -1953,7 +1933,7 @@ msgstr ""
 "dans cette organisation car vous êtes le dernier membre qui en a le droit. "
 "Donnez cette permission à un autre membre avant de vous l'enlever."
 
-#: petition/views.py:967
+#: pytition/petition/views.py:958
 msgid ""
 "You cannot remove your ability to change permissions on this Organization "
 "because you are the only member left."
@@ -1961,138 +1941,139 @@ msgstr ""
 "Vous ne pouvez pas vous enlever la permission de modifier les permissions "
 "dans cette organisation car vous en êtes le dernier membre."
 
-#: petition/views.py:971
+#: pytition/petition/views.py:962
 msgid "Permissions successfully changed!"
 msgstr "Permissions mises à jour avec succès !"
 
-#: petition/views.py:992
+#: pytition/petition/views.py:983
 msgid "Users are not allowed to create their own petitions."
 msgstr ""
 "Les utilisateurs ne sont pas autorisés à créer leurs propres pétitions."
 
-#: petition/views.py:1063
+#: pytition/petition/views.py:1050
 msgid "Cannot find this organization"
 msgstr "Impossible de trouver cette organisation"
 
-#: petition/views.py:1081
+#: pytition/petition/views.py:1068
 msgid "This template does not belong to your organization"
 msgstr "Ce gabarit de pétition n'appartient pas à votre organisation"
 
-#: petition/views.py:1090
+#: pytition/petition/views.py:1077
 msgid ""
 "You don't have the permission to create a new petition in this Organization"
 msgstr ""
 "Vous n'avez pas la permission de créer une nouvelle pétition dans cette "
 "organisation"
 
-#: petition/views.py:1100
+#: pytition/petition/views.py:1087
 msgid "This template does not belong to you"
 msgstr "Ce gabarit de pétition ne vous appartient pas"
 
-#: petition/views.py:1227
+#: pytition/petition/views.py:1214
 msgid "You are not allowed to edit this petition"
 msgstr "Vous n'êtes pas le propriétaire de cette pétition"
 
-#: petition/views.py:1367 petition/views.py:1379
+#: pytition/petition/views.py:1331 pytition/petition/views.py:1343
 msgid "save-the-kittens-from-bad-wolf"
 msgstr "sauver-les-chatons-du-grand-mechant-loup"
 
-#: petition/views.py:1402
+#: pytition/petition/views.py:1366
 msgid "You are not allowed to view this petition's signatures."
 msgstr "Vous n'êtes pas autorisé à voir les signatures de cette pétition."
 
-#: petition/views.py:1409
+#: pytition/petition/views.py:1373
 msgid "You are not member of the following organization: '{}'"
 msgstr "Vous n'etes pas membre de l'organisation '{}'"
 
-#: petition/views.py:1418
+#: pytition/petition/views.py:1382
 msgid "You are not allowed to view signatures in this organization"
 msgstr ""
 "Vous n'avez pas les droits de voir les signatures de cette organisation"
 
-#: petition/views.py:1441
+#: pytition/petition/views.py:1405
 msgid "You don't have permission to delete some or all of selected signatures"
 msgstr ""
 "Vous n'avez pas la permission de supprimer toutes ou partie des signatures "
 "sélectionnées"
 
-#: petition/views.py:1443
+#: pytition/petition/views.py:1407
 msgid "You successfully deleted all selected signatures"
 msgstr "Vous avez supprimé toutes les signatures sélectionnées avec succès"
 
-#: petition/views.py:1452 petition/views.py:1463
+#: pytition/petition/views.py:1416 pytition/petition/views.py:1427
 msgid "An error happened while trying to re-send confirmation emails"
 msgstr "Une erreur est survenue lors du renvoie des e-mails de confirmation"
 
-#: petition/views.py:1454
+#: pytition/petition/views.py:1418
 msgid "You successfully re-sent all selected confirmation emails"
 msgstr ""
 "Vous avez renvoyé tous les e-mail de confirmation sélectionnés avec succès"
 
-#: petition/views.py:1465
+#: pytition/petition/views.py:1429
 msgid "You successfully re-sent all confirmation emails"
 msgstr "Vous avez renvoyé avec succès tous les e-mails de confirmation"
 
-#: petition/views.py:1511
+#: pytition/petition/views.py:1475
 msgid "You successfully changed your password!"
 msgstr "Votre mot de passe a été modifié avec succès !"
 
-#: petition/views.py:1549
+#: pytition/petition/views.py:1513
 msgid "Only super users can create an organization."
 msgstr "Seuls les super utilisateurs peuvent créer une organisation."
 
-#: petition/views.py:1562
+#: pytition/petition/views.py:1526
 msgid "You successfully created organization '{}'"
 msgstr "L'organisation '{}' a été créée avec succès"
 
-#: petition/views.py:1586 petition/views.py:1593 petition/views.py:1595
+#: pytition/petition/views.py:1550 pytition/petition/views.py:1557
+#: pytition/petition/views.py:1559
 msgid "Sorry, we are not able to find this petition"
 msgstr "Désolé, nous n'avons pas trouvé cette pétition"
 
-#: petition/views.py:1626 petition/views.py:1660
+#: pytition/petition/views.py:1590 pytition/petition/views.py:1624
 msgid "This petition does not exist (anymore?)."
 msgstr "Cette pétition n'existe pas (plus ?)."
 
-#: petition/views.py:1632
+#: pytition/petition/views.py:1596
 msgid "You entered an empty slug text"
 msgstr "Vous avez saisi un slug vide"
 
-#: petition/views.py:1639
+#: pytition/petition/views.py:1603
 msgid "Successful addition of the slug '{}'!"
 msgstr "Ajout du permalien '{}' avec succès !"
 
-#: petition/views.py:1641
+#: pytition/petition/views.py:1605
 msgid "The slug '{}' already exists!"
 msgstr "Le slug '{}' existe déjà !"
 
-#: petition/views.py:1646 petition/views.py:1672
+#: pytition/petition/views.py:1610 pytition/petition/views.py:1636
 msgid "You don't have the permission to modify petitions"
 msgstr "Vous n'avez pas la permission pour modifier les pétitions"
 
-#: petition/views.py:1670
+#: pytition/petition/views.py:1634
 msgid "Successful deletion of a slug"
 msgstr "Suppression du permalien avec succès"
 
-#: petition/views.py:1705
+#: pytition/petition/views.py:1669
 msgid "This petition does not exist."
 msgstr "Cette pétition n'existe pas."
 
-#: petition/views.py:1714
+#: pytition/petition/views.py:1678
 msgid ""
 "You don't have the permission to transfer a petition from Organization '{}'"
 msgstr ""
 "Vous n'avez pas la permission de transférer une pétition de cette "
 "organisation"
 
-#: petition/views.py:1718
+#: pytition/petition/views.py:1682
 msgid "You don't have the permission to transfer this petition"
 msgstr "Vous n'êtes pas autorisé à transférer cette pétition"
 
-#: petition/views.py:1737
+#: pytition/petition/views.py:1701
 msgid "Incorrect request, something went wrong."
 msgstr "Requête incorrecte, quelque chose s'est mal passé."
 
-#: petition/views.py:1746
+#: pytition/petition/views.py:1710
 msgid ""
 "Users are not allowed to transfer petitions to organizations on this "
 "instance."
@@ -2100,67 +2081,63 @@ msgstr ""
 "Les utilisateurs ne sont pas autorisés à transférer des pétitions à des "
 "organisations sur cette instance."
 
-#: petition/views.py:1754
+#: pytition/petition/views.py:1718
 msgid "You tried to transfer a petition to a non-exiting account"
 msgstr ""
 "Vous avez tenté de transférer une pétition vers un compte qui n'existe pas"
 
-#: petition/views.py:1760
+#: pytition/petition/views.py:1724
 msgid "Petition successfully transfered!"
 msgstr "Pétition transférée avec succès !"
 
-#: petition/views.py:1763
+#: pytition/petition/views.py:1727
 msgid "Something went wrong while transferring this petition."
 msgstr "Quelque chose s'est mal passé pendant le transfert de cette pétition."
 
-#: petition/views.py:1800
+#: pytition/petition/views.py:1764
 #, python-brace-format
 msgid "How much is {a} + {b}?"
 msgstr "Combien font {a} + {b} ?"
 
-#: pytition/settings/base.py:241
+#: pytition/pytition/settings/base.py:242
 msgid "English"
 msgstr "Anglais"
 
-#: pytition/settings/base.py:242
+#: pytition/pytition/settings/base.py:243
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: pytition/settings/base.py:243
+#: pytition/pytition/settings/base.py:244
 msgid "French"
 msgstr "Français"
 
-#: pytition/settings/base.py:244
+#: pytition/pytition/settings/base.py:245
 msgid "Italian"
 msgstr "Italien"
 
-#: pytition/settings/base.py:245
+#: pytition/pytition/settings/base.py:246
 msgid "Occitan"
 msgstr "Occitan"
 
-#~ msgid "Sign!"
-#~ msgstr "Signez !"
+#: pytition/petition/templates/petition/edit_petition.html:19
+msgid "Publication date"
+msgstr "Date de publication"
 
-#~ msgid "Welcome to Pytition"
-#~ msgstr "Bienvenue sur Pytition"
+#: pytition/petition/templates/petition/edit_petition.html:19
+msgid "Show publication date"
+msgstr "Afficher date de publication"
 
-#~ msgid "Make things change!"
-#~ msgstr "Faites bouger les choses !"
+#: pytition/petition/templates/petition/edit_petition.html:19
+msgid "Target"
+msgstr "Objectif"
 
-#~ msgid "View latest petitions"
-#~ msgstr "Voir les dernières pétitions"
+#: pytition/petition/templates/petition/edit_petition.html:19
+msgid "Side text"
+msgstr "Texte latéral"
 
-#~ msgid "Publication date"
-#~ msgstr "Date de publication"
-
-#~ msgid "Target"
-#~ msgstr "Objectif"
-
-#~ msgid "Side text"
-#~ msgstr "Texte latéral"
-
-#~ msgid "Sign form footer"
-#~ msgstr "Pied de formulaire de signature"
+#: pytition/petition/templates/petition/edit_petition.html:19
+msgid "Sign form footer"
+msgstr "Pied de formulaire de signature"
 
 #~ msgid "View all petitions"
 #~ msgstr "Voir toutes les pétitions"
