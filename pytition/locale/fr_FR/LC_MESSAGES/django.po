@@ -1304,6 +1304,20 @@ msgstr "Partager"
 msgid "SIGN"
 msgstr "SIGNER"
 
+#: pytition/petition/templates/petition/petition_detail.html:170
+msgid "Careful!"
+msgstr "Attention !"
+
+#: pytition/petition/templates/petition/petition_detail.html:171
+msgid ""
+"This petition is not published yet. You can only see it because you are "
+"logged-in as either its creator or a member of the organization which "
+"created it. Other visitors won't be able to see it."
+msgstr ""
+"Cette pétition n'est pas encore publiée. Vous ne pouvez la voir que si vous "
+"êtes connecté en tant que créateur ou membre de l'organisation qui l'a "
+"créée. Les autres visiteurs ne pourront pas la voir."
+
 #: pytition/petition/templates/petition/petition_detail.html:171
 msgid "This petition is moderated. You only see it because you are its creator"
 msgstr ""
