@@ -364,8 +364,11 @@ msgstr ""
 msgid "Newsletter subscription method"
 msgstr "Méthode d'inscription à la liste de diffusion"
 
+
+#: pytition/petition/templates/petition/edit_petition.html:48
+#: pytition/petition/templates/petition/petition_list.html:58
 #: pytition/petition/admin.py:142 pytition/petition/admin.py:280
-msgid "Puslibhed"
+msgid "Published"
 msgstr "Publiée"
 
 #: pytition/petition/admin.py:143 pytition/petition/admin.py:281
@@ -875,11 +878,6 @@ msgstr "Paramètres de la pétition"
 msgid "Not published"
 msgstr "Non publiée"
 
-#: pytition/petition/templates/petition/edit_petition.html:48
-#: pytition/petition/templates/petition/petition_list.html:58
-msgid "Published"
-msgstr "Publiée"
-
 #: pytition/petition/templates/petition/edit_petition.html:57
 #: pytition/petition/templates/petition/edit_petition.html:275
 #: pytition/petition/templates/petition/edit_petition.html:281
@@ -930,9 +928,9 @@ msgstr "Nom d'utilisateur Twitter de l'organisation"
 msgid "Enable share buttons?"
 msgstr "Activer les boutons de partage ?"
 
-#: pytition/petition/templates/petition/edit_petition.html:106
-msgid "Twitter image"
-msgstr "Twitter image"
+#: pytition/petition/templates/petition/edit_petition.html:168
+msgid "Petition image"
+msgstr "Image de la pétition"
 
 #: pytition/petition/templates/petition/edit_petition.html:108
 msgid "Upload"
