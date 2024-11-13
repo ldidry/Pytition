@@ -2118,6 +2118,10 @@ msgid "Occitan"
 msgstr "Occitan"
 
 #: pytition/petition/templates/petition/edit_petition.html:19
+msgid "Text"
+msgstr "Contenu de la pétition"
+
+#: pytition/petition/templates/petition/edit_petition.html:19
 msgid "Publication date"
 msgstr "Date de publication"
 
@@ -2127,15 +2131,19 @@ msgstr "Afficher date de publication"
 
 #: pytition/petition/templates/petition/edit_petition.html:19
 msgid "Target"
-msgstr "Objectif"
+msgstr "Nombre de signatures visé"
 
 #: pytition/petition/templates/petition/edit_petition.html:19
 msgid "Side text"
-msgstr "Texte latéral"
+msgstr "Texte latéral (petit résumé de la pétition)"
 
 #: pytition/petition/templates/petition/edit_petition.html:19
 msgid "Sign form footer"
-msgstr "Pied de formulaire de signature"
+msgstr "Pied de formulaire de signature (sous le bouton 'Signer')"
+
+#: pytition/petition/templates/petition/petition_detail.html:271
+msgid "The content of this petition is neither approved nor endorsed by Framasoft"
+msgstr "Le contenu de cette pétition n'est ni validé, ni cautionné par Framasoft"
 
 #~ msgid "View all petitions"
 #~ msgstr "Voir toutes les pétitions"
