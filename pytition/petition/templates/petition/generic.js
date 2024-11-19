@@ -39,6 +39,8 @@ $(function () {
     });
 });
 
+
+// Delete petition
 $(function () {
    $('[data-action="petition-delete"]').on("click", function() {
     var petition_delete_url = $(this).closest("[data-petition-delete]").data("petition-delete");
@@ -48,6 +50,10 @@ $(function () {
    });
 });
 
+
+/* Switch between 'published' and 'unpublished' status
+* Handle checkbox and assigned text
+*/
 $(function () {
    $('[data-action="publish"]').find('input:checkbox').on("change", function() {
     var box = $(this);
@@ -64,6 +70,8 @@ $(function () {
         style="color: initial" role="status"><span class="sr-only">Loading...</span></div>`)
            .insertAfter(label);
     loader_id = '#' + loader_id;
+
+    // Switch between 'published' and 'unpublished' status
     $.ajax(publish ? petition_publish_url : petition_unpublish_url
     ).done(function() {
         var published = box.prop('checked');
@@ -74,7 +82,7 @@ $(function () {
         if (document.getElementById(`failed_${petition_id}`) !== null)
             $(`#failed_${petition_id}`).remove();
 
-
+    // error handler in case the switch didnt work
     }).fail(function () {
         setTimeout(function() {
             box.prop('disabled', false);
