@@ -1303,7 +1303,7 @@ msgid "SIGN"
 msgstr "SIGNER"
 
 #: pytition/petition/templates/petition/petition_detail.html:170
-msgid "Careful!"
+msgid "Caution!"
 msgstr "Attention !"
 
 #: pytition/petition/templates/petition/petition_detail.html:171
