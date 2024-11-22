@@ -12,6 +12,7 @@
 {% endblock %}
 
 {% block extracss %}
+<link href="{% static "css/framapetitions.css" %}" rel="stylesheet" type="text/css">
 {{ block.super }}
     <style>
     .custom-switch ~ .invalid-feedback {
@@ -79,7 +80,7 @@
 <div class="tab-content" id="nav-tabContent">
 
     <!-- 'Content' panel -->
-    <!-- see `models.py` -->
+    <!-- see `forms.py` -->
     <div class="tab-pane fade show active" id="content_form" role="tabpanel"
          aria-labelledby="list-content-form-list">
         <form method="POST" id="form_content">{% csrf_token %}
@@ -137,8 +138,9 @@
   <div class="form-group row">
     <label for="id_twitter_description" class="col-sm-12 col-md-3 col-lg-2 col-form-label">{% trans "Twitter description" %}</label>
         <div class="col-sm-12 col-md-9 col-lg-10">
-            <input type="text" name="twitter_description" maxlength="200" class="is-valid form-control" id="id_twitter_description"
+            <textarea type="text" name="twitter_description" maxlength="200" class="is-valid form-control" id="id_twitter_description"
              {% if petition.twitter_description %}value="{{ petition.twitter_description }}"{% endif %}>
+            </textarea>
         </div>
   </div>
   <div class="form-group row">
