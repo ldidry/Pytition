@@ -1303,7 +1303,7 @@ msgid "SIGN"
 msgstr "SIGNER"
 
 #: pytition/petition/templates/petition/petition_detail.html:170
-msgid "Careful!"
+msgid "Caution!"
 msgstr "Attention !"
 
 #: pytition/petition/templates/petition/petition_detail.html:171
@@ -2135,7 +2135,7 @@ msgstr "Nombre de signatures visé"
 
 #: pytition/petition/templates/petition/edit_petition.html:19
 msgid "Side text"
-msgstr "Texte latéral (petit résumé de la pétition)"
+msgstr "Texte latéral (résumé de la pétition)"
 
 #: pytition/petition/templates/petition/edit_petition.html:19
 msgid "Sign form footer"

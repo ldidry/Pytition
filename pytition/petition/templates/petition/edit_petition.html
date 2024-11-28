@@ -28,6 +28,9 @@
 {% trans "Petition settings" %}
 {% endblock main_title %}
 
+
+<!-- Display according to publish status -->
+<!-- TODO : make display easier to understand -->
 {% block edit_content %}
 {% if not is_template %}
 <div data-petition-id="{{ petition.id }}" data-petition-unpublish="{% url 'petition_unpublish' petition.id %}" data-petition-publish="{% url 'petition_publish' petition.id %}"
@@ -48,6 +51,13 @@
         {% trans "Published" %}
         {% endif %}
     </label>
+    <div class="alert alert-warning alert-dismissible fade show" id="publication-warning" role="alert" style="display: none">
+        <strong>{% trans "Caution!" %}</strong>
+            {% blocktrans trimmed %}
+              This petition is not published yet. You can only see it because you are logged-in as either its creator or a member of the organization
+              which created it. Other visitors won't be able to see it.
+            {% endblocktrans %}
+    </div>
 </div>
 {% endif %}
 <div class="list-group list-group-horizontal mb-5" id="list-tab" role="tablist">
@@ -69,6 +79,7 @@
 <div class="tab-content" id="nav-tabContent">
 
     <!-- 'Content' panel -->
+    <!-- see `models.py` -->
     <div class="tab-pane fade show active" id="content_form" role="tabpanel"
          aria-labelledby="list-content-form-list">
         <form method="POST" id="form_content">{% csrf_token %}
@@ -88,7 +99,7 @@
             <div class="input-group">
             <input type="checkbox" name="remove_twitter_image" id="remove_twitter_image" hidden>
 
-            <!-- TODO : not only rename the label, but see how the twitter_image is handled by socials -->
+            <!-- the variable 'twitter_image' handles the image of the petition -->
             <label for="inputGroupFileAddon01" class="col-sm-12 col-md-3 col-lg-2 col-form-label">{% trans "Petition image" %}</label>
                 <div class="input-group-prepend">
                     <a class="input-group-text" id="inputGroupFileAddon01">{% trans "Upload" %}</a>
@@ -533,6 +544,13 @@ function formHasChanged(){
 
 $('form').on('submit', function(){
    $(this).data('submitted', true);
+});
+
+// if publication checkbox is unchecked, display publication-warning message
+$(window).on('load', function(){
+    if (!document.getElementById('petition_published_{{ petition.id }}').checked) {
+        document.getElementById("publication-warning").style.display = "block";
+    }
 });
 
 $(window).on('beforeunload', function(){
