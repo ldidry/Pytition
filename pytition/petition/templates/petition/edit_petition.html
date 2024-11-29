@@ -31,9 +31,10 @@
 
 
 <!-- Display according to publish status -->
-<!-- TODO : make display easier to understand -->
 {% block edit_content %}
 {% if not is_template %}
+
+<!-- Checkbox input displaying publish status -->
 <div data-petition-id="{{ petition.id }}" data-petition-unpublish="{% url 'petition_unpublish' petition.id %}" data-petition-publish="{% url 'petition_publish' petition.id %}"
     class="petition-publish-switch mb-4 custom-control custom-switch
                        {% if not petition.published %}
@@ -52,6 +53,8 @@
         {% trans "Published" %}
         {% endif %}
     </label>
+
+    <!-- Alert message displayed only if petition is not published -->
     <div class="alert alert-warning alert-dismissible fade show" id="publication-warning" role="alert" style="display: none">
         <strong>{% trans "Caution!" %}</strong>
             {% blocktrans trimmed %}
@@ -61,6 +64,8 @@
     </div>
 </div>
 {% endif %}
+
+<!-- 5 different menus to edit petition -->
 <div class="list-group list-group-horizontal mb-5" id="list-tab" role="tablist">
     <a href="#content_form" class="list-group-item list-group-item-info list-group-item-action active"
     data-toggle="list" aria-controls="content_form" role="tab"><span class="oi oi-clipboard" aria-current="true"></span> {% trans "Content" %}</a>
@@ -80,7 +85,7 @@
 <div class="tab-content" id="nav-tabContent">
 
     <!-- 'Content' panel -->
-    <!-- see `forms.py` -->
+    <!-- implemented with Django in `forms.py` -->
     <div class="tab-pane fade show active" id="content_form" role="tabpanel"
          aria-labelledby="list-content-form-list">
         <form method="POST" id="form_content">{% csrf_token %}

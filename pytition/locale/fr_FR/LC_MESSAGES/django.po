@@ -37,12 +37,24 @@ msgid "Error: {}"
 msgstr "Erreur : {}"
 
 #: pytition/petition/admin.py:57
-msgid "Confirm the signatures"
-msgstr "Confirmer les signatures"
+msgid "Confirm selected signatures"
+msgstr "Confirmer les signatures sélectionnées"
 
 #: pytition/petition/admin.py:58
-msgid "Send the confirmation email once again"
-msgstr "Renvoyer les e-mails de confirmation à nouveau"
+msgid "Resend confirmation email"
+msgstr "Renvoyer les e-mails de confirmation"
+
+#: pytition/petition/admin.py:59
+msgid "Publish selected petitions"
+msgstr "Publier les pétitions sélectionnées"
+
+#: pytition/petition/admin.py:60
+msgid "Moderate selected petitions"
+msgstr "Modérer les pétitions sélectionnées"
+
+#: pytition/petition/admin.py:61
+msgid "Unpublish selected petitions"
+msgstr "Dépublier les pétitions sélectionnées"
 
 #: pytition/petition/admin.py:85 pytition/petition/admin.py:225
 msgid ""
@@ -258,7 +270,7 @@ msgid ""
 "Connexion SMTP chiffrée via STARTTLS, préférez TLS à ce réglage. Ne pas "
 "cocher les 2. Les 2 réglages sont mutuellement exclusifs."
 msgstr ""
-"Connexion SMTP chiffrée via STARTTLS, préférez TLS à ce réglage. Ne pas "
+"Connexion SMTP chiffrée via STARTTLS, préférez TLS à ce réglage. pas Ne "
 "cocher les 2. Les 2 réglages sont mutuellement exclusifs."
 
 #: pytition/petition/admin.py:120
@@ -367,7 +379,7 @@ msgstr "Méthode d'inscription à la liste de diffusion"
 
 #: pytition/petition/templates/petition/edit_petition.html:48
 #: pytition/petition/templates/petition/petition_list.html:58
-#: pytition/petition/admin.py:142 pytition/petition/admin.py:280
+#: pytition/petition/admin.py:306
 msgid "Published"
 msgstr "Publiée"
 
@@ -875,8 +887,33 @@ msgstr "Paramètres de la pétition"
 
 #: pytition/petition/templates/petition/edit_petition.html:46
 #: pytition/petition/templates/petition/petition_list.html:56
+#: pytition/petition/admin.py:307
 msgid "Not published"
 msgstr "Non publiée"
+
+#: pytition/petition/admin.py:304
+msgid "Moderated"
+msgstr "Modérée"
+
+#: pytition/petition/admin.py:310
+msgid "Status"
+msgstr "Statut"
+
+#: pytition/petition/admin.py:319
+msgid "Total number of signatures"
+msgstr "Nombre total de signatures"
+
+#: pytition/petition/admin.py:326
+msgid "Number of signatures since one day"
+msgstr "Nombre de signatures depuis un jour"
+
+#: pytition/petition/admin.py:333
+msgid "Number of signatures since one week"
+msgstr "Nombre de signatures depuis une semaine"
+
+#: pytition/petition/admin.py:340
+msgid "Number of signatures since one month"
+msgstr "Nombre de signatures depuis un mois"
 
 #: pytition/petition/templates/petition/edit_petition.html:57
 #: pytition/petition/templates/petition/edit_petition.html:275

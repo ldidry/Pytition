@@ -3,7 +3,11 @@ from django.forms import ModelForm
 from django.utils.translation import gettext_lazy
 from django.contrib import messages
 from django.core.exceptions import ValidationError
+from django.db import models
+from django.db.models import Count, Max
 from django import forms
+from django.utils import timezone
+from datetime import timedelta
 
 from tinymce.widgets import TinyMCE
 
@@ -11,14 +15,72 @@ from .models import Signature, Petition, Organization, PytitionUser, PetitionTem
 from .views import send_confirmation_email
 
 
+### Admin actions ###
+
+
+# Confirm the signatures of selected petitions
+def confirm(modeladmin, request, queryset):
+    try:
+        for signature in queryset:
+            signature.confirm()
+            signature.save()
+    except ValidationError as e:
+        messages.error(request, gettext_lazy("Error: {}").format(e.message))
+
+
+# Resend confirmation email for selected petitions
+def resend_confirmation_mail(modeladmin, request, queryset):
+    for signature in queryset:
+        send_confirmation_email(request, signature)
+
+
+# Publish selected petitions
+def publish_petition(modeladmin, request, queryset):
+    # TODO : check if its working as it should
+    for petition in queryset:
+        petition.publish()
+
+
+# Switch selected petitions status between 'moderated' and 'not moderated'
+def moderate_petition(modeladmin, request, queryset):
+    # TODO : check if its working as it should
+    for petition in queryset:
+        petition.moderate(not(petition.moderated))
+
+
+# Unpublish selected petitions
+def unpublish_petition(modeladmin, request, queryset):
+    # TODO : check if its working as it should
+    for petition in queryset:
+        petition.unpublish()
+
+
+### Descriptions of each custom action in drop-down menu ###
+
+
+confirm.short_description = gettext_lazy("Confirm selected signatures")
+resend_confirmation_mail.short_description = gettext_lazy("Resend confirmation email")
+publish_petition.short_description = gettext_lazy("Publish selected petitions")
+moderate_petition.short_description = gettext_lazy("Moderate selected petitions")
+unpublish_petition.short_description = gettext_lazy("Unpublish selected petitions")
+
+
+### ModelAdmin classes ###
+
+
 @admin.register(PytitionUser)
 class PytitionUserAdmin(admin.ModelAdmin):
-    list_display = ('name', )
+    list_display = ('name', 'petition_number')
 
+    # User name
     def name(self, pu):
         return pu
-
     name.description = gettext_lazy("Name")
+
+    # User number of petitions
+    def petition_number(self, pu):
+        return pu.get_petition_number()
+    petition_number.short_description = gettext_lazy('Number of petitions')
 
 
 @admin.register(SlugModel)
@@ -40,29 +102,13 @@ class OrganizationAdmin(admin.ModelAdmin):
     user_num.description = gettext_lazy('Number of members')
 
 
-def confirm(modeladmin, request, queryset):
-    try:
-        for signature in queryset:
-            signature.confirm()
-            signature.save()
-    except ValidationError as e:
-        messages.error(request, gettext_lazy("Error: {}").format(e.message))
-
-
-def resend_confirmation_mail(modeladmin, request, queryset):
-    for signature in queryset:
-        send_confirmation_email(request, signature)
-
-
-confirm.short_description = gettext_lazy("Confirm the signatures")
-resend_confirmation_mail.short_description = gettext_lazy("Send the confirmation email once again")
-
-
 @admin.register(Signature)
 class SignatureAdmin(admin.ModelAdmin):
     list_display = ('first_name', 'last_name', 'phone', 'email', 'confirmed', 'subscribed_to_mailinglist', 'petition', 'date')
     list_filter = ('petition', 'confirmed')
     actions = [confirm, resend_confirmation_mail]
+
+    # fields to search threw when searching by keyword in admin panel
     search_fields = ('first_name', 'last_name', 'phone', 'email')
     change_form_template = 'petition/signature_change_form.html'
 
@@ -156,10 +202,57 @@ class PetitionAdminForm(ModelForm):
 
 @admin.register(Petition)
 class PetitionAdmin(admin.ModelAdmin):
+
+
+    # Overload queryset
+    # so we can filter petitions in admin page
+    # according to their number of signature
+    #
+    # If queryset isnt annotated, Django doesnt allow filtering by objects
+    # that are not fields in the DataBase
+    def get_queryset(self, request):
+
+        # overload queryset and annotate it to compute signatures number
+        queryset = super().get_queryset(request)
+        queryset = queryset.annotate(
+            # publication date
+            publication_date_ano=Max('publication_date'),
+
+            # total number of signatures
+            total_signature_count=Count('signature'),
+            
+            # number of signatures in the last 24h
+            day_signature_count=Count('signature',
+                filter=(
+                    models.Q(signature__date__gte=timezone.now() - timedelta(days=1)))),
+            
+            # number of signatures in the last week
+            week_signature_count=Count('signature',
+                filter=(
+                    models.Q(signature__date__gte=timezone.now() - timedelta(weeks=1)))),
+            
+            # number of signatures in the last month
+            month_signature_count=Count('signature',
+                filter=(
+                    models.Q(signature__date__gte=timezone.now() - timedelta(weeks=4))))
+            )
+        return queryset
+
+
+    # fields to search threw when searching by keyword in admin panel
+    search_fields = ('title', )
+
+    # petition attributes to display in admin panel
+    list_display = ('title', 'publication_date_translated', 'total_signature_number', 'day_signature_number', 'week_signature_number', 'month_signature_number', 'status')
+
+    # petition moderation actions
+    actions = [publish_petition, moderate_petition, unpublish_petition]
+    
+    # form used to modify a petition
     change_form_template = 'petition/petition_change_form.html'
     form = PetitionAdminForm
-    search_fields = ('title', )
-    list_display = ('title', 'non_confirmed_signature_number', 'confirmed_signature_number')
+
+    # fieldsets used in petition form
     fieldsets = (
         (gettext_lazy('To whom is this petition?'),
          {
@@ -203,13 +296,59 @@ class PetitionAdmin(admin.ModelAdmin):
          })
     )
 
-    def non_confirmed_signature_number(self, petition):
-        return petition.get_signature_number(confirmed=False)
-    non_confirmed_signature_number.short_description = gettext_lazy('Unconfirmed signatures')
 
-    def confirmed_signature_number(self, petition):
-        return petition.get_signature_number(confirmed=True)
-    confirmed_signature_number.short_description = gettext_lazy('Confirmed signatures')
+    ### Custom list displays for PetitionAdmin class ###
+
+
+    # return petition status
+    # 'Published', 'Not Published', 'Moderated'
+    def status(self, petition):
+        if (petition.moderated):
+            return "Moderated"
+        if (petition.published):
+            return "Published"
+        return "Not Published"
+
+    # description of this attribute in the admin page
+    status.short_description = gettext_lazy('Status')
+
+
+    # return the petition publication date
+    # used to be able to translate the description string 
+    def publication_date_translated(self, petition):
+        return petition.publication_date_ano
+
+    # enable sorting by this attribute in admin page
+    publication_date_translated.admin_order_field = 'publication_date_ano'
+    publication_date_translated.short_description = gettext_lazy('Publication date')
+
+
+    # return the petition total number of signatures
+    def total_signature_number(self, petition):
+        return petition.total_signature_count
+    total_signature_number.admin_order_field = 'total_signature_count'
+    total_signature_number.short_description = gettext_lazy('Total number of signatures')
+
+
+    # return the petition number of signatures since one day
+    def day_signature_number(self, petition):
+        return petition.day_signature_count
+    day_signature_number.admin_order_field = 'day_signature_count'
+    day_signature_number.short_description = gettext_lazy('Number of signatures since one day')
+
+
+    # return the petition number of signatures since one week
+    def week_signature_number(self, petition):
+        return petition.week_signature_count
+    week_signature_number.admin_order_field = 'week_signature_count'
+    week_signature_number.short_description = gettext_lazy('Number of signatures since one week')
+
+
+    # return the petition number of signatures since one month
+    def month_signature_number(self, petition):
+        return petition.month_signature_count
+    month_signature_number.admin_order_field = 'month_signature_count'
+    month_signature_number.short_description = gettext_lazy('Number of signatures since one month')
 
 
 class PetitionTemplateForm(ModelForm):
