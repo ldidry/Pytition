@@ -1,3 +1,12 @@
+# -*- coding: utf-8 -*-
+"""URL dispatcher for Pytition
+
+It designs URLs for pytition project.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/5.1/topics/http/urls/
+"""
+
 from django.urls import include
 from django.urls import path
 

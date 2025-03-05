@@ -1,3 +1,9 @@
+# -*- coding: utf-8 -*-
+"""Helpers functions for pytition project
+
+It defines actions to help the developper across the project.
+"""
+
 import requests
 import lxml
 from lxml.html.clean import Cleaner

@@ -1,3 +1,12 @@
+# -*- coding: utf-8 -*-
+"""Models for Pytition
+
+It defines a model and associated actions or properties for each table in the database.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/5.1/topics/db/models/
+"""
+
 from django.db import models
 from django.utils.html import mark_safe, strip_tags
 from django.utils.text import slugify

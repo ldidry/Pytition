@@ -1,3 +1,12 @@
+# -*- coding: utf-8 -*-
+"""View functions for Pytition
+
+It defines view functions that take a web request and return a web response.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/5.1/topics/http/views/
+"""
+
 import csv
 from datetime import timedelta
 import os
