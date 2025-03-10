@@ -47,6 +47,9 @@ class PytitionUser(models.Model):
         self.moderated = do_moderate
         self.save()
 
+    def get_petition_number(self):
+        return self.petition_set.count()
+
     @property
     def is_authenticated(self):
         return self.user.is_authenticated
