@@ -1,11 +1,19 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to this project should be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 ## [Unreleased]
 
+### Added
+
+- Docstrings in python pytition/petition files (see https://peps.python.org/pep-0257/)
+- Project tree
+
+
+## [2025-03-10]
+https://framagit.org/framasoft/framapetitions/pytitions/-/commit/ae55f0988c0cb5d0c42b620c23fd16c79615abaf
 
 ### Added
 

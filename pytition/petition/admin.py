@@ -1,3 +1,15 @@
+# -*- coding: utf-8 -*-
+"""Admin page for Pytition
+
+It defines admin actions to moderate Pytition classes such as Petitions, Users, Signatures, etc.
+
+Also defines models that display informations about the associated class.
+For example, for the `Signatures` model : user first and last name, signature status, etc.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/5.1/ref/contrib/admin/
+"""
+
 from django.contrib import admin
 from django.forms import ModelForm
 from django.utils.translation import gettext_lazy
@@ -36,21 +48,18 @@ def resend_confirmation_mail(modeladmin, request, queryset):
 
 # Publish selected petitions
 def publish_petition(modeladmin, request, queryset):
-    # TODO : check if its working as it should
     for petition in queryset:
         petition.publish()
 
 
 # Switch selected petitions status between 'moderated' and 'not moderated'
 def moderate_petition(modeladmin, request, queryset):
-    # TODO : check if its working as it should
     for petition in queryset:
         petition.moderate(not(petition.moderated))
 
 
 # Unpublish selected petitions
 def unpublish_petition(modeladmin, request, queryset):
-    # TODO : check if its working as it should
     for petition in queryset:
         petition.unpublish()
 
@@ -117,6 +126,7 @@ class SignatureAdmin(admin.ModelAdmin):
     #Petition.slugs.through
 
 
+# Petition Form used in the `Petitions` section of the admin page
 class PetitionAdminForm(ModelForm):
     def __init__(self, *args, **kwargs):
         super(PetitionAdminForm, self).__init__(*args, **kwargs)
@@ -203,35 +213,27 @@ class PetitionAdminForm(ModelForm):
 @admin.register(Petition)
 class PetitionAdmin(admin.ModelAdmin):
 
-
-    # Overload queryset
-    # so we can filter petitions in admin page
-    # according to their number of signature
-    #
-    # If queryset isnt annotated, Django doesnt allow filtering by objects
-    # that are not fields in the DataBase
+    """
+    Overload queryset
+    so we can filter petitions in admin page
+    according to their number of signature
+    
+    If queryset isnt annotated, Django doesnt allow filtering by objects
+    that are not fields in the DataBase
+    """
     def get_queryset(self, request):
 
         # overload queryset and annotate it to compute signatures number
         queryset = super().get_queryset(request)
         queryset = queryset.annotate(
-            # publication date
             publication_date_ano=Max('publication_date'),
-
-            # total number of signatures
             total_signature_count=Count('signature'),
-            
-            # number of signatures in the last 24h
             day_signature_count=Count('signature',
                 filter=(
                     models.Q(signature__date__gte=timezone.now() - timedelta(days=1)))),
-            
-            # number of signatures in the last week
             week_signature_count=Count('signature',
                 filter=(
                     models.Q(signature__date__gte=timezone.now() - timedelta(weeks=1)))),
-            
-            # number of signatures in the last month
             month_signature_count=Count('signature',
                 filter=(
                     models.Q(signature__date__gte=timezone.now() - timedelta(weeks=4))))
@@ -351,6 +353,7 @@ class PetitionAdmin(admin.ModelAdmin):
     month_signature_number.short_description = gettext_lazy('Number of signatures since one month')
 
 
+# Petition Template Form used in the `Petition Templates` section of the admin page
 class PetitionTemplateForm(ModelForm):
     def __init__(self, *args, **kwargs):
         super(PetitionTemplateForm, self).__init__(*args, **kwargs)
