@@ -66,7 +66,6 @@ def moderate_petition(modeladmin, request, queryset):
 # Unpublish selected petitions
 def unpublish_petition(modeladmin, request, queryset):
     for petition in queryset:
-        print(petition.Moderation)
         petition.unpublish()
 
 ### Descriptions of each custom action in drop-down menu ###
