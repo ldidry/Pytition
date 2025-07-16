@@ -19,6 +19,7 @@ from django.utils.translation import gettext_lazy
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+print(BASE_DIR)
 
 ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
 
@@ -236,6 +237,9 @@ PAGINATOR_COUNT = 12
 # Anti bot feature
 SIGNATURE_THROTTLE = 5 # 5 signatures from same IP allowed
 SIGNATURE_THROTTLE_TIMING = 60*60*24 # in a 1 day time frame
+MAX_DAY_PETITIONS = 3 # 3 petitions from the same user or orga allowed in one day
+MAX_SIGNATURE_VARIATION = 10 # from one day to the next, a maximum of 10 times the original signature number is allowed
+MODERATION_EMAIL = "admin@test.fr" # temporary moderation email
 
 LANGUAGES = [
     ('en', gettext_lazy('English')),

@@ -20,12 +20,13 @@ from django.contrib.auth.hashers import get_hasher
 from django.db import transaction
 from django.urls import reverse
 from django.utils import timezone
+from datetime import timedelta
 
 from tinymce import models as tinymce_models
 from colorfield.fields import ColorField
 from phonenumber_field.modelfields import PhoneNumberField
 
-from .helpers import sanitize_html
+from .helpers import sanitize_html, send_mail_to_moderation
 
 import html
 import uuid
@@ -59,6 +60,13 @@ class PytitionUser(models.Model):
     def get_petition_number(self):
         return self.petition_set.count()
 
+    # Number of petitions in the last 24h
+    def get_day_petition_number(self):
+        date_from = timezone.now() - timedelta(days=1)
+        day_petition_count = Petition.objects.filter(
+        user=self, publication_date__gte=date_from).count()
+        return day_petition_count
+    
     @property
     def is_authenticated(self):
         return self.user.is_authenticated
@@ -102,6 +110,7 @@ class Organization(models.Model):
     default_template = models.ForeignKey('PetitionTemplate', blank=True, null=True, related_name='+', verbose_name=gettext_lazy("Default petition template"), to_field='id', on_delete=models.SET_NULL)
     slugname = models.SlugField(max_length=200, unique=True)
     members = models.ManyToManyField(PytitionUser, through='Permission')
+    moderated = models.BooleanField(default=False)
 
     def is_last_admin(self, user):
         """
@@ -134,6 +143,32 @@ class Organization(models.Model):
             return False
         else:
             return getattr(perm, right)
+
+    # Get the total number of petitions created by the organization
+    def get_petition_number_org(self):
+        return self.petition_set.count()
+
+    # Get the number of petitions created in the last 24h by the organization
+    def get_day_petition_number_org(self):
+        date_from = timezone.now() - timedelta(days=1)
+        day_petition_count_org = Petition.objects.filter(
+        org=self, publication_date__gte=date_from).count()
+        return day_petition_count_org
+
+    # Get the number of users
+    def get_user_num(self):
+        return self.members.count()
+
+    # Number of moderated members
+    def get_num_moderated_members(self):
+        num_moderated_members = PytitionUser.objects.filter(
+        organization=self, moderated=True).count()
+        return num_moderated_members
+
+    # Moderate the organization
+    def moderate(self, do_moderate=True):
+        self.moderated = do_moderate
+        self.save()
 
     def __str__(self):
         return self.name
@@ -190,6 +225,7 @@ class Petition(models.Model):
     text = tinymce_models.HTMLField(blank=True)
     side_text = tinymce_models.HTMLField(blank=True)
     target = models.IntegerField(default=500)
+    
     # Owner
     user = models.ForeignKey(PytitionUser, on_delete=models.CASCADE, null=True, blank=True)
     org = models.ForeignKey(Organization, on_delete=models.CASCADE, null=True, blank=True)
@@ -239,9 +275,7 @@ class Petition(models.Model):
 
     @property
     def is_moderated(self):
-        if self.owner_type == "user":
-            return self.owner.moderated or self.moderated
-        return self.moderated
+        return self.owner.moderated or self.moderated
 
     def transfer_to(self, user=None, org=None):
         if user is None and org is None:
@@ -310,6 +344,7 @@ class Petition(models.Model):
         except Petition.DoesNotExist:
             return None
 
+    # Total number of signatures
     def get_signature_number(self, confirmed=None):
         signatures = self.signature_set
         if confirmed is not None:
@@ -319,6 +354,22 @@ class Petition(models.Model):
             return nb_electronic_signatures + self.paper_signatures
         else:
             return nb_electronic_signatures
+
+    # Number of signatures in the last 24h
+    def get_day_signature_number(self):
+        date_from = timezone.now() - timedelta(days=1)
+        day_signature_count = Signature.objects.filter(
+        petition=self, date__gte=date_from).count()
+        return day_signature_count
+
+    # Number of signatures yesterday
+    def get_day_before_signature_number(self):
+        today = timezone.now().date()
+        yesterday_start = today - timedelta(days=1)
+        yesterday_end = today
+        day_before_signature_count = Signature.objects.filter(
+        petition=self, date__gte=yesterday_start, date__lt=yesterday_end).count()
+        return day_before_signature_count
 
     def already_signed(self, email):
         signature_number = Signature.objects.filter(petition = self.id)\
@@ -476,6 +527,9 @@ class Signature(models.Model):
     def clean(self):
         if self.petition.already_signed(self.email):
             if self.petition.signature_set.filter(email = self.email).get(confirmed = True).id != self.id:
+                ModerationReason.msg = "Too many signatures from this email adress."
+                moderation_email = "admin@test.fr"
+                send_mail_to_moderation(moderation_email, self.first_name, ModerationReason.msg, "user")
                 raise ValidationError(_("You already signed the petition"))
 
     def save(self, *args, **kwargs):
@@ -691,5 +745,20 @@ class ModerationReason(models.Model):
     visible = models.BooleanField(default=True)
 
 class Moderation(models.Model):
-    petition = models.ForeignKey(Petition, on_delete=models.CASCADE)
+    petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="moderation")
+    user = models.ForeignKey(PytitionUser, on_delete=models.CASCADE, related_name="moderation", null=True, blank=True)
+    org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="moderation", null=True, blank=True)
     reason = models.ForeignKey(ModerationReason, blank=True, null=True, on_delete=models.SET_NULL)
+
+# ------------------------------------ SpamPage -----------------------------
+
+class ModeratedElement(models.Model):
+    class Meta:
+        managed = False
+        verbose_name_plural = "Spam monitoring page"
+    
+    def __str__(self):
+        return ""
+
+
+

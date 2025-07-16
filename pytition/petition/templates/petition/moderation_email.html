@@ -1,0 +1,17 @@
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h2>{% trans "Hello" %} {{ username }}!</h2>
+
+{% blocktrans %}
+You are being moderated.
+{% endblocktrans %}
+{{ reason }}
+</body>
+</html>

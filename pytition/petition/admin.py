@@ -20,11 +20,16 @@ from django.db.models import Count, Max
 from django import forms
 from django.utils import timezone
 from datetime import timedelta
+from django.urls import path
+from django.template.response import TemplateResponse
+from django.http import HttpResponseRedirect
+from django.urls import reverse
 
 from tinymce.widgets import TinyMCE
 
-from .models import Signature, Petition, Organization, PytitionUser, PetitionTemplate, Permission, SlugModel
+from .models import Signature, Petition, Organization, PytitionUser, PetitionTemplate, Permission, SlugModel, ModeratedElement
 from .views import send_confirmation_email
+from .helpers import send_moderation_mail, send_mail_to_moderation
 
 
 ### Admin actions ###
@@ -61,8 +66,8 @@ def moderate_petition(modeladmin, request, queryset):
 # Unpublish selected petitions
 def unpublish_petition(modeladmin, request, queryset):
     for petition in queryset:
+        print(petition.Moderation)
         petition.unpublish()
-
 
 ### Descriptions of each custom action in drop-down menu ###
 
@@ -79,18 +84,40 @@ unpublish_petition.short_description = gettext_lazy("Unpublish selected petition
 
 @admin.register(PytitionUser)
 class PytitionUserAdmin(admin.ModelAdmin):
-    list_display = ('name', 'petition_number')
+    # Displays the name of the user, their petition numbers and if they are moderated
+    # Can filter by moderation
+    list_display = ('name', 'petition_number', 'day_petition_number', 'is_moderated')
+    list_filter = ('moderated',)
 
     # User name
     def name(self, pu):
         return pu
     name.description = gettext_lazy("Name")
 
-    # User number of petitions
+    def get_queryset(self, request):
+        # overload queryset and annotate it to compute petitions number
+        queryset = super().get_queryset(request)
+        queryset = queryset.annotate(
+            total_petition_count=Count('petition'),
+            day_petition_count=Count('petition',
+                filter=(
+                    models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1))))
+            )
+        return queryset
+
+    # User number of petitions from get_queryset
     def petition_number(self, pu):
-        return pu.get_petition_number()
+        return pu.total_petition_count
     petition_number.short_description = gettext_lazy('Number of petitions')
 
+    # User number of petitions in 24h from get_queryset
+    def day_petition_number(self, pu):
+        return pu.day_petition_count
+    day_petition_number.short_description = gettext_lazy('Number of petitions in 24h')
+
+    # Returns the moderation status
+    def is_moderated(self, pu):
+        return pu.moderated
 
 @admin.register(SlugModel)
 class SlugModelAdmin(admin.ModelAdmin):
@@ -99,17 +126,52 @@ class SlugModelAdmin(admin.ModelAdmin):
 
 @admin.register(Organization)
 class OrganizationAdmin(admin.ModelAdmin):
-    list_display = ('name', 'petition_num', 'user_num')
+    # Displays the name of the organization, its petition numbers, its total number of users, its number of moderated users and if it is moderated
+    # Can filter by moderation
+    list_display = ('name', 'petition_num', 'day_petition_num', 'user_num', 'num_moderated_members', 'org_is_moderated')
+    list_filter = ('moderated',)
 
+    def get_queryset(self, request):
+        # overload queryset and annotate it to compute petitions number
+        queryset = super().get_queryset(request)
+        queryset = queryset.annotate(
+            total_petition_count_org=Count('petition'),
+            day_petition_count_org=Count('petition',
+                filter=(
+                    models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1))))
+            )
+        return queryset
+    
+    # Total petition number
     def petition_num(self, org):
-        return org.petition_set.count()
+        return org.total_petition_count_org
 
+    # Number of petitions in one day
+    def day_petition_num(self, org):
+        return org.day_petition_count_org
+
+    # Number of users
     def user_num(self, org):
-        return org.members.count()
+        return org.get_user_num()
+
+    #Number of moderated members and moderation of members (we might want to change the position of this function)
+    def num_moderated_members(self, org):
+        for member in org.members.all():
+            # If a member is moderated, they lose all permissions in the organization
+            if member.moderated:
+                perm = Permission.objects.get(
+                organization=org,
+                user=member
+                )
+                perm.set_all(False)
+        return org.get_num_moderated_members()
 
     petition_num.description = gettext_lazy('Number of petitions')
     user_num.description = gettext_lazy('Number of members')
 
+    # Returns the moderation status
+    def org_is_moderated(self, org):
+        return org.moderated
 
 @admin.register(Signature)
 class SignatureAdmin(admin.ModelAdmin):
@@ -225,6 +287,9 @@ class PetitionAdmin(admin.ModelAdmin):
 
         # overload queryset and annotate it to compute signatures number
         queryset = super().get_queryset(request)
+        today = timezone.now().date()
+        yesterday_start = today - timedelta(days=1)
+        yesterday_end = today
         queryset = queryset.annotate(
             publication_date_ano=Max('publication_date'),
             total_signature_count=Count('signature'),
@@ -236,8 +301,12 @@ class PetitionAdmin(admin.ModelAdmin):
                     models.Q(signature__date__gte=timezone.now() - timedelta(weeks=1)))),
             month_signature_count=Count('signature',
                 filter=(
-                    models.Q(signature__date__gte=timezone.now() - timedelta(weeks=4))))
+                    models.Q(signature__date__gte=timezone.now() - timedelta(weeks=4)))),
+            yesterday_signature_count = Count('signature',
+                filter=(
+                    models.Q(signature__date__gte=yesterday_start, signature__date__lt=yesterday_end)))
             )
+            
         return queryset
 
 
@@ -245,7 +314,7 @@ class PetitionAdmin(admin.ModelAdmin):
     search_fields = ('title', )
 
     # petition attributes to display in admin panel
-    list_display = ('title', 'publication_date_translated', 'total_signature_number', 'day_signature_number', 'week_signature_number', 'month_signature_number', 'status')
+    list_display = ('title', 'publication_date_translated', 'total_signature_number', 'day_signature_number', 'day_before_signature_number', 'week_signature_number', 'month_signature_number', 'status')
 
     # petition moderation actions
     actions = [publish_petition, moderate_petition, unpublish_petition]
@@ -332,12 +401,16 @@ class PetitionAdmin(admin.ModelAdmin):
     total_signature_number.short_description = gettext_lazy('Total number of signatures')
 
 
-    # return the petition number of signatures since one day
+    # return the petition number of signatures today
     def day_signature_number(self, petition):
         return petition.day_signature_count
     day_signature_number.admin_order_field = 'day_signature_count'
     day_signature_number.short_description = gettext_lazy('Number of signatures since one day')
 
+    # return the petition number of signatures yesterday
+    def day_before_signature_number(self, petition):
+        return petition.yesterday_signature_count
+    day_before_signature_number.short_description = gettext_lazy('Number of signatures yesterday')
 
     # return the petition number of signatures since one week
     def week_signature_number(self, petition):
@@ -480,3 +553,85 @@ class PetitionTemplateAdmin(admin.ModelAdmin):
 @admin.register(Permission)
 class PermissionAdmin(admin.ModelAdmin):
     pass
+
+# Spam monitoring page
+@admin.register(ModeratedElement)
+class SpamMonitoringAdmin(admin.ModelAdmin):
+
+    # annotate the queryset to get data from the users for the html page
+    # the defined values are used in the template
+    def annotate_users_with_status(self, users_queryset):
+        for user in users_queryset:
+            user.day_num_petitions = user.get_day_petition_number()
+            user.num_petitions = user.get_petition_number()
+            if user.moderation.last() == None:
+                user.mod_reason = "not specified"
+            else:
+                user.mod_reason = user.moderation.last().reason.msg
+        return users_queryset
+
+    #annotate the queryset to get data from the organizations for the html page
+    def annotate_orgs_with_status(self, orgs_queryset):
+        for org in orgs_queryset:
+            org.day_num_petitions = org.get_day_petition_number_org()
+            org.num_petitions = org.get_petition_number_org()
+            org.user_num = org.get_user_num()
+            org.num_mod_members = org.get_num_moderated_members()
+            if org.moderation.last() == None:
+                org.mod_reason = "not specified"
+            else:
+                org.mod_reason = org.moderation.last().reason.msg
+        return orgs_queryset
+
+    #annotate the queryset to get data from the petitions for the html page
+    def annotate_petitions_with_status(self, petitions_queryset):
+        for petition in petitions_queryset:
+            petition.signature_num = petition.get_signature_number()
+            petition.day_num_signatures = petition.get_day_signature_number()
+            petition.yesterday_num_signatures = petition.get_day_before_signature_number()
+            if petition.moderation.last() == None:
+                petition.mod_reason = "not specified"
+            else:
+                petition.mod_reason = petition.moderation.last().reason.msg
+
+        return petitions_queryset
+
+    # returns the moderated users
+    def get_moderated_users(self, request):
+        moderated_users = PytitionUser.objects.filter(moderated=True)
+        moderated_users = self.annotate_users_with_status(moderated_users)
+        return moderated_users
+
+    # returns the moderated organizations
+    def get_moderated_organizations(self, request):
+        moderated_organizations = Organization.objects.filter(moderated=True)
+        moderated_organizations = self.annotate_orgs_with_status(moderated_organizations)
+        return moderated_organizations
+
+    # returns the moderated petitions
+    def get_moderated_petitions(self, request):
+        moderated_petitions = Petition.objects.filter(moderated=True)
+        moderated_petitions = self.annotate_petitions_with_status(moderated_petitions)
+        return moderated_petitions
+
+    # redirects to html template admin/spam_page.html
+    def changelist_view(self, request, extra_context=None):
+        url = reverse('admin:moderatedelement_my_view')
+        return HttpResponseRedirect(url)
+
+    # defines the url of the custom view
+    def get_urls(self):
+        urls = super().get_urls()
+        my_urls = [path("my_view/", self.admin_site.admin_view(self.my_view), name = 'moderatedelement_my_view')]
+        return my_urls + urls
+
+    # defines the custom view and the context we send
+    def my_view(self, request):
+        context = dict(
+            # Include useful variables for rendering the admin template.
+            self.admin_site.each_context(request),
+            mod_users = self.get_moderated_users(request),
+            mod_organizations = self.get_moderated_organizations(request),
+            mod_petitions = self.get_moderated_petitions(request),
+        )
+        return TemplateResponse(request, "admin/spam_page.html", context)

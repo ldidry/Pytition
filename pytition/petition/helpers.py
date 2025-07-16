@@ -121,6 +121,28 @@ def send_welcome_mail(user_infos):
         msg.send(fail_silently=False)
 
 
+# Send moderation mail to user
+def send_moderation_mail(email, username, reason):
+    html_message = render_to_string("petition/moderation_email.html", {'username': username, 'reason': reason})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Moderation"),
+                                     message, to=[email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)
+
+# Send mail to moderation
+def send_mail_to_moderation(moderation_email, username, reason, owner_type):
+    html_message = render_to_string("petition/email_to_moderation.html", {'username': username, 'reason': reason, 'owner_type': owner_type})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Moderation"),
+                                     message, to=[moderation_email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)
+
 
 # Generate a meta url for the HTML meta property
 def petition_detail_meta(request, petition_id):
