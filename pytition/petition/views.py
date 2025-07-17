@@ -297,12 +297,13 @@ def create_signature(request, petition_id):
             return render(request, 'petition/petition_detail.html', ctx)
         else:
             # If a petition has a big variation in number of signatures from one day to the next, an email is sent to moderation and the petition is moderated
-            if petition.get_day_signature_number() > settings.MAX_SIGNATURE_VARIATION*petition.get_day_before_signature_number():
+            if petition.get_day_signature_number() > settings.MAX_SIGNATURE_VARIATION*petition.get_day_before_signature_number() and petition.get_day_before_signature_number() != 0:
                 petition.moderate()
                 # We create a Moderation object associated to the petition
                 moderation_reason= ModerationReason.objects.create(msg="This petition has much more signatures today than yesterday.", visible=True)
                 moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition")
+                return render(request, 'petition/index.html')
             signature = form.save()
             signature.ipaddress = ipaddr
             signature.save()
