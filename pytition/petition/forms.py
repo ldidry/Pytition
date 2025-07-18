@@ -95,6 +95,7 @@ class PetitionCreationStep2(forms.Form):
 class PetitionCreationStep3(forms.Form):
     ### Ask for publication ###
     publish = forms.BooleanField(required=False, label=_("Publish the petition now?"))
+    check_signatures_at_creation = forms.BooleanField(required=False, label=_("Check the signature number at each signature?"))
     configure = forms.BooleanField(required=False, label=_("Save & Configure"))
     ### Hidden fields ###
     use_template = forms.BooleanField(widget=forms.HiddenInput, required=False, label=_("Use template"))

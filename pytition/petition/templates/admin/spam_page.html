@@ -1,88 +1,135 @@
-{% extends "admin/base_site.html" %}
-{% block content %}
+<script> 
+    "to select all elements in a table"
+    function toggle(source, name) {
+        var checkboxes = document.querySelectorAll(`input[name=${name}]`);
+        for (var i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i] != source)
+                checkboxes[i].checked = source.checked;
+        }
+    }
+</script>
+
+<form method="post">
+    {% extends "admin/base_site.html" %}
+    {% csrf_token %}
+    {% block content %}
     <h1>Spam monitoring page</h1>
 
-<h2>Moderated users</h2>
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>Username</th>
-            <th>Total number of petitions</th>
-            <th>Day number of petitions</th>
-            <th>Moderation reason</th>
-        <tr>
-    </thead>
-    <tbody>
-        {% for user in mod_users %}
-        <tr>
-            <td>{{user}}</td>
-            <td>{{user.num_petitions}}</td>
-            <td>{{user.day_num_petitions}}</td>
-            <td>{{user.mod_reason}}</td>
-        <tr>
-             {% empty %}
-        <tr>
-            <td colspan="4">No moderated users.</td>
-        </tr>
-            {% endfor %}
-    </tbody>
-<table>
+    <select name="action">
+        {% for action_name, action in actions.items %}
+        {% with description=action.2 %}
+            <option value="{{ action_name }}">{{ action_name }}</option>
+        {% endwith %}
+        {% endfor %}
+    </select>
+    <input type="submit" value="Send">
 
-<h2>Moderated organizations</h2>
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Total number of petitions</th>
-            <th>Day number of petitions</th>
-            <th>Total number of members</th>
-            <th>Number of moderated members</th>
-            <th>Moderation reason</th>
-        <tr>
-    </thead>
-    <tbody>
-        {% for orga in mod_organizations %}
-        <tr>
-            <td>{{orga}}</td>
-            <td>{{orga.num_petitions}}</td>
-            <td>{{orga.day_num_petitions}}</td>
-            <td>{{orga.user_num}}</td>
-            <td>{{orga.num_mod_members}}</td>
-            <td>{{orga.mod_reason}}</td>
-        <tr>
-             {% empty %}
-        <tr>
-            <td colspan="4">No moderated organizations.</td>
-        </tr>
-            {% endfor %}
-    </tbody>
-<table>
 
-<h2>Moderated petitions</h2>
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Total number of signatures</th>
-            <th>Number of signatures today</th>
-            <th>Number of signatures yesterday</th>
-            <th>Moderation reason</th>
-        <tr>
-    </thead>
-    <tbody>
-        {% for petition in mod_petitions %}
-        <tr>
-            <td>{{petition}}</td>
-            <td>{{petition.signature_num}}</td>
-            <td>{{petition.day_num_signatures}}</td>
-            <td>{{petition.yesterday_num_signatures}}</td>
-            <td>{{petition.mod_reason}}</td>
-        <tr>
-             {% empty %}
-        <tr>
-            <td colspan="4">No moderated petitions.</td>
-        </tr>
+    <h2>Moderated users</h2>
+
+    <p>
+        <input type="checkbox" onclick="toggle(this, 'selected_user');" /> Select All<br />
+    </p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>Selection</th>
+                <th>Username</th>
+                <th>Total number of petitions</th>
+                <th>Day number of petitions</th>
+                <th>Moderation reason</th>
+            <tr>
+        </thead>
+        <tbody>
+            {% for user in mod_users %}
+            <tr>
+                <td><input type="checkbox" name="selected_user" value= "{{user.pk}}"></td>
+                <td>{{user}}</td>
+                <td>{{user.num_petitions}}</td>
+                <td>{{user.day_num_petitions}}</td>
+                <td>{{user.mod_reason}}</td>
+            <tr>
+                {% empty %}
+            <tr>
+                <td colspan="4">No moderated users.</td>
+            </tr>
             {% endfor %}
-    </tbody>
-<table>
-{% endblock %}
+        </tbody>
+    <table>
+
+    <h2>Moderated organizations</h2>
+
+    <p>
+        <input type="checkbox" onclick="toggle(this, 'selected_orga');" /> Select All<br />
+    </p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>Selection</th>
+                <th>Name</th>
+                <th>Total number of petitions</th>
+                <th>Day number of petitions</th>
+                <th>Total number of members</th>
+                <th>Number of moderated members</th>
+                <th>Moderation reason</th>
+            <tr>
+        </thead>
+        <tbody>
+            {% for orga in mod_organizations %}
+            <tr>
+                <td><input type="checkbox" name="selected_orga" value= "{{orga.pk}}"></td>
+                <td>{{orga}}</td>
+                <td>{{orga.num_petitions}}</td>
+                <td>{{orga.day_num_petitions}}</td>
+                <td>{{orga.user_num}}</td>
+                <td>{{orga.num_mod_members}}</td>
+                <td>{{orga.mod_reason}}</td>
+            <tr>
+                {% empty %}
+            <tr>
+                <td colspan="4">No moderated organizations.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    <table>
+
+    <h2>Moderated petitions</h2>
+
+    <p>
+        <input type="checkbox" onclick="toggle(this, 'selected_petition');" /> Select All<br />
+    </p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>Selection</th>
+                <th>Name</th>
+                <th>Total number of signatures</th>
+                <th>Number of signatures today</th>
+                <th>Number of signatures yesterday</th>
+                <th>Is published</th>
+                <th>Moderation reason</th>
+            <tr>
+        </thead>
+        <tbody>
+            {% for petition in mod_petitions %}
+            <tr>
+                <td><input type="checkbox" name="selected_petition" value= "{{petition.pk}}"></td>
+                <td>{{petition}}</td>
+                <td>{{petition.signature_num}}</td>
+                <td>{{petition.day_num_signatures}}</td>
+                <td>{{petition.yesterday_num_signatures}}</td>
+                <td>{{petition.status}}</td>
+                <td>{{petition.mod_reason}}</td>
+            <tr>
+                {% empty %}
+            <tr>
+                <td colspan="4">No moderated petitions.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    <table>
+    {% endblock %}
+    </form>

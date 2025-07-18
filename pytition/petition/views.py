@@ -48,6 +48,7 @@ from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welc
 from .helpers import get_update_form, petition_detail_meta
 from .helpers import sanitize_html
 from .helpers import remove_user_moderated
+from .check_signature_number import check_signature_number
 
 
 
@@ -296,6 +297,11 @@ def create_signature(request, petition_id):
             send_mail_to_moderation(settings.MODERATION_EMAIL, signature.first_name, ModerationReason.msg, "user")
             return render(request, 'petition/petition_detail.html', ctx)
         else:
+            # The owner chose to check the number of signatures at each signature
+            if petition.check_signatures_at_creation:
+                if check_signature_number(petition):
+                    return redirect("index")
+
             # If a petition has a big variation in number of signatures from one day to the next, an email is sent to moderation and the petition is moderated
             if petition.get_day_signature_number() > settings.MAX_SIGNATURE_VARIATION*petition.get_day_before_signature_number() and petition.get_day_before_signature_number() != 0:
                 petition.moderate()
@@ -303,7 +309,7 @@ def create_signature(request, petition_id):
                 moderation_reason= ModerationReason.objects.create(msg="This petition has much more signatures today than yesterday.", visible=True)
                 moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition")
-                return render(request, 'petition/index.html')
+                return redirect("index")
             signature = form.save()
             signature.ipaddress = ipaddr
             signature.save()
@@ -1073,6 +1079,7 @@ class PetitionCreationWizard(SessionWizardView):
         title = self.get_cleaned_data_for_step("step1")["title"]
         message = self.get_cleaned_data_for_step("step2")["message"]
         publish = self.get_cleaned_data_for_step("step3")["publish"]
+        check_signatures_at_creation = self.get_cleaned_data_for_step("step3")["check_signatures_at_creation"]
         template_id = self.get_cleaned_data_for_step("step3")["template_id"]
         use_template = self.get_cleaned_data_for_step("step3")["use_template"]
         pytitionuser = get_session_user(self.request)
@@ -1097,6 +1104,7 @@ class PetitionCreationWizard(SessionWizardView):
                 if pytitionuser in org.members.all() and permissions.can_create_petitions:
                     #FIXME I think new here is better than create
                     petition = Petition.objects.create(title=title, text=message, org=org)
+                    petition.check_signatures_at_creation = check_signatures_at_creation
                     if use_template:
                         template = PetitionTemplate.objects.get(pk=template_id)
                         if template in org.petitiontemplate_set.all():
@@ -1161,6 +1169,8 @@ class PetitionCreationWizard(SessionWizardView):
                 messages.error(self.request, _("You have published too many petitions in one day"))
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser)
+            petition.check_signatures_at_creation = check_signatures_at_creation
+
             if use_template:
                 template = PetitionTemplate.objects.get(pk=template_id)
                 if template in pytitionuser.petitiontemplate_set.all():

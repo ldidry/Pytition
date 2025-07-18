@@ -62,11 +62,22 @@ def moderate_petition(modeladmin, request, queryset):
     for petition in queryset:
         petition.moderate(not(petition.moderated))
 
+# Switch selected elements status between 'moderated' and 'not moderated'
+def moderate_element(modeladmin, request, queryset):
+    for element in queryset:
+        element.moderate(not(element.moderated))
 
 # Unpublish selected petitions
 def unpublish_petition(modeladmin, request, queryset):
     for petition in queryset:
         petition.unpublish()
+
+# Delete selected elements
+def delete_element(modeladmin, request, queryset):
+    for element in queryset:
+        element.delete()
+
+
 
 ### Descriptions of each custom action in drop-down menu ###
 
@@ -557,6 +568,8 @@ class PermissionAdmin(admin.ModelAdmin):
 @admin.register(ModeratedElement)
 class SpamMonitoringAdmin(admin.ModelAdmin):
 
+    actions = [unpublish_petition, publish_petition, moderate_element, delete_element]
+
     # annotate the queryset to get data from the users for the html page
     # the defined values are used in the template
     def annotate_users_with_status(self, users_queryset):
@@ -588,6 +601,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             petition.signature_num = petition.get_signature_number()
             petition.day_num_signatures = petition.get_day_signature_number()
             petition.yesterday_num_signatures = petition.get_day_before_signature_number()
+            petition.status = petition.published
             if petition.moderation.last() == None:
                 petition.mod_reason = "not specified"
             else:
@@ -626,11 +640,39 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
     # defines the custom view and the context we send
     def my_view(self, request):
+        actions  = self.get_actions(request)
+        queryset = self.model.objects.all()
+
+        if request.method == "POST":
+            print(request.POST)
+            for key in ['selected_user', 'selected_orga', 'selected_petition']:
+                if key in request.POST:
+                    selected_ids = request.POST.getlist(key)
+                    if key == "selected_user":
+                        queryset = PytitionUser.objects.all()
+                    elif key == "selected_orga":
+                        queryset = Organization.objects.all()
+                    else:
+                        queryset = Petition.objects.all()
+                    break
+            print(selected_ids)
+            action_name = request.POST.get('action')
+            if action_name in actions:
+                func, _, _ = actions[action_name]
+                queryset_selected = queryset.filter(pk__in=selected_ids)
+                print(queryset_selected)
+                response = func(self, request, queryset_selected)
+            if response:
+                return response
+            return HttpResponseRedirect(request.path)
+
         context = dict(
             # Include useful variables for rendering the admin template.
             self.admin_site.each_context(request),
             mod_users = self.get_moderated_users(request),
             mod_organizations = self.get_moderated_organizations(request),
             mod_petitions = self.get_moderated_petitions(request),
+            queryset = queryset,
+            actions = actions,
         )
         return TemplateResponse(request, "admin/spam_page.html", context)

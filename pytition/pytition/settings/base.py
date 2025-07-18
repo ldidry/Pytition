@@ -237,9 +237,12 @@ PAGINATOR_COUNT = 12
 # Anti bot feature
 SIGNATURE_THROTTLE = 5 # 5 signatures from same IP allowed
 SIGNATURE_THROTTLE_TIMING = 60*60*24 # in a 1 day time frame
+
+### Temporary values ###
 MAX_DAY_PETITIONS = 3 # 3 petitions from the same user or orga allowed in one day
 MAX_SIGNATURE_VARIATION = 10 # from one day to the next, a maximum of 10 times the original signature number is allowed
-MODERATION_EMAIL = "admin@test.fr" # temporary moderation email
+MAX_SIGNATURE_NUMBER = 10000 # if there are more than 10000 signatures in a petition, warning
+MODERATION_EMAIL = "admin@test.fr" # moderation email
 
 LANGUAGES = [
     ('en', gettext_lazy('English')),

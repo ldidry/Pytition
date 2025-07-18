@@ -272,6 +272,7 @@ class Petition(models.Model):
     has_whatsapp_share_button = models.BooleanField(default=False)
     publication_date = models.DateTimeField(blank=True, null=True)
     show_publication_date = models.BooleanField(default=False)
+    check_signatures_at_creation = models.BooleanField(default=False) # The owner chooses to check the total number of signatures at each new signature or periodically
 
     @property
     def is_moderated(self):

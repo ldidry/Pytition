@@ -39,6 +39,12 @@
                   <label class="custom-control-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
               </div>
             {% endwith %}
+            {% with form.check_signatures_at_creation as field %}
+              <div class="custom-control custom-switch">
+                  {{ field|add_class:"custom-control-input" }}
+                  <label class="custom-control-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              </div>
+            {% endwith %}
           </div>
         </div>
       </div>
