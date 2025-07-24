@@ -132,7 +132,18 @@ def send_moderation_mail(email, username, reason):
         msg.attach_alternative(html_message, "text/html")
         msg.send(fail_silently=False)
 
-# Send mail to moderation
+# Send monitoring mail to user
+def send_monitoring_mail(email, username, petition, reason):
+    html_message = render_to_string("petition/monitoring_email.html", {'username': username, 'reason': reason})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Strong monitoring"),
+                                     message, to=[email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)        
+
+# Send mail to moderation about moderation
 def send_mail_to_moderation(moderation_email, username, reason, owner_type):
     html_message = render_to_string("petition/email_to_moderation.html", {'username': username, 'reason': reason, 'owner_type': owner_type})
     message = strip_tags(html_message)
@@ -142,6 +153,17 @@ def send_mail_to_moderation(moderation_email, username, reason, owner_type):
                                      reply_to=[settings.DEFAULT_NOREPLY_MAIL])
         msg.attach_alternative(html_message, "text/html")
         msg.send(fail_silently=False)
+
+# Send mail to moderation about monitoring
+def send_mail_to_moderation_monitor(moderation_email, username, reason, owner_type, priority):
+    html_message = render_to_string("petition/email_to_moderation_monitor.html", {'username': username, 'reason': reason, 'owner_type': owner_type})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_(f"{priority} monitoring"),
+                                     message, to=[moderation_email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)        
 
 
 # Generate a meta url for the HTML meta property

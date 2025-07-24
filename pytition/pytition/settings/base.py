@@ -239,9 +239,20 @@ SIGNATURE_THROTTLE = 5 # 5 signatures from same IP allowed
 SIGNATURE_THROTTLE_TIMING = 60*60*24 # in a 1 day time frame
 
 ### Temporary values ###
-MAX_DAY_PETITIONS = 3 # 3 petitions from the same user or orga allowed in one day
-MAX_SIGNATURE_VARIATION = 10 # from one day to the next, a maximum of 10 times the original signature number is allowed
-MAX_SIGNATURE_NUMBER = 10000 # if there are more than 10000 signatures in a petition, warning
+MAX_DAY_PETITIONS = 5 # 5 petitions from the same user or orga allowed in one day
+
+# Signature variation from one day to the next
+SIGNATURE_VARIATION_CRITICAL = 10000 # if there is 10000 times more signatures today than a fixed period of time, we moderate the petition automatically
+SIGNATURE_VARIATION_STRONG = 1000 # if there is 1000 times more signatures today than a fixed period of time, we monitor the petition with a strong priority
+SIGNATURE_VARIATION_AVERAGE = 100 # if there is 100 times more signatures today than a fixed period of time, we monitor the petition with an average priority
+SIGNATURE_VARIATION_LOW = 10 # if there is 10 times more signatures today than a fixed period of time, we monitor the petition with a low priority
+
+# Total signature numbers according to monitoring priorities (temporary values)
+SIGNATURE_NUMBER_CRITICAL = 1000000 # if there are more than 1000000 signatures in a petition, we moderate it automatically
+SIGNATURE_NUMBER_STRONG = 100000 # if there are more than 100000 signatures in a petition, we monitor it with a strong priority
+SIGNATURE_NUMBER_AVERAGE = 10000 # if there are more than 10000 signatures in a petition, we monitor it with an average priority
+SIGNATURE_NUMBER_LOW = 1000 # if there are more than 1000 signatures in a petition, we monitor it with a low priority
+
 MODERATION_EMAIL = "admin@test.fr" # moderation email
 
 LANGUAGES = [

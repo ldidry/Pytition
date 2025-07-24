@@ -24,6 +24,7 @@ from django.urls import path
 from django.template.response import TemplateResponse
 from django.http import HttpResponseRedirect
 from django.urls import reverse
+from django.conf import settings
 
 from tinymce.widgets import TinyMCE
 
@@ -148,7 +149,12 @@ class OrganizationAdmin(admin.ModelAdmin):
             total_petition_count_org=Count('petition'),
             day_petition_count_org=Count('petition',
                 filter=(
-                    models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1))))
+                    models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1)))),
+            user_num = Count('members', distinct=True),
+            num_mod_members = Count('members', 
+                filter=(
+                    models.Q(members__moderated=True)
+                ), distinct=True,)
             )
         return queryset
     
@@ -162,7 +168,7 @@ class OrganizationAdmin(admin.ModelAdmin):
 
     # Number of users
     def user_num(self, org):
-        return org.get_user_num()
+        return org.user_num
 
     #Number of moderated members and moderation of members (we might want to change the position of this function)
     def num_moderated_members(self, org):
@@ -174,7 +180,7 @@ class OrganizationAdmin(admin.ModelAdmin):
                 user=member
                 )
                 perm.set_all(False)
-        return org.get_num_moderated_members()
+        return org.num_mod_members
 
     petition_num.description = gettext_lazy('Number of petitions')
     user_num.description = gettext_lazy('Number of members')
@@ -569,43 +575,71 @@ class PermissionAdmin(admin.ModelAdmin):
 class SpamMonitoringAdmin(admin.ModelAdmin):
 
     actions = [unpublish_petition, publish_petition, moderate_element, delete_element]
-
+    
     # annotate the queryset to get data from the users for the html page
-    # the defined values are used in the template
     def annotate_users_with_status(self, users_queryset):
+        users_queryset = users_queryset.annotate(
+            day_num_petitions = Count('petition',
+                filter=(
+                    models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1)))),
+            num_petitions = Count('petition'),
+        )
+
         for user in users_queryset:
-            user.day_num_petitions = user.get_day_petition_number()
-            user.num_petitions = user.get_petition_number()
             if user.moderation.last() == None:
                 user.mod_reason = "not specified"
             else:
                 user.mod_reason = user.moderation.last().reason.msg
+
         return users_queryset
 
     #annotate the queryset to get data from the organizations for the html page
     def annotate_orgs_with_status(self, orgs_queryset):
+        orgs_queryset = orgs_queryset.annotate(
+            day_num_petitions = Count('petition',
+                filter=(
+                    models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1)))),
+            num_petitions = Count('petition', distinct=True),
+            user_num = Count('members', distinct=True),
+            num_mod_members = Count('members', 
+                filter=(
+                    models.Q(members__moderated=True)
+                ), distinct=True,)
+        )
+
         for org in orgs_queryset:
-            org.day_num_petitions = org.get_day_petition_number_org()
-            org.num_petitions = org.get_petition_number_org()
-            org.user_num = org.get_user_num()
-            org.num_mod_members = org.get_num_moderated_members()
             if org.moderation.last() == None:
                 org.mod_reason = "not specified"
             else:
                 org.mod_reason = org.moderation.last().reason.msg
+
         return orgs_queryset
 
     #annotate the queryset to get data from the petitions for the html page
     def annotate_petitions_with_status(self, petitions_queryset):
+        petitions_queryset = petitions_queryset.annotate(
+            signature_num = Count('signature'),
+            day_num_signatures = Count('signature',
+                filter=(
+                    models.Q(signature__date__gte=timezone.now() - timedelta(days=1)))),
+            yesterday_num_signatures = Count('signature',
+                filter=(
+                    models.Q(signature__date__gte=timezone.now().date() - timedelta(days=1), signature__date__lt=timezone.now().date())))
+        )
+
         for petition in petitions_queryset:
-            petition.signature_num = petition.get_signature_number()
-            petition.day_num_signatures = petition.get_day_signature_number()
-            petition.yesterday_num_signatures = petition.get_day_before_signature_number()
             petition.status = petition.published
             if petition.moderation.last() == None:
                 petition.mod_reason = "not specified"
             else:
                 petition.mod_reason = petition.moderation.last().reason.msg
+
+            if petition.monitoring.last() == None:
+                petition.mon_reason = "not specified"
+                petition.priority = "not specified"
+            else:
+                petition.mon_reason = petition.monitoring.last().reason.msg
+                petition.priority = petition.monitoring.last().reason.priority
 
         return petitions_queryset
 
@@ -627,6 +661,12 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         moderated_petitions = self.annotate_petitions_with_status(moderated_petitions)
         return moderated_petitions
 
+    # returns the monitored petitions
+    def get_monitored_petitions(self, request):
+        monitored_petitions = Petition.objects.filter(monitored=True)
+        monitored_petitions = self.annotate_petitions_with_status(monitored_petitions)
+        return monitored_petitions
+
     # redirects to html template admin/spam_page.html
     def changelist_view(self, request, extra_context=None):
         url = reverse('admin:moderatedelement_my_view')
@@ -644,8 +684,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         queryset = self.model.objects.all()
 
         if request.method == "POST":
-            print(request.POST)
-            for key in ['selected_user', 'selected_orga', 'selected_petition']:
+            for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition']:
                 if key in request.POST:
                     selected_ids = request.POST.getlist(key)
                     if key == "selected_user":
@@ -655,12 +694,12 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                     else:
                         queryset = Petition.objects.all()
                     break
-            print(selected_ids)
+
             action_name = request.POST.get('action')
+
             if action_name in actions:
                 func, _, _ = actions[action_name]
                 queryset_selected = queryset.filter(pk__in=selected_ids)
-                print(queryset_selected)
                 response = func(self, request, queryset_selected)
             if response:
                 return response
@@ -672,7 +711,20 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             mod_users = self.get_moderated_users(request),
             mod_organizations = self.get_moderated_organizations(request),
             mod_petitions = self.get_moderated_petitions(request),
+            mon_petitions = self.get_monitored_petitions(request),
             queryset = queryset,
             actions = actions,
+            signature_throttle = settings.SIGNATURE_THROTTLE,
+            signature_throttle_timing = settings.SIGNATURE_THROTTLE_TIMING,
+            max_day_petitions = settings.MAX_DAY_PETITIONS,
+            signature_variation_critical = settings.SIGNATURE_VARIATION_CRITICAL,
+            signature_variation_strong = settings.SIGNATURE_VARIATION_STRONG,
+            signature_variation_average = settings.SIGNATURE_VARIATION_AVERAGE,
+            signature_variation_low = settings.SIGNATURE_VARIATION_LOW,
+            signature_number_critical = settings.SIGNATURE_NUMBER_CRITICAL,
+            signature_number_strong = settings.SIGNATURE_NUMBER_STRONG,
+            signature_number_average = settings.SIGNATURE_NUMBER_AVERAGE,
+            signature_number_low = settings.SIGNATURE_NUMBER_LOW
+
         )
         return TemplateResponse(request, "admin/spam_page.html", context)

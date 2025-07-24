@@ -8,11 +8,16 @@ https://docs.djangoproject.com/en/5.1/topics/http/views/
 """
 
 import csv
-from datetime import timedelta
+from datetime import datetime, timedelta, date
+from django.utils import timezone
 import os
 import urllib.parse
 import random
 from time import time
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+import io
+import base64
 
 from django.shortcuts import render, redirect
 from django.http import Http404, HttpResponse, HttpResponseForbidden, JsonResponse
@@ -48,7 +53,7 @@ from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welc
 from .helpers import get_update_form, petition_detail_meta
 from .helpers import sanitize_html
 from .helpers import remove_user_moderated
-from .check_signature_number import check_signature_number
+from .check_signature_number import check_signature_number, check_signature_variation
 
 
 
@@ -289,7 +294,7 @@ def create_signature(request, petition_id):
             ipaddress=ipaddr,
             date__gt=since)
             
-        # If there are too many signatures from the same IP address, an error message and a mail to moderation are sent
+        # If there are too many signatures from the same IP address, an error message and an email to moderation are sent
         if signatures.count() > settings.SIGNATURE_THROTTLE:
             signature = form.save()
             messages.error(request, _("Too many signatures from your IP address, please try again later."))
@@ -297,19 +302,11 @@ def create_signature(request, petition_id):
             send_mail_to_moderation(settings.MODERATION_EMAIL, signature.first_name, ModerationReason.msg, "user")
             return render(request, 'petition/petition_detail.html', ctx)
         else:
-            # The owner chose to check the number of signatures at each signature
+            # The owner chose to check the number of signatures at each signature. If the petition is moderated, redirect to index
             if petition.check_signatures_at_creation:
-                if check_signature_number(petition):
+                if check_signature_number(petition) or check_signature_variation(petition, "yesterday") or check_signature_variation(petition, "last week"):
                     return redirect("index")
 
-            # If a petition has a big variation in number of signatures from one day to the next, an email is sent to moderation and the petition is moderated
-            if petition.get_day_signature_number() > settings.MAX_SIGNATURE_VARIATION*petition.get_day_before_signature_number() and petition.get_day_before_signature_number() != 0:
-                petition.moderate()
-                # We create a Moderation object associated to the petition
-                moderation_reason= ModerationReason.objects.create(msg="This petition has much more signatures today than yesterday.", visible=True)
-                moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition")
-                return redirect("index")
             signature = form.save()
             signature.ipaddress = ipaddr
             signature.save()
@@ -1136,7 +1133,6 @@ class PetitionCreationWizard(SessionWizardView):
                 # We create a Moderation object associated to the organization
                 moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day by your organization.", visible=True)
                 moderation = Moderation.objects.create(petition=petition, org=org, reason=moderation_reason)
-                print(moderation.reason.msg)
 
                 # We send moderation emails and an error message
                 owner_type = "organization"
@@ -1158,7 +1154,7 @@ class PetitionCreationWizard(SessionWizardView):
                     moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
                 
                 # We create a Moderation object associated to the user
-                moderation_reason= ModerationReason.objects.create(msg="You have created too many petitions in one day.", visible=True)
+                moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day.", visible=True)
                 moderation = Moderation.objects.create(petition=petition, user=pytitionuser, reason=moderation_reason)
                 
                 # We send moderation emails and an error message
@@ -1166,7 +1162,7 @@ class PetitionCreationWizard(SessionWizardView):
                 User = pytitionuser.user
                 send_moderation_mail(User.email, User.username, moderation.reason.msg)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, User.username, moderation.reason.msg, owner_type)
-                messages.error(self.request, _("You have published too many petitions in one day"))
+                messages.error(self.request, _("Too many petitions were created in one day"))
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser)
             petition.check_signatures_at_creation = check_signatures_at_creation
@@ -1543,6 +1539,8 @@ def show_signatures(request, petition_id):
                 messages.error(request, _("An error happened while trying to re-send confirmation emails"))
             else:
                 messages.success(request, _("You successfully re-sent all confirmation emails"))
+        if action == "show-signature-graph":
+            return redirect("show_signatures_graph", petition_id)
         return redirect("show_signatures", petition_id)
 
     signatures = petition.signature_set.all()
@@ -1553,6 +1551,104 @@ def show_signatures(request, petition_id):
 
     return render(request, "petition/signature_data.html", ctx)
 
+### Graph of signatures display for the owner of the petition ###
+@login_required
+def show_signatures_graph(request, petition_id):
+    petition = petition_from_id(petition_id)
+    pytitionuser = get_session_user(request)
+    ctx = {}
+
+    if petition.owner_type == "user":
+        base_template = 'petition/user_base.html'
+        if petition.user != pytitionuser:
+            messages.error(request, _("You are not allowed to view this petition's signatures."))
+            return redirect("user_dashboard")
+    else:
+        org = petition.org
+        base_template = 'petition/org_base.html'
+        other_orgs = pytitionuser.organization_set.filter(~Q(name=org.name)).all()
+        if pytitionuser not in org.members.all():
+            messages.error(request, _("You are not member of the following organization: \'{}\'".format(org.name)))
+            return redirect("user_dashboard")
+        try:
+            permissions = Permission.objects.get(organization=org, user=pytitionuser)
+        except Permission.DoesNotExist:
+            messages.error(request, _("Internal error, cannot find your permissions attached to this organization (\'{orgname}\')".format(orgname=org.name)))
+            return redirect("user_dashboard")
+
+        if not permissions.can_view_signatures:
+            messages.error(request, _("You are not allowed to view signatures in this organization"))
+            return redirect("org_dashboard", org.slugname)
+
+        ctx.update({'org': org, 'other_orgs': other_orgs,
+                    'user_permissions': permissions})
+
+    signatures = petition.signature_set.all()
+
+    # initialize a 2D array with an index, the interval (number of days since the creation) and the signature
+    columns = 3
+    rows = petition.get_signature_number()
+    data_graph = [[0 for _ in range(columns)] for _ in range(rows)]
+
+    # order the signatures by date of creation
+    signatures = signatures.filter(
+    petition=petition).order_by('date')
+    
+    for i in range(0, rows):
+        data_graph[i][0] = i
+        data_graph[i][1] = signatures[i].date.date()
+        data_graph[i][2] = signatures[i]
+
+    # save clean data in a dict: date, number of signatures
+    data_graph_clean = {}
+
+    if rows != 0:
+        for i in range(0, rows):
+            if data_graph[i][1] in data_graph_clean:
+                data_graph_clean[data_graph[i][1]] += 1
+            else:
+                data_graph_clean[data_graph[i][1]] = 1
+    
+    # turn the dict into arrays to plot the graph
+    xpoints = list(data_graph_clean.keys())
+    ypoints = list(data_graph_clean.values())
+
+    # get the total number of signatures for each day
+    for i in range(1, len(ypoints)):
+        ypoints[i] = ypoints[i-1] + ypoints[i]
+
+    # matplotlib graph of number of signatures in each day
+    graph, ax = plt.subplots()
+    if len(xpoints) == 1:
+        ax.plot(xpoints, ypoints, "o", color="purple")
+    elif len(xpoints) > 1:
+        ax.plot(xpoints, ypoints, color="purple")
+    else:
+        messages.error(request, _("This petition doesn't have any signatures"))
+        return redirect("show_signatures", petition_id)
+
+    # format the graph
+    format = mdates.DateFormatter('%d\n%m')
+    ax.xaxis.set_major_formatter(format)
+    ax.set_xlabel('Day')
+    ax.set_ylabel('Number of signatures')
+    ax.set_title("Number of signatures per day")
+
+    # save the graph in a buffer
+    buf = io.BytesIO()
+    graph.savefig(buf, format='png', bbox_inches='tight')
+    buf.seek(0)
+
+    # encode the image in base64 to display in the html page
+    image_base64 = base64.b64encode(buf.read()).decode('utf-8')
+    buf.close()
+
+    ctx.update({'petition': petition, 'user': pytitionuser,
+            'base_template': base_template,
+            'signatures': signatures,
+            'image_base64': image_base64})
+
+    return render(request, "petition/signature_graph.html", ctx)
 
 # /account_settings
 # Show settings for the user accounts

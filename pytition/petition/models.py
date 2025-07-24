@@ -263,6 +263,7 @@ class Petition(models.Model):
     creation_date = models.DateTimeField(blank=True)
     last_modification_date = models.DateTimeField(blank=True)
     moderated = models.BooleanField(default=False)
+    monitored = models.BooleanField(default=False)
     has_email_share_button = models.BooleanField(default=False)
     has_facebook_share_button = models.BooleanField(default=False)
     has_tumblr_share_button = models.BooleanField(default=False)
@@ -277,7 +278,18 @@ class Petition(models.Model):
     @property
     def is_moderated(self):
         return self.owner.moderated or self.moderated
+    
+    @property
+    def is_monitored(self):
+        return self.monitored
+    
+    def get_priority(self):
+        if self.monitored:
+            return self.monitoring.last().reason.priority
 
+    def get_monitoring_reason(self):
+        if self.monitored:
+            return self.monitoring.last().reason.msg
     def transfer_to(self, user=None, org=None):
         if user is None and org is None:
             raise ValueError("You should specify either an org or a user when transferring a petition")
@@ -363,7 +375,7 @@ class Petition(models.Model):
         petition=self, date__gte=date_from).count()
         return day_signature_count
 
-    # Number of signatures yesterday
+    # Number of signatures yesterday. It is used in check_signature_number.py
     def get_day_before_signature_number(self):
         today = timezone.now().date()
         yesterday_start = today - timedelta(days=1)
@@ -371,6 +383,12 @@ class Petition(models.Model):
         day_before_signature_count = Signature.objects.filter(
         petition=self, date__gte=yesterday_start, date__lt=yesterday_end).count()
         return day_before_signature_count
+
+    # Number of signatures this week, excluding today. It is used to check the variation in the number of signatures in check_signature_number.py
+    def get_week_signature_number(self):
+        week_signature_count = Signature.objects.filter(
+        petition=self, date__gte= timezone.now() - timedelta(weeks=1), date__lt = timezone.now().date()).count()
+        return week_signature_count
 
     def already_signed(self, email):
         signature_number = Signature.objects.filter(petition = self.id)\
@@ -506,6 +524,10 @@ class Petition(models.Model):
     def moderate(self, do_moderate=True):
         self.moderated = do_moderate
         self.save()
+
+    def monitor(self, do_monitor=True):
+        self.monitored = do_monitor
+        self.save()    
 
     @property
     def has_any_share_button(self):
@@ -751,8 +773,20 @@ class Moderation(models.Model):
     org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="moderation", null=True, blank=True)
     reason = models.ForeignKey(ModerationReason, blank=True, null=True, on_delete=models.SET_NULL)
 
-# ------------------------------------ SpamPage -----------------------------
+# ------------------------------------ Monitoring -----------------------------
+# We can moderate or monitor an element depending on the priority. Monitoring has three levels of priority: strong, average, low
 
+class MonitoringReason(models.Model):
+    msg = models.TextField(verbose_name=gettext_lazy("message"))
+    priority = models.TextField(verbose_name=gettext_lazy("priority"))
+    visible = models.BooleanField(default=True)
+
+class Monitoring(models.Model):
+    petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="monitoring")
+    reason = models.ForeignKey(MonitoringReason, blank=True, null=True, on_delete=models.SET_NULL)
+
+# ------------------------------------ SpamPage -----------------------------
+# This model is used for the creation of the custom view in the spam monitoring page in the admin
 class ModeratedElement(models.Model):
     class Meta:
         managed = False

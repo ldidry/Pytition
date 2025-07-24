@@ -24,6 +24,62 @@
     </select>
     <input type="submit" value="Send">
 
+    <h2>Moderation variables</h2>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>SIGNATURE_THROTTLE</th>
+                <th>SIGNATURE_THROTTLE_TIMING</th>
+                <th>MAX_DAY_PETITIONS</th>
+            <tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signature_throttle}}</td>
+                <td>{{signature_throttle_timing}}</td>
+                <td>{{max_day_petitions}}</td>
+            <tr>
+        </tbody>
+    <table>
+    <p></p>
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>SIGNATURE_VARIATION_CRITICAL</th>
+                <th>SIGNATURE_VARIATION_STRONG</th>
+                <th>SIGNATURE_VARIATION_AVERAGE</th>
+                <th>SIGNATURE_VARIATION_LOW</th>
+            <tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signature_variation_critical}}</td>
+                <td>{{signature_variation_strong}}</td>
+                <td>{{signature_variation_average}}</td>
+                <td>{{signature_variation_low}}</td>
+            <tr>
+        </tbody>
+    <table>
+    <p></p>
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>SIGNATURE_NUMBER_CRITICAL</th>
+                <th>SIGNATURE_NUMBER_STRONG</th>
+                <th>SIGNATURE_NUMBER_AVERAGE</th>
+                <th>SIGNATURE_NUMBER_LOW</th>
+            <tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signature_number_critical}}</td>
+                <td>{{signature_number_strong}}</td>
+                <td>{{signature_number_average}}</td>
+                <td>{{signature_number_low}}</td>
+            <tr>
+        </tbody>
+    <table>
 
     <h2>Moderated users</h2>
 
@@ -131,5 +187,44 @@
             {% endfor %}
         </tbody>
     <table>
+
+    <h2> Petitions to monitor</h2>
+
+    <p>
+        <input type="checkbox" onclick="toggle(this, 'selected_mon_petition');" /> Select All<br />
+    </p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>Selection</th>
+                <th>Name</th>
+                <th>Total number of signatures</th>
+                <th>Number of signatures today</th>
+                <th>Number of signatures yesterday</th>
+                <th>Is published</th>
+                <th>Monitoring reason</th>
+                <th>Monitoring priority</th>
+            <tr>
+        </thead>
+        <tbody>
+            {% for petition in mon_petitions %}
+            <tr>
+                <td><input type="checkbox" name="selected_mon_petition" value= "{{petition.pk}}"></td>
+                <td>{{petition}}</td>
+                <td>{{petition.signature_num}}</td>
+                <td>{{petition.day_num_signatures}}</td>
+                <td>{{petition.yesterday_num_signatures}}</td>
+                <td>{{petition.status}}</td>
+                <td>{{petition.mon_reason}}</td>
+                <td>{{petition.priority}}</td>
+            <tr>
+                {% empty %}
+            <tr>
+                <td colspan="4">No monitored petitions.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    <table>    
     {% endblock %}
     </form>

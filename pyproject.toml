@@ -21,6 +21,7 @@ dependencies = [
     "uwsgi",
     "jinja2<3.1",
     "psycopg[binary]==3.1.19",
+    "matplotlib>=3.7.5",
 ]
 requires-python = ">=3.8"
 readme = "README.md"
