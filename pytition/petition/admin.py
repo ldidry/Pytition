@@ -78,6 +78,10 @@ def delete_element(modeladmin, request, queryset):
     for element in queryset:
         element.delete()
 
+# Switch petitions check_signatures_at_creation between True and False. If False, the number of signatures is checked periodically.
+def check_periodically(modeladmin, request, queryset):
+    for petition in queryset:
+        petition.check_signatures_periodically(not(petition.check_signatures_at_creation))
 
 
 ### Descriptions of each custom action in drop-down menu ###
@@ -574,7 +578,7 @@ class PermissionAdmin(admin.ModelAdmin):
 @admin.register(ModeratedElement)
 class SpamMonitoringAdmin(admin.ModelAdmin):
 
-    actions = [unpublish_petition, publish_petition, moderate_element, delete_element]
+    actions = [unpublish_petition, publish_petition, moderate_element, delete_element, check_periodically]
     
     # annotate the queryset to get data from the users for the html page
     def annotate_users_with_status(self, users_queryset):
@@ -619,16 +623,20 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
     def annotate_petitions_with_status(self, petitions_queryset):
         petitions_queryset = petitions_queryset.annotate(
             signature_num = Count('signature'),
+            unconfirmed_num = Count('signature', 
+                filter=(
+                    models.Q(signature__confirmed=False, signature__date__gte = timezone.now() - timedelta(hours=6)))),
             day_num_signatures = Count('signature',
                 filter=(
                     models.Q(signature__date__gte=timezone.now() - timedelta(days=1)))),
             yesterday_num_signatures = Count('signature',
                 filter=(
-                    models.Q(signature__date__gte=timezone.now().date() - timedelta(days=1), signature__date__lt=timezone.now().date())))
+                    models.Q(signature__date__gte=timezone.now().date() - timedelta(days=1), signature__date__lt=timezone.now().date()))),
         )
 
         for petition in petitions_queryset:
             petition.status = petition.published
+            petition.check_at_creation = petition.check_signatures_at_creation
             if petition.moderation.last() == None:
                 petition.mod_reason = "not specified"
             else:

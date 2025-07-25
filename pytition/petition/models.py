@@ -390,6 +390,12 @@ class Petition(models.Model):
         petition=self, date__gte= timezone.now() - timedelta(weeks=1), date__lt = timezone.now().date()).count()
         return week_signature_count
 
+    # Number of signatures in the 24h after creation.
+    def get_creation_signature_number(self):
+        creation_signature_count = Signature.objects.filter(
+        petition=self, date__gte= self.creation_date, date__lt = self.creation_date + timedelta(days=1)).count()
+        return creation_signature_count
+
     def already_signed(self, email):
         signature_number = Signature.objects.filter(petition = self.id)\
             .filter(confirmed = True).filter(email = email).count()
@@ -528,6 +534,11 @@ class Petition(models.Model):
     def monitor(self, do_monitor=True):
         self.monitored = do_monitor
         self.save()    
+
+    # Switch petitions check_signatures_at_creation between True and False. If False, the number of signatures is checked periodically.
+    def check_signatures_periodically(self, check_at_creation=False):
+        self.check_signatures_at_creation = check_at_creation
+        self.save()
 
     @property
     def has_any_share_button(self):

@@ -53,7 +53,7 @@ from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welc
 from .helpers import get_update_form, petition_detail_meta
 from .helpers import sanitize_html
 from .helpers import remove_user_moderated
-from .check_signature_number import check_signature_number, check_signature_variation
+from .check_signature_number import check_signature_number, check_signature_variation, check_unconfirmed_signatures, check_creation_signatures
 
 
 
@@ -304,7 +304,7 @@ def create_signature(request, petition_id):
         else:
             # The owner chose to check the number of signatures at each signature. If the petition is moderated, redirect to index
             if petition.check_signatures_at_creation:
-                if check_signature_number(petition) or check_signature_variation(petition, "yesterday") or check_signature_variation(petition, "last week"):
+                if check_signature_number(petition) or check_signature_variation(petition, "yesterday") or check_signature_variation(petition, "last week") or check_unconfirmed_signatures(petition) or check_creation_signatures(petition):
                     return redirect("index")
 
             signature = form.save()
