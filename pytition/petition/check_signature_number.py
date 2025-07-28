@@ -64,7 +64,7 @@ def check_signature_number(petition):
 
     # check if the number of signatures requires low monitoring
     elif petition.get_signature_number() > settings.SIGNATURE_NUMBER_LOW:
-        if petition.monitored and (petition.monitoring.reason.last().priority == "strong" or petition.monitoring.last().reason.priority == "average"):
+        if petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average"):
                 return False
         else:
             petition.monitor()
@@ -131,7 +131,7 @@ def check_signature_variation(petition, interval):
     
     # check if the variation requires low monitoring
     elif petition.get_day_signature_number() > settings.SIGNATURE_VARIATION_LOW*number_to_compare and number_to_compare != 0:
-        if petition.monitored and (petition.monitoring.reason.last().priority == "strong" or petition.monitoring.last().reason.priority == "average"):
+        if petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average"):
                 return False
         else:
             petition.monitor()
@@ -259,7 +259,7 @@ def check_creation_signatures(petition):
     # check if the number of signatures 24h after creation requires low monitoring
     elif petition.get_creation_signature_number() > settings.CREATION_NUMBER_LOW:
         # low monitoring doesn't replace strong or average monitoring
-        if petition.monitored and (petition.monitoring.reason.last().priority == "strong" or petition.monitoring.last().reason.priority == "average"):
+        if petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average"):
                 return False
         else:
             petition.monitor()
