@@ -46,13 +46,13 @@ from formtools.wizard.views import SessionWizardView
 from akismet import Akismet
 
 from .models import Petition, Signature, Organization, PytitionUser, PetitionTemplate, Permission
-from .models import SlugModel, ModerationReason, Moderation
+from .models import SlugModel, ModerationReason, Moderation, MonitoringReason, Monitoring
 from .forms import SignatureForm, ContentFormPetition, EmailForm, NewsletterForm, SocialNetworkForm, ContentFormTemplate
 from .forms import StyleForm, PetitionCreationStep1, PetitionCreationStep2, PetitionCreationStep3, UpdateInfoForm
 from .forms import DeleteAccountForm, OrgCreationForm
 from .helpers import get_client_ip, get_session_user, petition_from_id
 from .helpers import check_petition_is_accessible
-from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welcome_mail, send_moderation_mail, send_mail_to_moderation
+from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welcome_mail, send_moderation_mail, send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail
 from .helpers import get_update_form, petition_detail_meta
 from .helpers import sanitize_html
 from .helpers import remove_user_moderated
@@ -1104,6 +1104,10 @@ class PetitionCreationWizard(SessionWizardView):
                                 comment_content = str(title) + " " + clean_text_msg, 
                                 is_test = 1) # is_test to change in production
 
+        content = str(title) + " " + clean_text_msg
+        content_list = content.split()
+        forbidden_words = any(word in content_list for word in settings.FORBIDDEN_WORDS)
+    
         if org_petition:
             orgslugname = self.kwargs['orgslugname']
             try:
@@ -1140,6 +1144,14 @@ class PetitionCreationWizard(SessionWizardView):
                         monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
                         send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
                         send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+                    
+                    if forbidden_words:
+                        if not petition.moderated:
+                            petition.monitor()
+                            monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
+                            monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+                            send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+                            send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
 
                     if use_template:
                         template = PetitionTemplate.objects.get(pk=template_id)
@@ -1223,6 +1235,14 @@ class PetitionCreationWizard(SessionWizardView):
                 monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
                 send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
                 send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+
+            if forbidden_words:
+                if not petition.moderated:
+                    petition.monitor()
+                    monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
+                    monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+                    send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+                    send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
 
             if use_template:
                 template = PetitionTemplate.objects.get(pk=template_id)

@@ -243,7 +243,7 @@
         </select>
         <input type="submit" value="Submit" style="margin-left:5;">
 
-        <p>Available actions: <br>
+        <p><strong>Available actions:</strong><br>
            -<strong>Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. <br>
            -<strong>Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. 
         </p>
@@ -304,12 +304,17 @@
         </select>
         <input type="submit" value="Submit" style="margin-left:5;">
 
-        <p>Available actions: <br>
+        <p><strong>Available actions:</strong> <br>
            -<strong>Moderate petition</strong>: moderate selected petitions. They will not appear on this table anymore but on the Moderated Petitions table. <br>
            -<strong>Delete petition</strong>: delete selected petitions. <br>
            -<strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically. <br>
            -<strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demonitored. <br>
            -<strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. They are moderated. <br>
+        </p>
+        <p><strong>Monitoring priority:</strong> <br>
+            red: <strong>strong</strong> priority <br>
+            orange: <strong>average</strong> priority <br>
+            yellow: <strong>low</strong> priority
         </p>
     </table>
 
@@ -325,7 +330,6 @@
                 <th>Number of signatures checked at creation ? (if False, periodically)</th>
                 <th>Is published</th>
                 <th>Monitoring reason</th>
-                <th>Monitoring priority</th>
             </tr>
         </thead>
         <tbody>
@@ -340,7 +344,6 @@
                 <td>{{petition.check_at_creation}}</td>
                 <td>{{petition.status}}</td>
                 <td>{{petition.mon_reason}}</td>
-                <td>{{petition.priority}}</td>
             </tr>
                 {% empty %}
             <tr>
@@ -377,7 +380,7 @@
         </select>
         <input type="submit" value="Submit" style="margin-left:5;">
 
-        <p>Available actions: <br>
+        <p><strong>Available actions:</strong><br>
            -<strong>Demoderate organization</strong>: demoderate selected organizations. They will not appear on this table anymore. <br>
            -<strong>Delete organization</strong>: delete selected organizations. 
         </p>
@@ -441,7 +444,7 @@
         </select>
         <input type="submit" value="Submit" style="margin-left:5;">
 
-        <p>Available actions: <br>
+        <p><strong>Available actions:</strong><br>
            -<strong>Demoderate petition</strong>: demoderate selected petitions. They will not appear on this table anymore. <br>
            -<strong>Delete petition</strong>: delete selected petitions. <br>
            -<strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically. <br>
