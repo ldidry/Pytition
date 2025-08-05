@@ -332,7 +332,7 @@
             {% for petition in mon_petitions %}
             <tr {%if petition.color%}style="background-color: {{petition.color}};"{%endif%}>
                 <td><input type="checkbox" name="selected_mon_petition" value= "{{petition.pk}}"></td>
-                <td><a href="{% url 'admin:custom_petition_detail' petition %}">{{petition}}</a></td>
+                <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type %}">{{petition}}</a></td>
                 <td>{{petition.signature_num}}</td>
                 <td>{{petition.unconfirmed_num}}</td>
                 <td>{{petition.day_num_signatures}}</td>
@@ -468,7 +468,7 @@
             {% for petition in mod_petitions %}
             <tr>
                 <td><input type="checkbox" name="selected_petition" value= "{{petition.pk}}"></td>
-                <td><a href="{% url 'admin:custom_petition_detail' petition %}">{{petition}}</a></td>
+                <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type%}">{{petition}}</a></td>
                 <td>{{petition.signature_num}}</td>
                 <td>{{petition.day_num_signatures}}</td>
                 <td>{{petition.yesterday_num_signatures}}</td>

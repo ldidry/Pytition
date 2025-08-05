@@ -793,7 +793,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
     def get_urls(self):
         urls = super().get_urls()
         my_urls = [path("my_view/", self.admin_site.admin_view(self.my_view), name = 'moderatedelement_my_view'),
-                   path('custom-petition/<str:petition>/', self.admin_site.admin_view(self.custom_petition_detail), name='custom_petition_detail'),
+                   path('custom-petition/<str:petition>/<owner>/<str:owner_type>/', self.admin_site.admin_view(self.custom_petition_detail), name='custom_petition_detail'),
                    path('custom-user/<str:user>/', self.admin_site.admin_view(self.custom_user_detail), name='custom_user_detail'),
                    path('custom-org/<str:orga>/', self.admin_site.admin_view(self.custom_org_detail), name='custom_org_detail'),]
         return my_urls + urls
@@ -941,7 +941,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         return TemplateResponse(request, "admin/spam_page.html", context)
 
     # custom view to display petition detail when clicking on a petition in the spam monitoring page
-    def custom_petition_detail(self, request, petition):
+    def custom_petition_detail(self, request, petition, owner, owner_type):
         actions  = self.get_actions(request)
         moderated = False
         monitored = False
@@ -950,7 +950,11 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         actions_petition = ["moderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
 
-        petition = Petition.objects.get(title=petition)
+        if owner_type == "org":
+            petition = Petition.objects.get(title=petition, org=owner)
+        elif owner_type == "user":
+            petition = Petition.objects.get(title=petition, user=owner)
+        
         soup = BeautifulSoup(petition.text, "html.parser")
         text_msg = soup.get_text(separator = " ")
         clean_text_msg = ' '.join(text_msg.split())
@@ -1143,6 +1147,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         context = dict(
             self.admin_site.each_context(request),
+            org = org,
             name = org.name,
             members = members,
             petitions = petition_queryset,

@@ -38,7 +38,7 @@
             <tbody>
                 {%for petition in petitions%}
                     <tr>
-                        <td><a href="{% url 'admin:custom_petition_detail' petition %}">{{petition.title}}</a></td>
+                        <td><a href="{% url 'admin:custom_petition_detail' petition org.id 'org'%}">{{petition.title}}</a></td>
                         <td>{{petition.cut_text_str}}</td>
                     </tr>
                     {% empty %}
