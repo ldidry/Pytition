@@ -1128,6 +1128,10 @@ class PetitionCreationWizard(SessionWizardView):
                     #FIXME I think new here is better than create
                     petition = Petition.objects.create(title=title, text=message, org=org)
                     petition.check_signatures_at_creation = check_signatures_at_creation
+
+                    petitions = org.petition_set.all()
+                    petitions = petitions.filter(Q(moderated=True) | Q(monitored=True))
+                    nb_monitored_petitions = petitions.count()
                     
                     # Actions depending on akismet_check response. If 2: moderate automatically. If 1: monitor with strong priority
                     if is_spam == 2:
@@ -1152,6 +1156,13 @@ class PetitionCreationWizard(SessionWizardView):
                             monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
                             send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
                             send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+
+                    if nb_monitored_petitions > settings.MAX_MONITORED_PETITIONS:
+                        org.moderate()
+                        moderation_reason = ModerationReason.objects.create(msg=f"This organization has more than {settings.MAX_MONITORED_PETITIONS} monitored or moderated petitions.", visible=True)
+                        moderation = Moderation.objects.create(org=org, reason=moderation_reason)
+                        send_mail_to_moderation(settings.MODERATION_EMAIL, org, moderation.reason.msg, "organization") 
+                        send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
 
                     if use_template:
                         template = PetitionTemplate.objects.get(pk=template_id)
@@ -1184,7 +1195,7 @@ class PetitionCreationWizard(SessionWizardView):
                 
                 # We create a Moderation object associated to the organization
                 moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day by your organization.", visible=True)
-                moderation = Moderation.objects.create(petition=petition, org=org, reason=moderation_reason)
+                moderation = Moderation.objects.create(org=org, reason=moderation_reason)
 
                 # We send moderation emails and an error message
                 owner_type = "organization"
@@ -1208,7 +1219,7 @@ class PetitionCreationWizard(SessionWizardView):
                 
                 # We create a Moderation object associated to the user
                 moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day.", visible=True)
-                moderation = Moderation.objects.create(petition=petition, user=pytitionuser, reason=moderation_reason)
+                moderation = Moderation.objects.create(user=pytitionuser, reason=moderation_reason)
                 
                 # We send moderation emails and an error message
                 owner_type = "user"
@@ -1219,6 +1230,9 @@ class PetitionCreationWizard(SessionWizardView):
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser)
             petition.check_signatures_at_creation = check_signatures_at_creation
+            petitions = pytitionuser.petition_set.all()
+            petitions = petitions.filter(Q(moderated=True) | Q(monitored=True))
+            nb_monitored_petitions = petitions.count()
 
             # Actions depending on akismet_check response. If 2: moderate automatically. If 1: monitor with strong priority
             if is_spam == 2:
@@ -1243,6 +1257,13 @@ class PetitionCreationWizard(SessionWizardView):
                     monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
                     send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
                     send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+
+            if nb_monitored_petitions > settings.MAX_MONITORED_PETITIONS:
+                pytitionuser.moderate()
+                moderation_reason = ModerationReason.objects.create(msg=f"This user has more than {settings.MAX_MONITORED_PETITIONS} monitored or moderated petitions.", visible=True)
+                moderation = Moderation.objects.create(user=pytitionuser, reason=moderation_reason)
+                send_mail_to_moderation(settings.MODERATION_EMAIL, pytitionuser, moderation.reason.msg, "user") 
+                send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
 
             if use_template:
                 template = PetitionTemplate.objects.get(pk=template_id)

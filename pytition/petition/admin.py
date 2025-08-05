@@ -25,6 +25,7 @@ from django.template.response import TemplateResponse
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.conf import settings
+from django.db.models import Q
 
 from tinymce.widgets import TinyMCE
 
@@ -686,6 +687,10 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                 filter=(
                     models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1)))),
             num_petitions = Count('petition'),
+            num_monitored_petitions = Count('petition',
+                filter=(
+                    models.Q(Q(petition__monitored=True) | Q(petition__moderated=True))
+                ))
         )
 
         for user in users_queryset:
@@ -704,6 +709,10 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                 filter=(
                     models.Q(petition__publication_date__gte=timezone.now() - timedelta(days=1)))),
             num_petitions = Count('petition', distinct=True),
+            num_monitored_petitions = Count('petition',
+                filter=(
+                    models.Q(Q(petition__monitored=True) | Q(petition__moderated=True))
+                )),
             user_num = Count('members', distinct=True),
             num_mod_members = Count('members', 
                 filter=(

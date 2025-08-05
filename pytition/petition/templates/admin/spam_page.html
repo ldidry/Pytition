@@ -249,13 +249,14 @@
         </p>
     </table>
 
-    <table class="adminlist" id="userTable">  
+    <table class="adminlist" id="userTable" style="display: block; max-height: 500px; overflow: auto;">  
         <thead>
             <tr>
                 <th>Selection</th>
                 <th>Username</th>
                 <th onclick="sortTable('userTable', 2)">Total number of petitions</th>
                 <th onclick="sortTable('userTable', 3)">Day number of petitions</th>
+                <th onclick="sortTable('userTable', 4)">Number of moderated or monitored petitions</th>
                 <th>Moderation reason</th>
             </tr>
         </thead>
@@ -266,6 +267,7 @@
                     <td><a href="{% url 'admin:custom_user_detail' user.id %}">{{user}}</a></td>
                     <td>{{user.num_petitions}}</td>
                     <td>{{user.day_num_petitions}}</td>
+                    <td>{{user.num_monitored_petitions}}</td>
                     <td>{{user.mod_reason}}</td>
                 </tr>
                     {% empty %}
@@ -318,7 +320,7 @@
         </p>
     </table>
 
-    <table class="adminlist" id="monPetitionTable">  
+    <table class="adminlist" id="monPetitionTable" style="display: block; max-height: 500px; overflow: auto;">  
         <thead>
             <tr>
                 <th>Selection</th>
@@ -386,7 +388,7 @@
         </p>
     </table>
 
-    <table class="adminlist" id="orgTable">  
+    <table class="adminlist" id="orgTable" style="display: block; max-height: 500px; overflow: auto;">  
         <thead>
             <tr>
                 <th>Selection</th>
@@ -395,6 +397,7 @@
                 <th onclick="sortTable('orgTable', 3)">Day number of petitions</th>
                 <th onclick="sortTable('orgTable', 4)">Total number of members</th>
                 <th onclick="sortTable('orgTable', 5)">Number of moderated members</th>
+                <th onclick="sortTable('orgTable', 6)">Number of moderated or monitored petitions</th>
                 <th>Moderation reason</th>
             </tr>
         </thead>
@@ -407,6 +410,7 @@
                 <td>{{orga.day_num_petitions}}</td>
                 <td>{{orga.user_num}}</td>
                 <td>{{orga.num_mod_members}}</td>
+                <td>{{orga.num_monitored_petitions}}</td>
                 <td>{{orga.mod_reason}}</td>
             </tr>
                 {% empty %}
@@ -453,7 +457,7 @@
         </p>
     </table>
 
-    <table class="adminlist" id="modPetitionTable" style="display: block; height: 500px; overflow: auto;">  
+    <table class="adminlist" id="modPetitionTable" style="display: block; max-height: 500px; overflow: auto;">  
         <thead>
             <tr>
                 <th>Selection</th>

@@ -273,6 +273,9 @@ CREATION_NUMBER_STRONG = 100000 #if there are more than 100000 signatures 24h af
 CREATION_NUMBER_AVERAGE = 10000 #if there are more than 10000 signatures 24h after the creation of a petition, we monitor it with an average priority
 CREATION_NUMBER_LOW = 1000 #if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority
 
+# Maximum number of monitored or moderated petitions for a user or an organization. Checked at the creation of a petition in views.py
+MAX_MONITORED_PETITIONS = 3 # if a user or an organization has more than 3 moderated or monitored petitions, it is moderated.
+
 MODERATION_EMAIL = "admin@test.fr" # moderation email
 
 LANGUAGES = [
