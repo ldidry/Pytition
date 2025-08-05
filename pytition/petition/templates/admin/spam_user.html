@@ -1,0 +1,103 @@
+<form method="post">
+    {% extends "admin/base_site.html" %}
+    {% csrf_token %}
+    {% block content %}
+        <h1>User detail</h1>
+
+        <h2>Basic information</h2>
+
+        <table class="adminlist" id="userTable">  
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Full name</th>
+                    <th>email</th>
+                <tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{username}}</td>
+                    <td>{{name}}</td>
+                    <td>{{email}}</td>
+                <tr>
+            </tbody>
+        <table>
+
+        <h2>Connexion information</h2>
+        <p>IP address: {{ipaddr}}</p>
+        <p>User agent: {{user_agent}}</p>
+
+        <h2>Relevant dates</h2>
+        <p>Last connexion</p>
+        <p>Registration date</p>
+
+        <h2>Organizations list</h2>
+        <p>The user belongs to these organizations:</p>
+
+        <table class="adminlist" id="userTable">  
+            <thead>
+                <tr>
+                    <th>Organization</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for org in orga%}
+                    <tr>
+                        <td><a href="{% url 'admin:custom_org_detail' org %}">{{org}}</a></td>
+                    </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">This user doesn't belong to any organization.</td>
+                        </tr>
+                {%endfor%}
+            </tbody>
+        <table>
+
+        <h2>Petition list</h2>
+        <p>The user has created these petitions:</p>
+
+        <table class="adminlist" id="userTable">  
+            <thead>
+                <tr>
+                    <th>Petition</th>
+                    <th>Beginning of the petition content</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for petition in petitions%}
+                    <tr>
+                        <td><a href="{% url 'admin:custom_petition_detail' petition %}">{{petition.title}}</a></td>
+                        <td>{{petition.cut_text_str}}</td>
+                    </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">This user hasn't created any petition yet.</td>
+                        </tr>
+                {%endfor%}
+            </tbody>
+        <table>
+
+        <h2>Moderation and monitoring</h2>
+        {%if moderated%}
+            <p>Moderated: {{mod_reason}}</p>
+        {%elif monitored%}
+            <p>Monitored: {{mon_reason}}</p>
+        {%else%}
+            <p>This user is neither moderated nor monitored.</p>
+        {%endif%}
+
+        <h2>Actions</h2>
+
+        <p>
+            -<strong>Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. <br>
+            -<strong>Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. 
+        </p>
+
+        <select name="action">
+            {% for action_name in actions_user %}
+                <option value="{{ action_name }}">{{ action_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5">
+
+    {%endblock%}

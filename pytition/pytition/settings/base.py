@@ -17,11 +17,17 @@ from django.urls import reverse_lazy
 from django.conf import global_settings
 from django.utils.translation import gettext_lazy
 
+from .config import AKISMET_SECRET_KEY
+
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 print(BASE_DIR)
 
 ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
+
+# Akismet variables
+AKISMET_KEY = AKISMET_SECRET_KEY
+AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
 
 # Application definition
 
@@ -254,16 +260,16 @@ SIGNATURE_NUMBER_AVERAGE = 10000 # if there are more than 10000 signatures in a 
 SIGNATURE_NUMBER_LOW = 1000 # if there are more than 1000 signatures in a petition, we monitor it with a low priority
 
 # Number of unconfirmed signatures in the last 6h according to monitoring priorities (temporary values)
-UNCONFIRMED_NUMBER_CRITICAL = 5000 
-UNCONFIRMED_NUMBER_STRONG = 2000
-UNCONFIRMED_NUMBER_AVERAGE = 1000
-UNCONFIRMED_NUMBER_LOW = 100 
+UNCONFIRMED_NUMBER_CRITICAL = 500 #if there are more than 500 unconfirmed signatures in 6h, we moderate the petition automatically
+UNCONFIRMED_NUMBER_STRONG = 300 #if there are more than 300 unconfirmed signatures in 6h, we monitor the petition with a strong priority
+UNCONFIRMED_NUMBER_AVERAGE = 200 #if there are more than 200 unconfirmed signatures in 6h, we monitor the petition with an average priority
+UNCONFIRMED_NUMBER_LOW = 100 #if there are more than 100 unconfirmed signatures in 6h, we monitor the petition with a low priority
 
 # Number of signatures in 24h after the creation of the petition according to monitoring priorities (temporary values)
-CREATION_NUMBER_CRITICAL = 1000000
-CREATION_NUMBER_STRONG = 100000
-CREATION_NUMBER_AVERAGE = 10000
-CREATION_NUMBER_LOW = 1000
+CREATION_NUMBER_CRITICAL = 1000000 #if there are more than 1000000 signatures 24h after the creation of a petition, we moderate it automatically
+CREATION_NUMBER_STRONG = 100000 #if there are more than 100000 signatures 24h after the creation of a petition, we monitor it with a strong priority
+CREATION_NUMBER_AVERAGE = 10000 #if there are more than 10000 signatures 24h after the creation of a petition, we monitor it with an average priority
+CREATION_NUMBER_LOW = 1000 #if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority
 
 MODERATION_EMAIL = "admin@test.fr" # moderation email
 

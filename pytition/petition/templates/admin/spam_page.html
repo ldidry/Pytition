@@ -1,5 +1,5 @@
 <script> 
-    "to select all elements in a table"
+    //to select all elements in a table
     function toggle(source, name) {
         var checkboxes = document.querySelectorAll(`input[name=${name}]`);
         for (var i = 0; i < checkboxes.length; i++) {
@@ -7,217 +7,332 @@
                 checkboxes[i].checked = source.checked;
         }
     }
+
+    // Search bar before each table
+    function searchBar(type) {
+    // Assign values to the variables depending on the type of element 
+    var input, filter, table, tr, td, i, txtValue;
+
+    if (type == "user"){
+        input = document.getElementById("searchUser");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("userTable");
+        tr = table.getElementsByTagName("tr");
+    } else if (type == "org"){
+        input = document.getElementById("searchOrg");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("orgTable");
+        tr = table.getElementsByTagName("tr");
+    } else if (type == "mod_petition"){
+        input = document.getElementById("searchModPetition");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("modPetitionTable");
+        tr = table.getElementsByTagName("tr");
+    } else if (type == "mon_petition"){
+        input = document.getElementById("searchMonPetition");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("monPetitionTable");
+        tr = table.getElementsByTagName("tr");
+    }
+
+    // Loop through all table rows, and hide those who don't match the search query
+    for (i = 0; i < tr.length; i++) {
+        td = tr[i].getElementsByTagName("td")[1];
+        if (td) {
+            txtValue = td.textContent || td.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            tr[i].style.display = "";
+        } else {
+            tr[i].style.display = "none";
+        }
+        }
+    }
+    }
+
+    // sort tables by clicking on a column
+    function sortTable(table_id, column) {
+        const table = document.getElementById(table_id);
+        let switching = true;
+        console.log("sorting")
+
+        while (switching) {
+            console.log("true")
+            switching = false;
+            let rows = table.tBodies[0].querySelectorAll(":scope > tr");
+            console.log(rows.length)
+
+            for (let i = 0; i < rows.length - 1; i++) {
+                let x = rows[i].cells[column];
+                let y = rows[i + 1].cells[column];
+                console.log("x: " + i)
+                console.log(x)
+                console.log("y: " + i)
+                console.log(y)
+
+            if (x && y) {
+                let valX = x.textContent.trim();
+                let valY = y.textContent.trim();
+
+                if (Number(valX) < Number(valY)) {
+                    rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                    switching = true;
+                    break;
+                }
+            }
+            }
+        }
+    }
+
 </script>
 
+{% extends "admin/base_site.html" %}
+{% csrf_token %}
+{% block content %}
+<h1>Spam monitoring page</h1>
+
+<h2>Moderation variables</h2>
+
+<p>These variables are used to test for bots and spam in petitions and their associated signatures.
+    You can find and modify their values in pytition/settings/base.py.
+</p>
+<p>The variables defined as VARIABLE_PRIORITY trigger monitoring with said priority. 
+    They are used in functions defined in <strong>pytition/petition/check_signature_number.py</strong>.
+    Four types of monitoring are defined: <br>
+    - <strong>critical</strong>: the petition is moderated, <strong>emails</strong> are sent to admin and owner. <br>
+    - <strong>strong</strong>: the petition is monitored with a strong priority, <strong>emails</strong> are sent to admin and user, display in admin and owner dashboard. <br>
+    - <strong>average</strong>: the petition is monitored with an average priority, display in admin and owner dashboard. <br>
+    - <strong>low</strong>: the petition is monitored with a low priority, display in admin.
+</p>
+
+<table class="adminlist">  
+    <thead>
+        <tr>
+            <th>SIGNATURE_THROTTLE</th>
+            <th>SIGNATURE_THROTTLE_TIMING</th>
+            <th>MAX_DAY_PETITIONS</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{signature_throttle}}</td>
+            <td>{{signature_throttle_timing}}</td>
+            <td>{{max_day_petitions}}</td>
+        </tr>
+    </tbody>
+</table>
+<p></p>
+<p>These variables are used in the <strong>class PetitionCreationWizard(SessionWizardView)</strong> in <strong>pytition/petition/views.py</strong>.</p>
+<p>SIGNATURE_THROTTLE is the <strong>maximum number of signatures from the same IP address</strong> in a petition <strong>in an amout of time</strong> defined by SIGNATURE_THROTTLE_TIMING.</p>
+<p>MAX_DAY_PETITIONS is the <strong>maximum number of petitions</strong> that can be created by a user or an organization <strong>in one day</strong>.</p>
+<table class="adminlist">  
+    <thead>
+        <tr>
+            <th>SIGNATURE_VARIATION_CRITICAL</th>
+            <th>SIGNATURE_VARIATION_STRONG</th>
+            <th>SIGNATURE_VARIATION_AVERAGE</th>
+            <th>SIGNATURE_VARIATION_LOW</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{signature_variation_critical}}</td>
+            <td>{{signature_variation_strong}}</td>
+            <td>{{signature_variation_average}}</td>
+            <td>{{signature_variation_low}}</td>
+        </tr>
+    </tbody>
+</table>
+<p></p>
+<p><strong>Signature variation</strong> from one day to the next or one week to today.
+    For example, here, if there is 10000 times more signatures today than a fixed period of time, we moderate the petition automatically.
+</p>
+<p></p>
+<table class="adminlist">  
+    <thead>
+        <tr>
+            <th>SIGNATURE_NUMBER_CRITICAL</th>
+            <th>SIGNATURE_NUMBER_STRONG</th>
+            <th>SIGNATURE_NUMBER_AVERAGE</th>
+            <th>SIGNATURE_NUMBER_LOW</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{signature_number_critical}}</td>
+            <td>{{signature_number_strong}}</td>
+            <td>{{signature_number_average}}</td>
+            <td>{{signature_number_low}}</td>
+        </tr>
+    </tbody>
+</table>
+<p></p>
+<p><strong>Total signature numbers</strong> in a petition according to monitoring priorities. 
+    For example, here, if there are more than 100000 signatures in a petition, we monitor it with a strong priority.
+</p>
+<p></p>
+<table class="adminlist">  
+    <thead>
+        <tr>
+            <th>UNCONFIRMED_NUMBER_CRITICAL</th>
+            <th>UNCONFIRMED_NUMBER_STRONG</th>
+            <th>UNCONFIRMED_NUMBER_AVERAGE</th>
+            <th>UNCONFIRMED_NUMBER_LOW</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{unconfirmed_signature_critical}}</td>
+            <td>{{unconfirmed_signature_strong}}</td>
+            <td>{{unconfirmed_signature_average}}</td>
+            <td>{{unconfirmed_signature_low}}</td>
+        </tr>
+    </tbody>
+</table>
+<p></p>
+<p><strong>Number of unconfirmed signatures</strong> in the last 6h according to monitoring priorities.
+    For example, here, if there are more than 200 unconfirmed signatures in 6h, we monitor the petition with an average priority.
+</p>
+<p></p>
+<table class="adminlist">  
+    <thead>
+        <tr>
+            <th>CREATION_NUMBER_CRITICAL</th>
+            <th>CREATION_NUMBER_STRONG</th>
+            <th>CREATION_NUMBER_AVERAGE</th>
+            <th>CREATION_NUMBER_LOW</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{signature_at_creation_critical}}</td>
+            <td>{{signature_at_creation_strong}}</td>
+            <td>{{signature_at_creation_average}}</td>
+            <td>{{signature_at_creation_low}}</td>
+        </tr>
+    </tbody>
+</table>
+<p></p>
+<p><strong>Number of signatures in the 24h after the creation</strong> of the petition according to monitoring priorities.
+    For example, here, if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority.
+</p>
+<p></p>
+
 <form method="post">
-    {% extends "admin/base_site.html" %}
     {% csrf_token %}
-    {% block content %}
-    <h1>Spam monitoring page</h1>
-
-    <select name="action">
-        {% for action_name, action in actions.items %}
-        {% with description=action.2 %}
-            <option value="{{ action_name }}">{{ action_name }}</option>
-        {% endwith %}
-        {% endfor %}
-    </select>
-    <input type="submit" value="Send">
-
-    <h2>Moderation variables</h2>
-
-    <table class="adminlist">  
-        <thead>
-            <tr>
-                <th>SIGNATURE_THROTTLE</th>
-                <th>SIGNATURE_THROTTLE_TIMING</th>
-                <th>MAX_DAY_PETITIONS</th>
-            <tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>{{signature_throttle}}</td>
-                <td>{{signature_throttle_timing}}</td>
-                <td>{{max_day_petitions}}</td>
-            <tr>
-        </tbody>
     <table>
-    <p></p>
-    <table class="adminlist">  
-        <thead>
-            <tr>
-                <th>SIGNATURE_VARIATION_CRITICAL</th>
-                <th>SIGNATURE_VARIATION_STRONG</th>
-                <th>SIGNATURE_VARIATION_AVERAGE</th>
-                <th>SIGNATURE_VARIATION_LOW</th>
-            <tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>{{signature_variation_critical}}</td>
-                <td>{{signature_variation_strong}}</td>
-                <td>{{signature_variation_average}}</td>
-                <td>{{signature_variation_low}}</td>
-            <tr>
-        </tbody>
-    <table>
-    <p></p>
-    <table class="adminlist">  
-        <thead>
-            <tr>
-                <th>SIGNATURE_NUMBER_CRITICAL</th>
-                <th>SIGNATURE_NUMBER_STRONG</th>
-                <th>SIGNATURE_NUMBER_AVERAGE</th>
-                <th>SIGNATURE_NUMBER_LOW</th>
-            <tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>{{signature_number_critical}}</td>
-                <td>{{signature_number_strong}}</td>
-                <td>{{signature_number_average}}</td>
-                <td>{{signature_number_low}}</td>
-            <tr>
-        </tbody>
-    <table>
+        <h2>Moderated users</h2>
 
-    <h2>Moderated users</h2>
+        <p>
+            <input type="checkbox" onclick="toggle(this, 'selected_user');" /> Select All<br />
+        </p>
 
-    <p>
-        <input type="checkbox" onclick="toggle(this, 'selected_user');" /> Select All<br />
-    </p>
+        <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="Search for users..">
 
-    <table class="adminlist">  
+        <select name="action" style="margin-left: 50;">
+            {% for action_name in actions_user %}
+                <option value="{{ action_name }}">{{ action_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5">
+
+        <select name="limit_users" style="margin-left: 50;">
+            <option value="{{ 50 }}">display 50</option>
+            <option value="{{ 200 }}">display 200</option>
+            <option value="{{ 500 }}">display 500</option>
+            <option value="None">display all</option>
+        </select>
+        <input type="submit" value="Submit" style="margin-left:5;">
+
+        <p>Available actions: <br>
+           -<strong>Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. <br>
+           -<strong>Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. 
+        </p>
+    </table>
+
+    <table class="adminlist" id="userTable">  
         <thead>
             <tr>
                 <th>Selection</th>
                 <th>Username</th>
-                <th>Total number of petitions</th>
-                <th>Day number of petitions</th>
+                <th onclick="sortTable('userTable', 2)">Total number of petitions</th>
+                <th onclick="sortTable('userTable', 3)">Day number of petitions</th>
                 <th>Moderation reason</th>
-            <tr>
+            </tr>
         </thead>
         <tbody>
             {% for user in mod_users %}
-            <tr>
-                <td><input type="checkbox" name="selected_user" value= "{{user.pk}}"></td>
-                <td>{{user}}</td>
-                <td>{{user.num_petitions}}</td>
-                <td>{{user.day_num_petitions}}</td>
-                <td>{{user.mod_reason}}</td>
-            <tr>
-                {% empty %}
-            <tr>
-                <td colspan="4">No moderated users.</td>
-            </tr>
+                <tr>
+                    <td><input type="checkbox" name="selected_user" value= "{{user.pk}}"></td>
+                    <td><a href="{% url 'admin:custom_user_detail' user.id %}">{{user}}</a></td>
+                    <td>{{user.num_petitions}}</td>
+                    <td>{{user.day_num_petitions}}</td>
+                    <td>{{user.mod_reason}}</td>
+                </tr>
+                    {% empty %}
+                <tr>
+                    <td colspan="4">No moderated users.</td>
+                </tr>
             {% endfor %}
         </tbody>
+    </table>
+
+</form>
+
+<form method="post">
+    {% csrf_token %}
     <table>
+        <h2> Petitions to monitor</h2>
 
-    <h2>Moderated organizations</h2>
+        <p>
+            <input type="checkbox" onclick="toggle(this, 'selected_mon_petition');" /> Select All<br />
+        </p>
 
-    <p>
-        <input type="checkbox" onclick="toggle(this, 'selected_orga');" /> Select All<br />
-    </p>
+        <input type="text" id="searchMonPetition" onkeyup="searchBar('mon_petition')" placeholder="Search for monitored petitions..">
 
-    <table class="adminlist">  
+        <select name="action" style="margin-left: 50;">
+            {% for action_name in actions_mon_petition %}
+                <option value="{{ action_name }}">{{ action_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5">
+
+        <select name="limit_mon" style="margin-left: 50;">
+            <option value="{{ 50 }}">display 50</option>
+            <option value="{{ 200 }}">display 200</option>
+            <option value="{{ 500 }}">display 500</option>
+            <option value="None">display all</option>
+        </select>
+        <input type="submit" value="Submit" style="margin-left:5;">
+
+        <p>Available actions: <br>
+           -<strong>Moderate petition</strong>: moderate selected petitions. They will not appear on this table anymore but on the Moderated Petitions table. <br>
+           -<strong>Delete petition</strong>: delete selected petitions. <br>
+           -<strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically. <br>
+           -<strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demonitored. <br>
+           -<strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. They are moderated. <br>
+        </p>
+    </table>
+
+    <table class="adminlist" id="monPetitionTable">  
         <thead>
             <tr>
                 <th>Selection</th>
                 <th>Name</th>
-                <th>Total number of petitions</th>
-                <th>Day number of petitions</th>
-                <th>Total number of members</th>
-                <th>Number of moderated members</th>
-                <th>Moderation reason</th>
-            <tr>
-        </thead>
-        <tbody>
-            {% for orga in mod_organizations %}
-            <tr>
-                <td><input type="checkbox" name="selected_orga" value= "{{orga.pk}}"></td>
-                <td>{{orga}}</td>
-                <td>{{orga.num_petitions}}</td>
-                <td>{{orga.day_num_petitions}}</td>
-                <td>{{orga.user_num}}</td>
-                <td>{{orga.num_mod_members}}</td>
-                <td>{{orga.mod_reason}}</td>
-            <tr>
-                {% empty %}
-            <tr>
-                <td colspan="4">No moderated organizations.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    <table>
-
-    <h2>Moderated petitions</h2>
-
-    <p>
-        <input type="checkbox" onclick="toggle(this, 'selected_petition');" /> Select All<br />
-    </p>
-
-    <table class="adminlist">  
-        <thead>
-            <tr>
-                <th>Selection</th>
-                <th>Name</th>
-                <th>Total number of signatures</th>
-                <th>Number of signatures today</th>
-                <th>Number of signatures yesterday</th>
-                <th>Number of unconfirmed signatures in the last 6h</th>
-                <th>Number of signatures checked at creation ? (if False, periodically)</th>
-                <th>Is published</th>
-                <th>Moderation reason</th>
-            <tr>
-        </thead>
-        <tbody>
-            {% for petition in mod_petitions %}
-            <tr>
-                <td><input type="checkbox" name="selected_petition" value= "{{petition.pk}}"></td>
-                <td>{{petition}}</td>
-                <td>{{petition.signature_num}}</td>
-                <td>{{petition.day_num_signatures}}</td>
-                <td>{{petition.yesterday_num_signatures}}</td>
-                <td>{{petition.unconfirmed_num}}</td>
-                <td>{{petition.check_at_creation}}</td>
-                <td>{{petition.status}}</td>
-                <td>{{petition.mod_reason}}</td>
-            <tr>
-                {% empty %}
-            <tr>
-                <td colspan="4">No moderated petitions.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    <table>
-
-    <h2> Petitions to monitor</h2>
-
-    <p>
-        <input type="checkbox" onclick="toggle(this, 'selected_mon_petition');" /> Select All<br />
-    </p>
-
-    <table class="adminlist">  
-        <thead>
-            <tr>
-                <th>Selection</th>
-                <th>Name</th>
-                <th>Total number of signatures</th>
-                <th>Number of unconfirmed signatures in the last 6h</th>
-                <th>Number of signatures today</th>
-                <th>Number of signatures yesterday</th>
+                <th onclick="sortTable('monPetitionTable', 2)">Total number of signatures</th>
+                <th onclick="sortTable('monPetitionTable', 3)">Number of unconfirmed signatures in the last 6h</th>
+                <th onclick="sortTable('monPetitionTable', 4)">Number of signatures today</th>
+                <th onclick="sortTable('monPetitionTable', 5)">Number of signatures yesterday</th>
                 <th>Number of signatures checked at creation ? (if False, periodically)</th>
                 <th>Is published</th>
                 <th>Monitoring reason</th>
                 <th>Monitoring priority</th>
-            <tr>
+            </tr>
         </thead>
         <tbody>
             {% for petition in mon_petitions %}
-            <tr>
+            <tr {%if petition.color%}style="background-color: {{petition.color}};"{%endif%}>
                 <td><input type="checkbox" name="selected_mon_petition" value= "{{petition.pk}}"></td>
-                <td>{{petition}}</td>
+                <td><a href="{% url 'admin:custom_petition_detail' petition %}">{{petition}}</a></td>
                 <td>{{petition.signature_num}}</td>
                 <td>{{petition.unconfirmed_num}}</td>
                 <td>{{petition.day_num_signatures}}</td>
@@ -226,13 +341,149 @@
                 <td>{{petition.status}}</td>
                 <td>{{petition.mon_reason}}</td>
                 <td>{{petition.priority}}</td>
-            <tr>
+            </tr>
                 {% empty %}
             <tr>
                 <td colspan="4">No monitored petitions.</td>
             </tr>
             {% endfor %}
         </tbody>
-    <table>    
-    {% endblock %}
-    </form>
+    </table>    
+</form>
+
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <h2>Moderated organizations</h2>
+
+        <p>
+            <input type="checkbox" onclick="toggle(this, 'selected_orga');" /> Select All<br />
+        </p>
+
+        <input type="text" id="searchOrg" onkeyup="searchBar('org')" placeholder="Search for organizations..">
+
+        <select name="action" style="margin-left: 50;">
+            {% for action_name in actions_org %}
+                <option value="{{ action_name }}">{{ action_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5">
+
+        <select name="limit_orgas" style="margin-left: 50;">
+            <option value="{{ 50 }}">display 50</option>
+            <option value="{{ 200 }}">display 200</option>
+            <option value="{{ 500 }}">display 500</option>
+            <option value="None">display all</option>
+        </select>
+        <input type="submit" value="Submit" style="margin-left:5;">
+
+        <p>Available actions: <br>
+           -<strong>Demoderate organization</strong>: demoderate selected organizations. They will not appear on this table anymore. <br>
+           -<strong>Delete organization</strong>: delete selected organizations. 
+        </p>
+    </table>
+
+    <table class="adminlist" id="orgTable">  
+        <thead>
+            <tr>
+                <th>Selection</th>
+                <th>Name</th>
+                <th onclick="sortTable('orgTable', 2)">Total number of petitions</th>
+                <th onclick="sortTable('orgTable', 3)">Day number of petitions</th>
+                <th onclick="sortTable('orgTable', 4)">Total number of members</th>
+                <th onclick="sortTable('orgTable', 5)">Number of moderated members</th>
+                <th>Moderation reason</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for orga in mod_organizations %}
+            <tr>
+                <td><input type="checkbox" name="selected_orga" value= "{{orga.pk}}"></td>
+                <td><a href="{% url 'admin:custom_org_detail' orga.name %}">{{orga}}</a></td>
+                <td>{{orga.num_petitions}}</td>
+                <td>{{orga.day_num_petitions}}</td>
+                <td>{{orga.user_num}}</td>
+                <td>{{orga.num_mod_members}}</td>
+                <td>{{orga.mod_reason}}</td>
+            </tr>
+                {% empty %}
+            <tr>
+                <td colspan="4">No moderated organizations.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+<form method="post">
+    {% csrf_token %}
+    <table>
+        <h2>Moderated petitions</h2>
+
+        <p>
+            <input type="checkbox" onclick="toggle(this, 'selected_petition');" /> Select All<br />
+        </p>
+
+        <input type="text" id="searchModPetition" onkeyup="searchBar('mod_petition')" placeholder="Search for moderated petitions..">
+
+        <select name="action" style="margin-left: 50;">
+            {% for action_name in actions_mod_petitions %}
+                <option value="{{ action_name }}">{{ action_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5;">
+
+        <select name="limit_mod" style="margin-left: 50;">
+            <option value="{{ 50 }}">display 50</option>
+            <option value="{{ 200 }}">display 200</option>
+            <option value="{{ 500 }}">display 500</option>
+            <option value="None">display all</option>
+        </select>
+        <input type="submit" value="Submit" style="margin-left:5;">
+
+        <p>Available actions: <br>
+           -<strong>Demoderate petition</strong>: demoderate selected petitions. They will not appear on this table anymore. <br>
+           -<strong>Delete petition</strong>: delete selected petitions. <br>
+           -<strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically. <br>
+           -<strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demoderated. <br>
+           -<strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. <br>
+        </p>
+    </table>
+
+    <table class="adminlist" id="modPetitionTable" style="display: block; height: 500px; overflow: auto;">  
+        <thead>
+            <tr>
+                <th>Selection</th>
+                <th>Name</th>
+                <th onclick="sortTable('modPetitionTable', 2)">Total number of signatures</th>
+                <th onclick="sortTable('modPetitionTable', 3)">Number of signatures today</th>
+                <th onclick="sortTable('modPetitionTable', 4)">Number of signatures yesterday</th>
+                <th onclick="sortTable('modPetitionTable', 5)">Number of unconfirmed signatures in the last 6h</th>
+                <th>Number of signatures checked at creation ? (if False, periodically)</th>
+                <th>Is published</th>
+                <th>Moderation reason</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for petition in mod_petitions %}
+            <tr>
+                <td><input type="checkbox" name="selected_petition" value= "{{petition.pk}}"></td>
+                <td><a href="{% url 'admin:custom_petition_detail' petition %}">{{petition}}</a></td>
+                <td>{{petition.signature_num}}</td>
+                <td>{{petition.day_num_signatures}}</td>
+                <td>{{petition.yesterday_num_signatures}}</td>
+                <td>{{petition.unconfirmed_num}}</td>
+                <td>{{petition.check_at_creation}}</td>
+                <td>{{petition.status}}</td>
+                <td>{{petition.mod_reason}}</td>
+            </tr>
+                {% empty %}
+            <tr>
+                <td colspan="4">No moderated petitions.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+
+{% endblock %}

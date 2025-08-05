@@ -1,0 +1,73 @@
+<form method="post">
+    {% extends "admin/base_site.html" %}
+    {% csrf_token %}
+    {% block content %}
+        <h1>Organization detail</h1>
+
+        <h2>Basic information</h2>
+        <p>Name: {{name}}</p>
+
+        <h2>Members list</h2>
+        <p>These users belong to this organization:</p>
+
+        <table class="adminlist" id="userTable">  
+            <thead>
+                <tr>
+                    <th>Members</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for member in members%}
+                    <tr>
+                        <td><a href="{% url 'admin:custom_user_detail' member.id %}">{{member}}</a></td>
+                    </tr>
+                {%endfor%}
+            </tbody>
+        <table>
+
+        <h2>Petition list</h2>
+        <p>The organization has created these petitions:</p>
+
+        <table class="adminlist" id="userTable">  
+            <thead>
+                <tr>
+                    <th>Petition</th>
+                    <th>Beginning of the petition content</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for petition in petitions%}
+                    <tr>
+                        <td><a href="{% url 'admin:custom_petition_detail' petition %}">{{petition.title}}</a></td>
+                        <td>{{petition.cut_text_str}}</td>
+                    </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4">This organization hasn't created any petition yet.</td>
+                        </tr>
+                {%endfor%}
+            </tbody>
+        <table>
+
+        <h2>Moderation and monitoring</h2>
+        {%if moderated%}
+            <p>Moderated: {{mod_reason}}</p>
+        {%else%}
+            <p>This organization is not moderated.</p>
+        {%endif%}
+
+        <h2>Actions</h2>
+
+        <p>
+           -<strong>Demoderate organization</strong>: demoderate the organization. <br>
+           -<strong>Delete organization</strong>: delete the organization. 
+        </p>
+
+        <select name="action">
+            {% for action_name in actions_org %}
+                <option value="{{ action_name }}">{{ action_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5">
+
+    {%endblock%}

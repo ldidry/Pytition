@@ -8,7 +8,7 @@ from datetime import timedelta
 
 """
 Check the number of signatures and the variation of this number in an interval of a day or a week to moderate or monitor petitions.
-Four type of monitoring are defined:
+Four types of monitoring are defined:
     - critical: the petition is moderated, emails are sent to admin and owner
     - strong: the petition is monitored with a strong priority, emails are sent to admin and user, display in admin and owner dashboard
     - average: the petition is monitored with an average priority, display in admin and owner dashboard

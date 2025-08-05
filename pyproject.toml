@@ -22,6 +22,8 @@ dependencies = [
     "jinja2<3.1",
     "psycopg[binary]==3.1.19",
     "matplotlib>=3.7.5",
+    "python-crontab>=3.3.0",
+    "python-akismet>=0.4.3",
 ]
 requires-python = ">=3.8"
 readme = "README.md"

@@ -38,6 +38,8 @@ class PytitionUser(models.Model):
     invitations = models.ManyToManyField('Organization', related_name="invited", blank=True)
     default_template = models.ForeignKey('PetitionTemplate', blank=True, null=True, related_name='+', verbose_name=gettext_lazy("Default petition template"), to_field='id', on_delete=models.SET_NULL)
     moderated = models.BooleanField(default=False)
+    ipaddr = models.CharField(max_length=None, blank=True, null=True)
+    user_agent = models.CharField(max_length=None, blank=True, null=True)
 
     def drop(self):
         with transaction.atomic():
@@ -274,6 +276,7 @@ class Petition(models.Model):
     publication_date = models.DateTimeField(blank=True, null=True)
     show_publication_date = models.BooleanField(default=False)
     check_signatures_at_creation = models.BooleanField(default=False) # The owner chooses to check the total number of signatures at each new signature or periodically
+    cron_scheduled = models.BooleanField(default=False) # If functions have been called periodically for the petition with python-crontab
 
     @property
     def is_moderated(self):
@@ -779,7 +782,7 @@ class ModerationReason(models.Model):
     visible = models.BooleanField(default=True)
 
 class Moderation(models.Model):
-    petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="moderation")
+    petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="moderation", null=True, blank=True)
     user = models.ForeignKey(PytitionUser, on_delete=models.CASCADE, related_name="moderation", null=True, blank=True)
     org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="moderation", null=True, blank=True)
     reason = models.ForeignKey(ModerationReason, blank=True, null=True, on_delete=models.SET_NULL)

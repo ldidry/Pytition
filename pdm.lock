@@ -5,7 +5,7 @@
 groups = ["default", "test"]
 strategy = ["cross_platform", "inherit_metadata"]
 lock_version = "4.5.0"
-content_hash = "sha256:14817f2949c3f3482c21679529116dbe2250cb302954f1860734aa33764710c5"
+content_hash = "sha256:48aa5b5913fc632f059bdfca970ea13ac32323e16f91b4642d3c2eafa248727a"
 
 [[metadata.targets]]
 requires_python = ">=3.8"
@@ -1343,6 +1343,29 @@ groups = ["default"]
 files = [
     {file = "pyparsing-3.1.4-py3-none-any.whl", hash = "sha256:a6a7ee4235a3f944aa1fa2249307708f893fe5717dc603503c6c7969c070fb7c"},
     {file = "pyparsing-3.1.4.tar.gz", hash = "sha256:f86ec8d1a83f11977c9a6ea7598e8c27fc5cddfa5b07ea2241edbbde1d7bc032"},
+]
+
+[[package]]
+name = "python-akismet"
+version = "0.4.3"
+summary = "Akismet v1.1 module for Python."
+groups = ["default"]
+dependencies = [
+    "requests",
+]
+files = [
+    {file = "python-akismet-0.4.3.tar.gz", hash = "sha256:83e3d73d9835b31ab4a2725860a940739e252ef55144f65c3b66982bf33e2939"},
+    {file = "python_akismet-0.4.3-py2.py3-none-any.whl", hash = "sha256:767572cb82d860c5c74026fafbf9992a02d2cfe140a932ef90f8274bb419befc"},
+]
+
+[[package]]
+name = "python-crontab"
+version = "3.3.0"
+summary = "Python Crontab API"
+groups = ["default"]
+files = [
+    {file = "python_crontab-3.3.0-py3-none-any.whl", hash = "sha256:739a778b1a771379b75654e53fd4df58e5c63a9279a63b5dfe44c0fcc3ee7884"},
+    {file = "python_crontab-3.3.0.tar.gz", hash = "sha256:007c8aee68dddf3e04ec4dce0fac124b93bd68be7470fc95d2a9617a15de291b"},
 ]
 
 [[package]]

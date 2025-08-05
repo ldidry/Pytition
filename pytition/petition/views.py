@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import io
 import base64
+from bs4 import BeautifulSoup
 
 from django.shortcuts import render, redirect
 from django.http import Http404, HttpResponse, HttpResponseForbidden, JsonResponse
@@ -42,6 +43,8 @@ from django.views.generic.edit import CreateView
 
 from formtools.wizard.views import SessionWizardView
 
+from akismet import Akismet
+
 from .models import Petition, Signature, Organization, PytitionUser, PetitionTemplate, Permission
 from .models import SlugModel, ModerationReason, Moderation
 from .forms import SignatureForm, ContentFormPetition, EmailForm, NewsletterForm, SocialNetworkForm, ContentFormTemplate
@@ -55,7 +58,8 @@ from .helpers import sanitize_html
 from .helpers import remove_user_moderated
 from .check_signature_number import check_signature_number, check_signature_variation, check_unconfirmed_signatures, check_creation_signatures
 
-
+#------------------------------------ Akismet ---------------------------------
+akismet = Akismet(settings.AKISMET_KEY, blog=settings.AKISMET_URL)
 
 #------------------------------------ Views -----------------------------------
 
@@ -1081,6 +1085,24 @@ class PetitionCreationWizard(SessionWizardView):
         use_template = self.get_cleaned_data_for_step("step3")["use_template"]
         pytitionuser = get_session_user(self.request)
         _redirect = self.request.POST.get('redirect', '')
+        
+        # Get the values needed for Akismet to check if the petition is spam
+        ipaddr = get_client_ip(self.request)
+        soup = BeautifulSoup(message, "html.parser")
+        text_msg = soup.get_text(separator = " ")
+        clean_text_msg = ' '.join(text_msg.split())
+
+        # store useful data for akismet in the pytitionuser model to use them in admin
+        pytitionuser.ipaddr = ipaddr 
+        pytitionuser.user_agent = self.request.META['HTTP_USER_AGENT']
+
+        # Use akismet.check to see if spam. Returns 0: not spam, 1: possible spam, 2: definite spam
+        is_spam = akismet.check(ipaddr, self.request.META['HTTP_USER_AGENT'],
+                                comment_type = "blog-post",
+                                comment_author = pytitionuser.username,
+                                comment_author_email = pytitionuser.user.email,
+                                comment_content = str(title) + " " + clean_text_msg, 
+                                is_test = 1) # is_test to change in production
 
         if org_petition:
             orgslugname = self.kwargs['orgslugname']
@@ -1102,6 +1124,23 @@ class PetitionCreationWizard(SessionWizardView):
                     #FIXME I think new here is better than create
                     petition = Petition.objects.create(title=title, text=message, org=org)
                     petition.check_signatures_at_creation = check_signatures_at_creation
+                    
+                    # Actions depending on akismet_check response. If 2: moderate automatically. If 1: monitor with strong priority
+                    if is_spam == 2:
+                        petition.moderate()
+                        petition.monitor(False)
+                        moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
+                        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+                        send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
+                        send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
+                    
+                    elif is_spam == 1:
+                        petition.monitor()
+                        monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
+                        monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+                        send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+                        send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+
                     if use_template:
                         template = PetitionTemplate.objects.get(pk=template_id)
                         if template in org.petitiontemplate_set.all():
@@ -1126,6 +1165,7 @@ class PetitionCreationWizard(SessionWizardView):
                 mod_petitions = Petition.objects.filter(org = org)
                 for petition in mod_petitions:
                     petition.moderate()
+                    petition.monitor(False)
                     # We create a Moderation object associated to the petition
                     moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day by the owner.", visible=True)
                     moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
@@ -1149,6 +1189,7 @@ class PetitionCreationWizard(SessionWizardView):
                 mod_petitions = Petition.objects.filter(user = pytitionuser)
                 for petition in mod_petitions:
                     petition.moderate()
+                    petition.monitor(False)
                     # We create a Moderation object associated to the petition
                     moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day by the owner.", visible=True)
                     moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
@@ -1166,6 +1207,22 @@ class PetitionCreationWizard(SessionWizardView):
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser)
             petition.check_signatures_at_creation = check_signatures_at_creation
+
+            # Actions depending on akismet_check response. If 2: moderate automatically. If 1: monitor with strong priority
+            if is_spam == 2:
+                petition.moderate()
+                petition.monitor(False)
+                moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
+                moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+                send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
+                send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
+            
+            elif is_spam == 1:
+                petition.monitor()
+                monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
+                monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+                send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
 
             if use_template:
                 template = PetitionTemplate.objects.get(pk=template_id)

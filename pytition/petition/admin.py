@@ -28,13 +28,59 @@ from django.conf import settings
 
 from tinymce.widgets import TinyMCE
 
-from .models import Signature, Petition, Organization, PytitionUser, PetitionTemplate, Permission, SlugModel, ModeratedElement
+from akismet import Akismet
+from bs4 import BeautifulSoup
+
+from .models import Signature, Petition, Organization, PytitionUser, PetitionTemplate, Permission, SlugModel, ModeratedElement, ModerationReason, Moderation
 from .views import send_confirmation_email
 from .helpers import send_moderation_mail, send_mail_to_moderation
+
+### Akismet ###
+akismet = Akismet(settings.AKISMET_KEY, blog=settings.AKISMET_URL)
 
 
 ### Admin actions ###
 
+
+# Submit a petition as HAM with Akismet
+def submit_ham(modeladmin, request, queryset):
+    for petition in queryset:
+        soup = BeautifulSoup(petition.text, "html.parser")
+        text_msg = soup.get_text(separator = " ")
+        clean_text_msg = ' '.join(text_msg.split())
+
+        akismet.submit_ham(petition.user.ipaddr, petition.user.user_agent, 
+                            comment_type = "blog-post",
+                            comment_author = petition.user.username,
+                            comment_author_email = petition.user.user.email,
+                            comment_content = petition.title + " " + clean_text_msg,
+                            is_test = 1) #is_test to change in production
+
+        if petition.moderated:
+            petition.moderate(False)
+        elif petition.monitored:
+            petition.monitor(False)
+
+# Submit a petition as SPAM with Akismet
+# moderate the petitions and send emails to admin and user
+def submit_spam(modeladmin, request, queryset):
+    for petition in queryset:
+        soup = BeautifulSoup(petition.text, "html.parser")
+        text_msg = soup.get_text(separator = " ")
+        clean_text_msg = ' '.join(text_msg.split())
+        
+        akismet.submit_spam(petition.user.ipaddr, petition.user.user_agent, 
+                            comment_type = "blog-post",
+                            comment_author = petition.user.username,
+                            comment_author_email = petition.user.user.email,
+                            comment_content = petition.title + " " + clean_text_msg,
+                            is_test = 1) #is_test to change in production
+
+        petition.moderate(True)
+        moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
+        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+        send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+    
 
 # Confirm the signatures of selected petitions
 def confirm(modeladmin, request, queryset):
@@ -59,14 +105,57 @@ def publish_petition(modeladmin, request, queryset):
 
 
 # Switch selected petitions status between 'moderated' and 'not moderated'
+# if we moderate a petition, we send an email to the owner of the petition: user or org member
 def moderate_petition(modeladmin, request, queryset):
     for petition in queryset:
         petition.moderate(not(petition.moderated))
 
+        if petition.moderated:
+            petition.monitor(False)
+            moderation_reason = ModerationReason.objects.create(msg="The reason is not specified.", visible=True)
+            moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+            if petition.user:
+                send_moderation_mail(element.user.user.email, element.user.username, moderation.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+
 # Switch selected elements status between 'moderated' and 'not moderated'
+# if we moderate an element, we send an email to the user, the org or the owner of the petition depending on the type of the element in the queryset
 def moderate_element(modeladmin, request, queryset):
     for element in queryset:
         element.moderate(not(element.moderated))
+
+        if element.moderated:
+            if isinstance(element, Petition):
+                element.monitor(False)
+                moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
+                moderation = Moderation.objects.create(petition=element, reason=moderation_reason)
+                if element.user:
+                    send_moderation_mail(element.user.user.email, element.user.username, moderation.reason.msg)
+                elif element.org:
+                    for member in element.org.members.all():
+                        permissions = Permission.objects.get(organization=element.org, user=member)
+                        if permissions:
+                            if permissions.can_modify_permissions:
+                                send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+            
+            elif isinstance(element, Organization):
+                moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
+                moderation = Moderation.objects.create(org=element, reason=moderation_reason)
+                for member in element.members.all():
+                    permissions = Permission.objects.get(organization=element, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+            
+            elif isinstance(element, PytitionUser):
+                moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
+                moderation = Moderation.objects.create(user=element, reason=moderation_reason)
+                send_moderation_mail(element.user.email, element.username, moderation.reason.msg)
 
 # Unpublish selected petitions
 def unpublish_petition(modeladmin, request, queryset):
@@ -76,7 +165,10 @@ def unpublish_petition(modeladmin, request, queryset):
 # Delete selected elements
 def delete_element(modeladmin, request, queryset):
     for element in queryset:
-        element.delete()
+        if isinstance(element, PytitionUser):
+            element.drop()
+        else:
+            element.delete()
 
 # Switch petitions check_signatures_at_creation between True and False. If False, the number of signatures is checked periodically.
 def check_periodically(modeladmin, request, queryset):
@@ -92,6 +184,11 @@ resend_confirmation_mail.short_description = gettext_lazy("Resend confirmation e
 publish_petition.short_description = gettext_lazy("Publish selected petitions")
 moderate_petition.short_description = gettext_lazy("Moderate selected petitions")
 unpublish_petition.short_description = gettext_lazy("Unpublish selected petitions")
+delete_element.short_description = gettext_lazy("Delete selected elements")
+check_periodically.short_description = gettext_lazy("Switch between bot testing periodically and at each signature")
+moderate_element.short_description = gettext_lazy("Moderate selected elements")
+submit_spam.short_description = gettext_lazy("Submit spam")
+submit_ham.short_description = gettext_lazy("Submit ham")
 
 
 ### ModelAdmin classes ###
@@ -103,6 +200,7 @@ class PytitionUserAdmin(admin.ModelAdmin):
     # Can filter by moderation
     list_display = ('name', 'petition_number', 'day_petition_number', 'is_moderated')
     list_filter = ('moderated',)
+    actions = [moderate_element]
 
     # User name
     def name(self, pu):
@@ -145,6 +243,7 @@ class OrganizationAdmin(admin.ModelAdmin):
     # Can filter by moderation
     list_display = ('name', 'petition_num', 'day_petition_num', 'user_num', 'num_moderated_members', 'org_is_moderated')
     list_filter = ('moderated',)
+    actions = [moderate_element]
 
     def get_queryset(self, request):
         # overload queryset and annotate it to compute petitions number
@@ -337,7 +436,7 @@ class PetitionAdmin(admin.ModelAdmin):
     list_display = ('title', 'publication_date_translated', 'total_signature_number', 'day_signature_number', 'day_before_signature_number', 'week_signature_number', 'month_signature_number', 'status')
 
     # petition moderation actions
-    actions = [publish_petition, moderate_petition, unpublish_petition]
+    actions = [publish_petition, moderate_petition, unpublish_petition, submit_spam, submit_ham]
     
     # form used to modify a petition
     change_form_template = 'petition/petition_change_form.html'
@@ -578,7 +677,7 @@ class PermissionAdmin(admin.ModelAdmin):
 @admin.register(ModeratedElement)
 class SpamMonitoringAdmin(admin.ModelAdmin):
 
-    actions = [unpublish_petition, publish_petition, moderate_element, delete_element, check_periodically]
+    actions = [unpublish_petition, publish_petition, moderate_element, delete_element, check_periodically, submit_ham, submit_spam]
     
     # annotate the queryset to get data from the users for the html page
     def annotate_users_with_status(self, users_queryset):
@@ -590,6 +689,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         )
 
         for user in users_queryset:
+            user.id = user.user_id
             if user.moderation.last() == None:
                 user.mod_reason = "not specified"
             else:
@@ -637,41 +737,50 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         for petition in petitions_queryset:
             petition.status = petition.published
             petition.check_at_creation = petition.check_signatures_at_creation
-            if petition.moderation.last() == None:
-                petition.mod_reason = "not specified"
-            else:
-                petition.mod_reason = petition.moderation.last().reason.msg
+            if petition.moderated:
+                if petition.moderation.last() == None:
+                    petition.mod_reason = "not specified"
+                else:
+                    petition.mod_reason = petition.moderation.last().reason.msg
 
-            if petition.monitoring.last() == None:
-                petition.mon_reason = "not specified"
-                petition.priority = "not specified"
-            else:
-                petition.mon_reason = petition.monitoring.last().reason.msg
-                petition.priority = petition.monitoring.last().reason.priority
+            if petition.monitored:
+                if petition.monitoring.last() == None:
+                    petition.mon_reason = "not specified"
+                    petition.priority = "not specified"
+                else:
+                    petition.mon_reason = petition.monitoring.last().reason.msg
+                    petition.priority = petition.monitoring.last().reason.priority
+
+                if petition.priority == "strong":
+                    petition.color = "#ffa7a7"
+                elif petition.priority == "average":
+                    petition.color = "#ffd2a7"
+                elif petition.priority == "low":
+                    petition.color = "#ffffa7"
 
         return petitions_queryset
 
-    # returns the moderated users
-    def get_moderated_users(self, request):
-        moderated_users = PytitionUser.objects.filter(moderated=True)
+    # returns the moderated users with an initial limit of 50
+    def get_moderated_users(self, request, limit=50):
+        moderated_users = PytitionUser.objects.filter(moderated=True)[:limit]
         moderated_users = self.annotate_users_with_status(moderated_users)
         return moderated_users
 
-    # returns the moderated organizations
-    def get_moderated_organizations(self, request):
-        moderated_organizations = Organization.objects.filter(moderated=True)
+    # returns the moderated organizations with an initial limit of 50
+    def get_moderated_organizations(self, request, limit=50):
+        moderated_organizations = Organization.objects.filter(moderated=True)[:limit]
         moderated_organizations = self.annotate_orgs_with_status(moderated_organizations)
         return moderated_organizations
 
-    # returns the moderated petitions
-    def get_moderated_petitions(self, request):
-        moderated_petitions = Petition.objects.filter(moderated=True)
+    # returns the moderated petitions with an initial limit of 50
+    def get_moderated_petitions(self, request, limit=50):
+        moderated_petitions = Petition.objects.filter(moderated=True).order_by('-creation_date')[:limit]
         moderated_petitions = self.annotate_petitions_with_status(moderated_petitions)
         return moderated_petitions
 
-    # returns the monitored petitions
-    def get_monitored_petitions(self, request):
-        monitored_petitions = Petition.objects.filter(monitored=True)
+    # returns the monitored petitions with an initial limit of 50
+    def get_monitored_petitions(self, request, limit=50):
+        monitored_petitions = Petition.objects.filter(monitored=True).order_by('-creation_date')[:limit]
         monitored_petitions = self.annotate_petitions_with_status(monitored_petitions)
         return monitored_petitions
 
@@ -683,36 +792,21 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
     # defines the url of the custom view
     def get_urls(self):
         urls = super().get_urls()
-        my_urls = [path("my_view/", self.admin_site.admin_view(self.my_view), name = 'moderatedelement_my_view')]
+        my_urls = [path("my_view/", self.admin_site.admin_view(self.my_view), name = 'moderatedelement_my_view'),
+                   path('custom-petition/<str:petition>/', self.admin_site.admin_view(self.custom_petition_detail), name='custom_petition_detail'),
+                   path('custom-user/<str:user>/', self.admin_site.admin_view(self.custom_user_detail), name='custom_user_detail'),
+                   path('custom-org/<str:orga>/', self.admin_site.admin_view(self.custom_org_detail), name='custom_org_detail'),]
         return my_urls + urls
 
-    # defines the custom view and the context we send
+    # defines the custom view "spam monitoring page" and the context we send
     def my_view(self, request):
         actions  = self.get_actions(request)
+        actions_user = ["demoderate user", "delete user"]
+        actions_org = ["demoderate organization", "delete organization"]
+        actions_mon_petition = ["moderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
+        actions_mod_petitions = ["demoderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
+        
         queryset = self.model.objects.all()
-
-        if request.method == "POST":
-            for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition']:
-                if key in request.POST:
-                    selected_ids = request.POST.getlist(key)
-                    if key == "selected_user":
-                        queryset = PytitionUser.objects.all()
-                    elif key == "selected_orga":
-                        queryset = Organization.objects.all()
-                    else:
-                        queryset = Petition.objects.all()
-                    break
-
-            action_name = request.POST.get('action')
-
-            if action_name in actions:
-                func, _, _ = actions[action_name]
-                queryset_selected = queryset.filter(pk__in=selected_ids)
-                response = func(self, request, queryset_selected)
-            if response:
-                return response
-            return HttpResponseRedirect(request.path)
-
         context = dict(
             # Include useful variables for rendering the admin template.
             self.admin_site.each_context(request),
@@ -722,6 +816,10 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             mon_petitions = self.get_monitored_petitions(request),
             queryset = queryset,
             actions = actions,
+            actions_user = actions_user,
+            actions_org = actions_org,
+            actions_mon_petition = actions_mon_petition,
+            actions_mod_petitions = actions_mod_petitions,
             signature_throttle = settings.SIGNATURE_THROTTLE,
             signature_throttle_timing = settings.SIGNATURE_THROTTLE_TIMING,
             max_day_petitions = settings.MAX_DAY_PETITIONS,
@@ -732,7 +830,343 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             signature_number_critical = settings.SIGNATURE_NUMBER_CRITICAL,
             signature_number_strong = settings.SIGNATURE_NUMBER_STRONG,
             signature_number_average = settings.SIGNATURE_NUMBER_AVERAGE,
-            signature_number_low = settings.SIGNATURE_NUMBER_LOW
+            signature_number_low = settings.SIGNATURE_NUMBER_LOW,
+            unconfirmed_signature_critical = settings.UNCONFIRMED_NUMBER_CRITICAL,
+            unconfirmed_signature_strong = settings.UNCONFIRMED_NUMBER_STRONG,
+            unconfirmed_signature_average = settings.UNCONFIRMED_NUMBER_AVERAGE,
+            unconfirmed_signature_low = settings.UNCONFIRMED_NUMBER_LOW,
+            signature_at_creation_critical = settings.CREATION_NUMBER_CRITICAL,
+            signature_at_creation_strong = settings.CREATION_NUMBER_STRONG,
+            signature_at_creation_average = settings.CREATION_NUMBER_AVERAGE,
+            signature_at_creation_low = settings.CREATION_NUMBER_LOW
 
         )
+        
+        if request.method == "POST":
+            # get the number of petitions (moderated or monitored) to display in the table from the frontend
+            limit_mod = request.POST.get('limit_mod')
+            limit_mon = request.POST.get('limit_mon')
+            limit_users = request.POST.get('limit_users')
+            limit_orgas = request.POST.get('limit_orgas')
+            action_name = request.POST.get('action')
+
+            ### Admin actions ###
+            for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition']:
+                # get the queryset with the selected ids depending on the type of element
+                if key in request.POST:
+                    selected_ids = request.POST.getlist(key)
+                    if key == "selected_user":
+                        queryset = PytitionUser.objects.filter(pk__in=selected_ids)
+                      
+                    elif key == "selected_orga":
+                        queryset = Organization.objects.filter(pk__in=selected_ids)
+                   
+                    else:
+                        queryset = Petition.objects.filter(pk__in=selected_ids)
+
+                    if action_name == "demoderate user" or action_name == "demoderate organization" or action_name == "demoderate petition"  or action_name == "moderate petition":
+                        action_name = "moderate_element"
+
+                    elif action_name == "delete user" or action_name == "delete organization" or action_name == "delete petition":
+                        action_name = "delete_element"  
+
+                    elif action_name == "submit petition as ham":
+                        action_name = "submit_ham"
+
+                    elif action_name == "submit petition as spam":
+                        action_name = "submit_spam"
+
+                    elif action_name == "switch check signatures at creation":
+                        action_name = "check_periodically"
+
+                    # call the selected admin action on the defined queryset
+                    if action_name in actions:
+                        func, _, _ = actions[action_name]
+                        response = func(self, request, queryset)
+                        if response:
+                            return response
+                        return HttpResponseRedirect(request.path)
+
+            # update the context with the limit of moderated petitions to be displayed 
+            if limit_mod:
+                # to display all moderated petitions
+                if limit_mod == "None":
+                    limit_mod = None
+                else:
+                    limit_mod = int(limit_mod)
+                    
+                context.update(
+                        mod_petitions= self.get_moderated_petitions(request, limit_mod),
+                    )
+
+            # update the context with the limit of monitored petitions to be displayed
+            if limit_mon:
+                # to display all monitored petitions
+                if limit_mon == "None":
+                    limit_mon = None
+                else:
+                    limit_mon = int(limit_mon)
+                   
+                context.update(
+                        mon_petitions = self.get_monitored_petitions(request, limit_mon),
+                    )
+
+            # update the context with the limit of moderated users to be displayed
+            if limit_users:
+                # to display all monitored petitions
+                if limit_users == "None":
+                    limit_users = None
+                else:
+                    limit_users = int(limit_users)
+                    
+                context.update(
+                        mod_users = self.get_moderated_users(request, limit_users),
+                    )
+
+            # update the context with the limit of moderated organizations to be displayed
+            if limit_orgas:
+                # to display all monitored petitions
+                if limit_orgas == "None":
+                    limit_orgas = None
+                else:
+                    limit_orgas = int(limit_orgas)
+                   
+                context.update(
+                        mod_organizations = self.get_moderated_organizations(request, limit_orgas),
+                    )
+                  
+            # reload the page to display the tables with the chosen limit
+            return TemplateResponse(request, "admin/spam_page.html", context)
+
         return TemplateResponse(request, "admin/spam_page.html", context)
+
+    # custom view to display petition detail when clicking on a petition in the spam monitoring page
+    def custom_petition_detail(self, request, petition):
+        actions  = self.get_actions(request)
+        moderated = False
+        monitored = False
+        mod_reason = None
+        mon_reason = None
+
+        actions_petition = ["moderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
+
+        petition = Petition.objects.get(title=petition)
+        soup = BeautifulSoup(petition.text, "html.parser")
+        text_msg = soup.get_text(separator = " ")
+        clean_text_msg = ' '.join(text_msg.split())
+
+        if petition.moderated:
+            moderated = True
+            if petition.moderation.last() == None:
+                mod_reason = "not specified"
+            else:
+                mod_reason = petition.moderation.last().reason.msg
+
+        if petition.monitored:
+            monitored = True
+            if petition.monitoring.last() == None:
+                mon_reason = "not specified"
+            else:
+                mon_reason = petition.monitoring.last().reason.msg
+
+        if petition.user:
+            owner_type= "User"
+            owner = petition.user.username
+            owner_id = petition.user.user_id
+        else:
+            owner_type = "Organization"
+            owner = petition.org.name
+            owner_id = None
+
+        context = dict(
+            self.admin_site.each_context(request),
+            petition=petition,
+            text = clean_text_msg,
+            moderated = moderated,
+            monitored = monitored,
+            mod_reason = mod_reason,
+            mon_reason = mon_reason,
+            actions = actions,
+            owner_type = owner_type,
+            owner = owner,
+            owner_id = owner_id,
+            date = petition.creation_date,
+            actions_petition = actions_petition,
+        )
+
+        if request.method == "POST":
+            action_name = request.POST.get('action')
+        
+            if action_name == "moderate petition":
+                action_name = "moderate_element"
+
+            elif action_name == "delete petition":
+                action_name = "delete_element"   
+
+            elif action_name == "submit petition as ham":
+                action_name = "submit_ham"
+
+            elif action_name == "submit petition as spam":
+                action_name = "submit_spam"
+
+            elif action_name == "switch check signatures at creation":
+                action_name = "check_periodically"
+
+            if action_name in actions:
+                func, _, _ = actions[action_name]
+                response = func(self, request, queryset=Petition.objects.filter(pk=petition.pk))
+            if response:
+                return response 
+            return HttpResponseRedirect(reverse('admin:moderatedelement_my_view'))
+
+
+        return TemplateResponse(request, "admin/spam_petition.html", context)
+
+    # custom view to display user detail when clicking on a user in the spam monitoring page
+    def custom_user_detail(self, request, user):
+        actions  = self.get_actions(request)
+        moderated = False
+        monitored = False
+        mod_reason = None
+        mon_reason = None
+
+        actions_user = ["demoderate user", "delete user"]
+
+        pytitionuser = PytitionUser.objects.get(user_id=user)
+
+        if pytitionuser.moderated:
+            moderated = True
+            if pytitionuser.moderation.last() == None:
+                mod_reason = "not specified"
+            else:
+                mod_reason = pytitionuser.moderation.last().reason.msg
+
+        """
+        if user.monitored:
+            monitored = True
+            if user.monitoring.last() == None:
+                mon_reason = "not specified"
+            else:
+                mon_reason = user.monitoring.last().reason.msg
+        """
+        org = pytitionuser.organization_set.all
+        
+        petition_queryset = pytitionuser.petition_set.all()
+        n = 20
+
+        for petition in petition_queryset:
+            petition.title = petition.title
+
+            soup = BeautifulSoup(petition.text, "html.parser")
+            text_msg = soup.get_text(separator = " ")
+            clean_text_msg = ' '.join(text_msg.split())
+            cut_text_list = clean_text_msg.split()[:n]
+            petition.cut_text_str = " ".join(cut_text_list)
+
+        context = dict(
+            self.admin_site.each_context(request),
+            user=pytitionuser,
+            username = pytitionuser.user.username,
+            name = pytitionuser.user.get_full_name(),
+            email = pytitionuser.user.email,
+            ipaddr = pytitionuser.ipaddr,
+            user_agent = pytitionuser.user_agent,
+            orga = org,
+            petitions = petition_queryset,
+            moderated = moderated,
+            monitored = monitored,
+            mod_reason = mod_reason,
+            mon_reason = mon_reason,
+            actions_user = actions_user,
+        )
+
+        if request.method == "POST":
+            action_name = request.POST.get('action')
+            if action_name == "demoderate user":
+                action_name = "moderate_element"
+
+            elif action_name == "delete user":
+                action_name = "delete_element"   
+
+            if action_name in actions:
+                func, _, _ = actions[action_name]
+                response = func(self, request, queryset=PytitionUser.objects.filter(pk=pytitionuser.pk))
+            if response:
+                return response 
+            return HttpResponseRedirect(reverse('admin:moderatedelement_my_view'))
+                
+        return TemplateResponse(request, "admin/spam_user.html", context)
+
+    # custom view to display organizatiob detail when clicking on an organization in the spam monitoring page
+    def custom_org_detail(self, request, orga):
+        actions  = self.get_actions(request)
+        moderated = False
+        monitored = False
+        mod_reason = None
+        mon_reason = None
+
+        actions_org = ["demoderate organization", "delete organization"]
+
+        org = Organization.objects.get(name=orga)
+
+        if org.moderated:
+            moderated = True
+            if org.moderation.last() == None:
+                mod_reason = "not specified"
+            else:
+                mod_reason = org.moderation.last().reason.msg
+
+        """
+        if user.monitored:
+            monitored = True
+            if user.monitoring.last() == None:
+                mon_reason = "not specified"
+            else:
+                mon_reason = user.monitoring.last().reason.msg
+        """
+        members = org.members.all()
+
+        for member in members:
+            member.id = member.user_id
+        
+        petition_queryset = org.petition_set.all()
+        n = 20
+
+        for petition in petition_queryset:
+            petition.title = petition.title
+
+            soup = BeautifulSoup(petition.text, "html.parser")
+            text_msg = soup.get_text(separator = " ")
+            clean_text_msg = ' '.join(text_msg.split())
+            cut_text_list = clean_text_msg.split()[:n]
+            petition.cut_text_str = " ".join(cut_text_list)
+
+        context = dict(
+            self.admin_site.each_context(request),
+            name = org.name,
+            members = members,
+            petitions = petition_queryset,
+            moderated = moderated,
+            monitored = monitored,
+            mod_reason = mod_reason,
+            mon_reason = mon_reason,
+            actions_org = actions_org,
+        )
+
+        if request.method == "POST":
+            action_name = request.POST.get('action')
+
+            if action_name == "demoderate organization":
+                action_name = "moderate_element"
+
+            elif action_name == "delete organization":
+                action_name = "delete_element"   
+
+            if action_name in actions:
+                func, _, _ = actions[action_name]
+                response = func(self, request, queryset=Organization.objects.filter(pk=org.pk))
+            if response:
+                return response 
+            return HttpResponseRedirect(reverse('admin:moderatedelement_my_view'))
+        
+        return TemplateResponse(request, "admin/spam_org.html", context)
