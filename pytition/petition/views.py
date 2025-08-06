@@ -670,6 +670,7 @@ def edit_template(request, template_id):
             submitted_ctx['content_form_submitted'] = True
             if content_form.is_valid():
                 template.target = content_form.cleaned_data['target']
+                template.paper_signatures = content_form.cleaned_data['paper_signatures']
                 template.name = content_form.cleaned_data['name']
                 template.text = content_form.cleaned_data['text']
                 template.side_text = content_form.cleaned_data['side_text']
@@ -1418,6 +1419,7 @@ def edit_petition(request, petition_id):
                 petition.show_publication_date = content_form.cleaned_data['show_publication_date']
                 petition.title = content_form.cleaned_data['title']
                 petition.target = content_form.cleaned_data['target']
+                petition.paper_signatures_enabled = content_form.cleaned_data['paper_signatures_enabled']
                 petition.paper_signatures = content_form.cleaned_data['paper_signatures']
                 petition.text = content_form.cleaned_data['text']
                 petition.side_text = content_form.cleaned_data['side_text']
@@ -1683,70 +1685,82 @@ def show_signatures_graph(request, petition_id):
 
     signatures = petition.signature_set.all()
 
-    # initialize a 2D array with an index, the interval (number of days since the creation) and the signature
-    columns = 3
-    rows = petition.get_signature_number()
-    data_graph = [[0 for _ in range(columns)] for _ in range(rows)]
-
     # order the signatures by date of creation
     signatures = signatures.filter(
     petition=petition).order_by('date')
+
+    # initialize a 2D array with an index, the interval (number of days since the creation) and the signature
+    columns = 3
+    rows = signatures.count()
+    data_graph = [[0 for _ in range(columns)] for _ in range(rows)]
     
-    for i in range(0, rows):
-        data_graph[i][0] = i
-        data_graph[i][1] = signatures[i].date.date()
-        data_graph[i][2] = signatures[i]
-
-    # save clean data in a dict: date, number of signatures
-    data_graph_clean = {}
-
-    if rows != 0:
+    if signatures:
         for i in range(0, rows):
-            if data_graph[i][1] in data_graph_clean:
-                data_graph_clean[data_graph[i][1]] += 1
-            else:
-                data_graph_clean[data_graph[i][1]] = 1
+            data_graph[i][0] = i
+            data_graph[i][1] = signatures[i].date.date()
+            data_graph[i][2] = signatures[i]
+
+        # save clean data in a dict: date, number of signatures
+        data_graph_clean = {}
+
+        if rows != 0:
+            for i in range(0, rows):
+                if data_graph[i][1] in data_graph_clean:
+                    data_graph_clean[data_graph[i][1]] += 1
+                else:
+                    data_graph_clean[data_graph[i][1]] = 1
+        
+        # turn the dict into arrays to plot the graph
+        xpoints = list(data_graph_clean.keys())
+        ypoints = list(data_graph_clean.values())
+
+        # get the total number of signatures for each day
+        for i in range(1, len(ypoints)):
+            ypoints[i] = ypoints[i-1] + ypoints[i]
+
+        # matplotlib graph of number of signatures in each day
+        graph, ax = plt.subplots()
+        if len(xpoints) == 1:
+            ax.plot(xpoints, ypoints, "o", color="purple")
+        elif len(xpoints) > 1:
+            ax.plot(xpoints, ypoints, color="purple")
+        else:
+            messages.error(request, _("This petition doesn't have any signatures"))
+            return redirect("show_signatures", petition_id)
+
+        # format the graph
+        ax.set_xticks(xpoints)
+        format = mdates.DateFormatter('%d\n%m')
+        ax.xaxis.set_major_formatter(format)
+        ax.set_xlabel('Day')
+        ax.set_ylabel('Number of signatures')
+        ax.set_title("Number of signatures per day")
+
+        # save the graph in a buffer
+        buf = io.BytesIO()
+        graph.savefig(buf, format='png', bbox_inches='tight')
+        buf.seek(0)
+
+        # encode the image in base64 to display in the html page
+        image_base64 = base64.b64encode(buf.read()).decode('utf-8')
+        buf.close()
+
+        ctx.update({'petition': petition, 'user': pytitionuser,
+                'base_template': base_template,
+                'signatures': signatures,
+                'image_base64': image_base64})
+
+        return render(request, "petition/signature_graph.html", ctx)
     
-    # turn the dict into arrays to plot the graph
-    xpoints = list(data_graph_clean.keys())
-    ypoints = list(data_graph_clean.values())
-
-    # get the total number of signatures for each day
-    for i in range(1, len(ypoints)):
-        ypoints[i] = ypoints[i-1] + ypoints[i]
-
-    # matplotlib graph of number of signatures in each day
-    graph, ax = plt.subplots()
-    if len(xpoints) == 1:
-        ax.plot(xpoints, ypoints, "o", color="purple")
-    elif len(xpoints) > 1:
-        ax.plot(xpoints, ypoints, color="purple")
     else:
-        messages.error(request, _("This petition doesn't have any signatures"))
-        return redirect("show_signatures", petition_id)
 
-    # format the graph
-    format = mdates.DateFormatter('%d\n%m')
-    ax.xaxis.set_major_formatter(format)
-    ax.set_xlabel('Day')
-    ax.set_ylabel('Number of signatures')
-    ax.set_title("Number of signatures per day")
+        ctx.update({'petition': petition, 'user': pytitionuser,
+                'base_template': base_template,
+                'signatures': signatures})
 
-    # save the graph in a buffer
-    buf = io.BytesIO()
-    graph.savefig(buf, format='png', bbox_inches='tight')
-    buf.seek(0)
+        messages.error(request, _("This petition doesn't have any numerical signatures."))
 
-    # encode the image in base64 to display in the html page
-    image_base64 = base64.b64encode(buf.read()).decode('utf-8')
-    buf.close()
-
-    ctx.update({'petition': petition, 'user': pytitionuser,
-            'base_template': base_template,
-            'signatures': signatures,
-            'image_base64': image_base64})
-
-    return render(request, "petition/signature_graph.html", ctx)
+        return render(request, "petition/signature_data.html", ctx)
 
 # /account_settings
 # Show settings for the user accounts
