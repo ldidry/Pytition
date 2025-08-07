@@ -26,6 +26,7 @@ from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.conf import settings
 from django.db.models import Q
+from django.contrib import messages
 
 from tinymce.widgets import TinyMCE
 
@@ -34,7 +35,7 @@ from bs4 import BeautifulSoup
 
 from .models import Signature, Petition, Organization, PytitionUser, PetitionTemplate, Permission, SlugModel, ModeratedElement, ModerationReason, Moderation
 from .views import send_confirmation_email
-from .helpers import send_moderation_mail, send_mail_to_moderation
+from .helpers import send_moderation_mail, send_mail_to_moderation, send_mail_to_moderation_info
 
 ### Akismet ###
 akismet = Akismet(settings.AKISMET_KEY, blog=settings.AKISMET_URL)
@@ -43,46 +44,64 @@ akismet = Akismet(settings.AKISMET_KEY, blog=settings.AKISMET_URL)
 ### Admin actions ###
 
 
-# Submit a petition as HAM with Akismet
+# Submit a petition as HAM with Akismet if it is not down
 def submit_ham(modeladmin, request, queryset):
     for petition in queryset:
-        soup = BeautifulSoup(petition.text, "html.parser")
-        text_msg = soup.get_text(separator = " ")
-        clean_text_msg = ' '.join(text_msg.split())
+        if petition.ipaddr and petition.user_agent:
+            try:
+                soup = BeautifulSoup(petition.text, "html.parser")
+                text_msg = soup.get_text(separator = " ")
+                clean_text_msg = ' '.join(text_msg.split())
 
-        akismet.submit_ham(petition.user.ipaddr, petition.user.user_agent, 
-                            comment_type = "blog-post",
-                            comment_author = petition.user.username,
-                            comment_author_email = petition.user.user.email,
-                            comment_content = petition.title + " " + clean_text_msg,
-                            is_test = 1) #is_test to change in production
+                akismet.submit_ham(petition.ipaddr, petition.user_agent, 
+                                    comment_type = "blog-post",
+                                    comment_author = petition.user.username,
+                                    comment_author_email = petition.user.user.email,
+                                    comment_content = petition.title + " " + clean_text_msg,
+                                    is_test = 1) #is_test to change in production
 
-        if petition.moderated:
-            petition.moderate(False)
-        elif petition.monitored:
-            petition.monitor(False)
+                if petition.moderated:
+                    petition.moderate(False)
+                elif petition.monitored:
+                    petition.monitor(False)
 
-# Submit a petition as SPAM with Akismet
+            except Exception as e:
+                is_spam = 0
+                send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
+        else:
+            messages.error(request, "This petition doesn't have a stored ip address or user agent")
+
+
+# Submit a petition as SPAM with Akismet if is not down
 # moderate the petitions and send emails to admin and user
 def submit_spam(modeladmin, request, queryset):
     for petition in queryset:
-        soup = BeautifulSoup(petition.text, "html.parser")
-        text_msg = soup.get_text(separator = " ")
-        clean_text_msg = ' '.join(text_msg.split())
-        
-        akismet.submit_spam(petition.user.ipaddr, petition.user.user_agent, 
-                            comment_type = "blog-post",
-                            comment_author = petition.user.username,
-                            comment_author_email = petition.user.user.email,
-                            comment_content = petition.title + " " + clean_text_msg,
-                            is_test = 1) #is_test to change in production
+        if petition.ipaddr and petition.user_agent:
+            try:
+                soup = BeautifulSoup(petition.text, "html.parser")
+                text_msg = soup.get_text(separator = " ")
+                clean_text_msg = ' '.join(text_msg.split())
+                
+                akismet.submit_spam(petition.ipaddr, petition.user_agent, 
+                                    comment_type = "blog-post",
+                                    comment_author = petition.user.username,
+                                    comment_author_email = petition.user.user.email,
+                                    comment_content = petition.title + " " + clean_text_msg,
+                                    is_test = 1) #is_test to change in production
 
-        petition.moderate(True)
-        moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
-        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-        send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+                petition.moderate(True)
+                moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
+                moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+
+            except Exception as e:
+                is_spam = 0
+                send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
+
+        else:
+            messages.error(request, "This petition doesn't have a stored ip address or user agent")
+
     
-
 # Confirm the signatures of selected petitions
 def confirm(modeladmin, request, queryset):
     try:
@@ -1064,8 +1083,9 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         """
         org = pytitionuser.organization_set.all
         
+        # display the first n words of the user's petitions in the html table
         petition_queryset = pytitionuser.petition_set.all()
-        n = 20
+        n = 50
 
         for petition in petition_queryset:
             petition.title = petition.title
@@ -1082,8 +1102,6 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             username = pytitionuser.user.username,
             name = pytitionuser.user.get_full_name(),
             email = pytitionuser.user.email,
-            ipaddr = pytitionuser.ipaddr,
-            user_agent = pytitionuser.user_agent,
             orga = org,
             petitions = petition_queryset,
             moderated = moderated,
@@ -1142,8 +1160,9 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         for member in members:
             member.id = member.user_id
         
+        # display the first n words of the organization's petitions in the html table
         petition_queryset = org.petition_set.all()
-        n = 20
+        n = 50
 
         for petition in petition_queryset:
             petition.title = petition.title

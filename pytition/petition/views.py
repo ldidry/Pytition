@@ -52,7 +52,7 @@ from .forms import StyleForm, PetitionCreationStep1, PetitionCreationStep2, Peti
 from .forms import DeleteAccountForm, OrgCreationForm
 from .helpers import get_client_ip, get_session_user, petition_from_id
 from .helpers import check_petition_is_accessible
-from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welcome_mail, send_moderation_mail, send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail
+from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welcome_mail, send_moderation_mail, send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail, send_mail_to_moderation_info
 from .helpers import get_update_form, petition_detail_meta
 from .helpers import sanitize_html
 from .helpers import remove_user_moderated
@@ -1093,18 +1093,19 @@ class PetitionCreationWizard(SessionWizardView):
         text_msg = soup.get_text(separator = " ")
         clean_text_msg = ' '.join(text_msg.split())
 
-        # store useful data for akismet in the pytitionuser model to use them in admin
-        pytitionuser.ipaddr = ipaddr 
-        pytitionuser.user_agent = self.request.META['HTTP_USER_AGENT']
+        # Use akismet.check to see if spam. Returns 0: not spam, 1: possible spam, 2: definite spam. If Akismet doesn't work return 0 and send mail to moderation
+        try:
+            is_spam = akismet.check(ipaddr, self.request.META['HTTP_USER_AGENT'],
+                                    comment_type = "blog-post",
+                                    comment_author = pytitionuser.username,
+                                    comment_author_email = pytitionuser.user.email,
+                                    comment_content = str(title) + " " + clean_text_msg, 
+                                    is_test = 1) # is_test to change in production
+        except Exception as e:
+            is_spam = 0
+            send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
 
-        # Use akismet.check to see if spam. Returns 0: not spam, 1: possible spam, 2: definite spam
-        is_spam = akismet.check(ipaddr, self.request.META['HTTP_USER_AGENT'],
-                                comment_type = "blog-post",
-                                comment_author = pytitionuser.username,
-                                comment_author_email = pytitionuser.user.email,
-                                comment_content = str(title) + " " + clean_text_msg, 
-                                is_test = 1) # is_test to change in production
-
+        # Check if the petition includes words we have forbidden in base.py
         content = str(title) + " " + clean_text_msg
         content_list = content.split()
         forbidden_words = any(word in content_list for word in settings.FORBIDDEN_WORDS)
@@ -1129,6 +1130,10 @@ class PetitionCreationWizard(SessionWizardView):
                     #FIXME I think new here is better than create
                     petition = Petition.objects.create(title=title, text=message, org=org)
                     petition.check_signatures_at_creation = check_signatures_at_creation
+
+                    # store useful data for akismet in the petition model to use them in admin
+                    petition.ipaddr = ipaddr 
+                    petition.user_agent = self.request.META['HTTP_USER_AGENT']
 
                     petitions = org.petition_set.all()
                     petitions = petitions.filter(Q(moderated=True) | Q(monitored=True))
@@ -1231,6 +1236,11 @@ class PetitionCreationWizard(SessionWizardView):
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser)
             petition.check_signatures_at_creation = check_signatures_at_creation
+
+             # store useful data for akismet in the petition model to use them in admin
+            petition.ipaddr = ipaddr 
+            petition.user_agent = self.request.META['HTTP_USER_AGENT']
+
             petitions = pytitionuser.petition_set.all()
             petitions = petitions.filter(Q(moderated=True) | Q(monitored=True))
             nb_monitored_petitions = petitions.count()
@@ -1427,6 +1437,53 @@ def edit_petition(request, petition_id):
                 petition.footer_links = content_form.cleaned_data['footer_links']
                 petition.sign_form_footer = content_form.cleaned_data['sign_form_footer']
                 petition.save()
+                
+                # Get the values needed for Akismet to check if the petition is spam
+                ipaddr = get_client_ip(request)
+                soup = BeautifulSoup(petition.text, "html.parser")
+                text_msg = soup.get_text(separator = " ")
+                clean_text_msg = ' '.join(text_msg.split())
+
+                # Use akismet.check to see if spam. Returns 0: not spam, 1: possible spam, 2: definite spam. If Akismet doesn't work return 0 and send mail to moderation
+                try:
+                    is_spam = akismet.check(ipaddr, request.META['HTTP_USER_AGENT'],
+                                            comment_type = "blog-post",
+                                            comment_author = pytitionuser.username,
+                                            comment_author_email = pytitionuser.user.email,
+                                            comment_content = str(petition.title) + " " + clean_text_msg, 
+                                            is_test = 1) # is_test to change in production
+                except Exception as e:
+                    is_spam = 0
+                    send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
+
+                # Check if the petition includes words we have forbidden in base.py
+                content = str(petition.title) + " " + clean_text_msg
+                content_list = content.split()
+                forbidden_words = any(word in content_list for word in settings.FORBIDDEN_WORDS)
+
+                if is_spam == 2:
+                    petition.moderate()
+                    petition.monitor(False)
+                    moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
+                    moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+                    send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
+                    send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
+                    
+                elif is_spam == 1:
+                    petition.monitor()
+                    monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
+                    monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+                    send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+                    send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+
+                if forbidden_words:
+                    if not petition.moderated:
+                        petition.monitor()
+                        monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
+                        monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+                        send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+                        send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+
         else:
             content_form = ContentFormPetition({f: getattr(petition, f) for f in ContentFormPetition.base_fields})
 

@@ -165,6 +165,17 @@ def send_mail_to_moderation_monitor(moderation_email, username, reason, owner_ty
         msg.attach_alternative(html_message, "text/html")
         msg.send(fail_silently=False)        
 
+# Send mail to moderation with information eg Akismet is down
+def send_mail_to_moderation_info(moderation_email, info):
+    html_message = render_to_string("petition/email_to_moderation_info.html", {'info': info})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Information"),
+                                     message, to=[moderation_email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)
+
 
 # Generate a meta url for the HTML meta property
 def petition_detail_meta(request, petition_id):
