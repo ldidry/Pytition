@@ -308,8 +308,15 @@ def create_signature(request, petition_id):
         else:
             # The owner chose to check the number of signatures at each signature. If the petition is moderated, redirect to index
             if petition.check_signatures_at_creation:
+                if petition.cron_to_schedule:
+                    petition.cron_to_schedule = False
+                    petition.save()
                 if check_signature_number(petition) or check_signature_variation(petition, "yesterday") or check_signature_variation(petition, "last week") or check_unconfirmed_signatures(petition) or check_creation_signatures(petition):
                     return redirect("index")
+
+            else:
+                petition.cron_to_schedule = True
+                petition.save()
 
             signature = form.save()
             signature.ipaddress = ipaddr
