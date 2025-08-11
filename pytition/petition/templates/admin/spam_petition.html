@@ -42,4 +42,11 @@
         </select>
         <input type="submit" value="Send" style="margin-left:5">
 
+        <form action="{% url 'get_csv_confirmed_signature' petition.id %}">
+            <input type="submit" value="Generate confirmed signatures CSV file">
+        </form>
+        <form action="{% url 'get_csv_signature' petition.id %}">
+            <input type="submit" value="Generate ALL-signatures CSV file">
+        </form>
+
     {%endblock%}
