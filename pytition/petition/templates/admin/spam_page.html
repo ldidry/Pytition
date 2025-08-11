@@ -219,8 +219,6 @@
 </p>
 <p></p>
 
-<form method="post">
-    {% csrf_token %}
     <table>
         <h2>Moderated users</h2>
 
@@ -230,13 +228,8 @@
 
         <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="Search for users..">
 
-        <select name="action" style="margin-left: 50;">
-            {% for action_name in actions_user %}
-                <option value="{{ action_name }}">{{ action_name }}</option>
-            {% endfor %}
-        </select>
-        <input type="submit" value="Send" style="margin-left:5">
-
+    <form method="post">
+        {% csrf_token %}
         <select name="limit_users" style="margin-left: 50;">
             <option value="{{ 50 }}">display 50</option>
             <option value="{{ 200 }}">display 200</option>
@@ -244,46 +237,54 @@
             <option value="None">display all</option>
         </select>
         <input type="submit" value="Submit" style="margin-left:5;">
+    </form>
 
-        <p><strong>Available actions:</strong><br>
-           -<strong>Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. <br>
-           -<strong>Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. 
-        </p>
-    </table>
 
-    <table class="adminlist" id="userTable" style="display: block; max-height: 500px; overflow: auto;">  
-        <thead>
-            <tr>
-                <th>Selection</th>
-                <th>Username</th>
-                <th onclick="sortTable('userTable', 2)">Total number of petitions</th>
-                <th onclick="sortTable('userTable', 3)">Day number of petitions</th>
-                <th onclick="sortTable('userTable', 4)">Number of moderated or monitored petitions</th>
-                <th>Moderation reason</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for user in mod_users %}
+    <form method="post">
+        {% csrf_token %}
+        <select name="action" style="margin-left: 50;">
+                {% for action_name in actions_user %}
+                    <option value="{{ action_name }}">{{ action_name }}</option>
+                {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5">
+
+            <p><strong>Available actions:</strong><br>
+            -<strong>Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. <br>
+            -<strong>Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. 
+            </p>
+        </table>
+
+        <table class="adminlist" id="userTable" style="display: block; max-height: 500px; overflow: auto;">  
+            <thead>
                 <tr>
-                    <td><input type="checkbox" name="selected_user" value= "{{user.pk}}"></td>
-                    <td><a href="{% url 'admin:custom_user_detail' user.id %}">{{user}}</a></td>
-                    <td>{{user.num_petitions}}</td>
-                    <td>{{user.day_num_petitions}}</td>
-                    <td>{{user.num_monitored_petitions}}</td>
-                    <td>{{user.mod_reason}}</td>
+                    <th>Selection</th>
+                    <th>Username</th>
+                    <th onclick="sortTable('userTable', 2)">Total number of petitions</th>
+                    <th onclick="sortTable('userTable', 3)">Day number of petitions</th>
+                    <th onclick="sortTable('userTable', 4)">Number of moderated or monitored petitions</th>
+                    <th>Moderation reason</th>
                 </tr>
-                    {% empty %}
-                <tr>
-                    <td colspan="4">No moderated users.</td>
-                </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for user in mod_users %}
+                    <tr>
+                        <td><input type="checkbox" name="selected_user" value= "{{user.pk}}"></td>
+                        <td><a href="{% url 'admin:custom_user_detail' user.id %}">{{user}}</a></td>
+                        <td>{{user.num_petitions}}</td>
+                        <td>{{user.day_num_petitions}}</td>
+                        <td>{{user.num_monitored_petitions}}</td>
+                        <td>{{user.mod_reason}}</td>
+                    </tr>
+                        {% empty %}
+                    <tr>
+                        <td colspan="4">No moderated users.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
 
-</form>
-
-<form method="post">
-    {% csrf_token %}
     <table>
         <h2> Petitions to monitor</h2>
 
@@ -293,13 +294,8 @@
 
         <input type="text" id="searchMonPetition" onkeyup="searchBar('mon_petition')" placeholder="Search for monitored petitions..">
 
-        <select name="action" style="margin-left: 50;">
-            {% for action_name in actions_mon_petition %}
-                <option value="{{ action_name }}">{{ action_name }}</option>
-            {% endfor %}
-        </select>
-        <input type="submit" value="Send" style="margin-left:5">
-
+    <form method="post">
+        {% csrf_token %}
         <select name="limit_mon" style="margin-left: 50;">
             <option value="{{ 50 }}">display 50</option>
             <option value="{{ 200 }}">display 200</option>
@@ -307,6 +303,16 @@
             <option value="None">display all</option>
         </select>
         <input type="submit" value="Submit" style="margin-left:5;">
+    </form>
+
+    <form method="post">
+        {% csrf_token %}
+        <select name="action" style="margin-left: 50;">
+            {% for action_name in actions_mon_petition %}
+                <option value="{{ action_name }}">{{ action_name }}</option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Send" style="margin-left:5">
 
         <p><strong>Available actions:</strong> <br>
            -<strong>Moderate petition</strong>: moderate selected petitions. They will not appear on this table anymore but on the Moderated Petitions table. <br>
@@ -358,8 +364,6 @@
     </table>    
 </form>
 
-<form method="post">
-    {% csrf_token %}
     <table>
         <h2>Moderated organizations</h2>
 
@@ -369,63 +373,66 @@
 
         <input type="text" id="searchOrg" onkeyup="searchBar('org')" placeholder="Search for organizations..">
 
-        <select name="action" style="margin-left: 50;">
-            {% for action_name in actions_org %}
-                <option value="{{ action_name }}">{{ action_name }}</option>
-            {% endfor %}
-        </select>
-        <input type="submit" value="Send" style="margin-left:5">
+        <form method="post">
+            {% csrf_token %}
+                <select name="limit_orgas" style="margin-left: 50;">
+                    <option value="{{ 50 }}">display 50</option>
+                    <option value="{{ 200 }}">display 200</option>
+                    <option value="{{ 500 }}">display 500</option>
+                    <option value="None">display all</option>
+                </select>
+                <input type="submit" value="Submit" style="margin-left:5;">
+        </form>
 
-        <select name="limit_orgas" style="margin-left: 50;">
-            <option value="{{ 50 }}">display 50</option>
-            <option value="{{ 200 }}">display 200</option>
-            <option value="{{ 500 }}">display 500</option>
-            <option value="None">display all</option>
-        </select>
-        <input type="submit" value="Submit" style="margin-left:5;">
+        <form method="post">
+            {% csrf_token %}
+            <select name="action" style="margin-left: 50;">
+                {% for action_name in actions_org %}
+                    <option value="{{ action_name }}">{{ action_name }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Send" style="margin-left:5">
 
-        <p><strong>Available actions:</strong><br>
-           -<strong>Demoderate organization</strong>: demoderate selected organizations. They will not appear on this table anymore. <br>
-           -<strong>Delete organization</strong>: delete selected organizations. 
-        </p>
-    </table>
+            <p><strong>Available actions:</strong><br>
+            -<strong>Demoderate organization</strong>: demoderate selected organizations. They will not appear on this table anymore. <br>
+            -<strong>Delete organization</strong>: delete selected organizations. 
+            </p>
+        </table>
 
-    <table class="adminlist" id="orgTable" style="display: block; max-height: 500px; overflow: auto;">  
-        <thead>
-            <tr>
-                <th>Selection</th>
-                <th>Name</th>
-                <th onclick="sortTable('orgTable', 2)">Total number of petitions</th>
-                <th onclick="sortTable('orgTable', 3)">Day number of petitions</th>
-                <th onclick="sortTable('orgTable', 4)">Total number of members</th>
-                <th onclick="sortTable('orgTable', 5)">Number of moderated members</th>
-                <th onclick="sortTable('orgTable', 6)">Number of moderated or monitored petitions</th>
-                <th>Moderation reason</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for orga in mod_organizations %}
-            <tr>
-                <td><input type="checkbox" name="selected_orga" value= "{{orga.pk}}"></td>
-                <td><a href="{% url 'admin:custom_org_detail' orga.name %}">{{orga}}</a></td>
-                <td>{{orga.num_petitions}}</td>
-                <td>{{orga.day_num_petitions}}</td>
-                <td>{{orga.user_num}}</td>
-                <td>{{orga.num_mod_members}}</td>
-                <td>{{orga.num_monitored_petitions}}</td>
-                <td>{{orga.mod_reason}}</td>
-            </tr>
-                {% empty %}
-            <tr>
-                <td colspan="4">No moderated organizations.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</form>
+        <table class="adminlist" id="orgTable" style="display: block; max-height: 500px; overflow: auto;">  
+            <thead>
+                <tr>
+                    <th>Selection</th>
+                    <th>Name</th>
+                    <th onclick="sortTable('orgTable', 2)">Total number of petitions</th>
+                    <th onclick="sortTable('orgTable', 3)">Day number of petitions</th>
+                    <th onclick="sortTable('orgTable', 4)">Total number of members</th>
+                    <th onclick="sortTable('orgTable', 5)">Number of moderated members</th>
+                    <th onclick="sortTable('orgTable', 6)">Number of moderated or monitored petitions</th>
+                    <th>Moderation reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orga in mod_organizations %}
+                <tr>
+                    <td><input type="checkbox" name="selected_orga" value= "{{orga.pk}}"></td>
+                    <td><a href="{% url 'admin:custom_org_detail' orga.name %}">{{orga}}</a></td>
+                    <td>{{orga.num_petitions}}</td>
+                    <td>{{orga.day_num_petitions}}</td>
+                    <td>{{orga.user_num}}</td>
+                    <td>{{orga.num_mod_members}}</td>
+                    <td>{{orga.num_monitored_petitions}}</td>
+                    <td>{{orga.mod_reason}}</td>
+                </tr>
+                    {% empty %}
+                <tr>
+                    <td colspan="4">No moderated organizations.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </form>
 
-<form method="post">
-    {% csrf_token %}
     <table>
         <h2>Moderated petitions</h2>
 
@@ -435,64 +442,70 @@
 
         <input type="text" id="searchModPetition" onkeyup="searchBar('mod_petition')" placeholder="Search for moderated petitions..">
 
-        <select name="action" style="margin-left: 50;">
-            {% for action_name in actions_mod_petitions %}
-                <option value="{{ action_name }}">{{ action_name }}</option>
-            {% endfor %}
-        </select>
-        <input type="submit" value="Send" style="margin-left:5;">
+        <form method="post">
+            {% csrf_token %}
+            <select name="limit_mod" style="margin-left: 50;">
+                <option value="{{ 50 }}">display 50</option>
+                <option value="{{ 200 }}">display 200</option>
+                <option value="{{ 500 }}">display 500</option>
+                <option value="None">display all</option>
+            </select>
+            <input type="submit" value="Submit" style="margin-left:5;">
+        </form>
 
-        <select name="limit_mod" style="margin-left: 50;">
-            <option value="{{ 50 }}">display 50</option>
-            <option value="{{ 200 }}">display 200</option>
-            <option value="{{ 500 }}">display 500</option>
-            <option value="None">display all</option>
-        </select>
-        <input type="submit" value="Submit" style="margin-left:5;">
+        <form method="post">
+            {% csrf_token %}
+            <select name="action" style="margin-left: 50;">
+                {% for action_name in actions_mod_petitions %}
+                    <option value="{{ action_name }}">{{ action_name }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Send" style="margin-left:5;">
 
-        <p><strong>Available actions:</strong><br>
-           -<strong>Demoderate petition</strong>: demoderate selected petitions. They will not appear on this table anymore. <br>
-           -<strong>Delete petition</strong>: delete selected petitions. <br>
-           -<strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically. <br>
-           -<strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demoderated. <br>
-           -<strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. <br>
-        </p>
-    </table>
 
-    <table class="adminlist" id="modPetitionTable" style="display: block; max-height: 500px; overflow: auto;">  
-        <thead>
-            <tr>
-                <th>Selection</th>
-                <th>Name</th>
-                <th onclick="sortTable('modPetitionTable', 2)">Total number of signatures</th>
-                <th onclick="sortTable('modPetitionTable', 3)">Number of signatures today</th>
-                <th onclick="sortTable('modPetitionTable', 4)">Number of signatures yesterday</th>
-                <th onclick="sortTable('modPetitionTable', 5)">Number of unconfirmed signatures in the last 6h</th>
-                <th>Number of signatures checked at creation ? (if False, periodically)</th>
-                <th>Is published</th>
-                <th>Moderation reason</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for petition in mod_petitions %}
-            <tr>
-                <td><input type="checkbox" name="selected_petition" value= "{{petition.pk}}"></td>
-                <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type%}">{{petition}}</a></td>
-                <td>{{petition.signature_num}}</td>
-                <td>{{petition.day_num_signatures}}</td>
-                <td>{{petition.yesterday_num_signatures}}</td>
-                <td>{{petition.unconfirmed_num}}</td>
-                <td>{{petition.check_at_creation}}</td>
-                <td>{{petition.status}}</td>
-                <td>{{petition.mod_reason}}</td>
-            </tr>
-                {% empty %}
-            <tr>
-                <td colspan="4">No moderated petitions.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-</form>
+            <p><strong>Available actions:</strong><br>
+            -<strong>Demoderate petition</strong>: demoderate selected petitions. They will not appear on this table anymore. <br>
+            -<strong>Delete petition</strong>: delete selected petitions. <br>
+            -<strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically. <br>
+            -<strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demoderated. <br>
+            -<strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. <br>
+            </p>
+        </table>
+
+        <table class="adminlist" id="modPetitionTable" style="display: block; max-height: 500px; overflow: auto;">  
+            <thead>
+                <tr>
+                    <th>Selection</th>
+                    <th>Name</th>
+                    <th onclick="sortTable('modPetitionTable', 2)">Total number of signatures</th>
+                    <th onclick="sortTable('modPetitionTable', 3)">Number of signatures today</th>
+                    <th onclick="sortTable('modPetitionTable', 4)">Number of signatures yesterday</th>
+                    <th onclick="sortTable('modPetitionTable', 5)">Number of unconfirmed signatures in the last 6h</th>
+                    <th>Number of signatures checked at creation ? (if False, periodically)</th>
+                    <th>Is published</th>
+                    <th>Moderation reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for petition in mod_petitions %}
+                <tr>
+                    <td><input type="checkbox" name="selected_petition" value= "{{petition.pk}}"></td>
+                    <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type%}">{{petition}}</a></td>
+                    <td>{{petition.signature_num}}</td>
+                    <td>{{petition.day_num_signatures}}</td>
+                    <td>{{petition.yesterday_num_signatures}}</td>
+                    <td>{{petition.unconfirmed_num}}</td>
+                    <td>{{petition.check_at_creation}}</td>
+                    <td>{{petition.status}}</td>
+                    <td>{{petition.mod_reason}}</td>
+                </tr>
+                    {% empty %}
+                <tr>
+                    <td colspan="4">No moderated petitions.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </form>
 
 {% endblock %}

@@ -1,0 +1,103 @@
+
+    {% extends "admin/base_site.html" %}
+    {% block content %}
+        <h1>Are you sure you want to delete these elements ?</h1>
+
+
+        {%if type == 'selected_user'%}
+            <table class="adminlist" id="userTable">  
+                <thead>
+                    <tr>
+                        <th>Users that will be deleted</th>
+                        <th>Moderated or monitored</th>
+                        <th>Reason</th>
+                        <th>Petitions that will be deleted</th>
+                        <th>Organizations that will be deleted</th>
+                        <th>Organizations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for element in elements%}
+                        <tr>
+                            <td>{{element}}</td>
+                            <td>{{element.mod}}</td>
+                            <td>{{element.reason}}</td>
+                            <td>{{element.petitions}}</td>
+                            <td>{{element.delete_orgas}}</td>
+                            <td>{{element.orgas}}</td>
+                        </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        {%elif type == 'selected_orga'%}
+            <table class="adminlist" id="userTable">  
+                <thead>
+                    <tr>
+                        <th>Organizations that will be deleted</th>
+                        <th>Moderated or monitored</th>
+                        <th>Reason</th>
+                        <th>Petitions that will be deleted</th>
+                        <th>Members</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for element in elements%}
+                        <tr>
+                            <td>{{element}}</td>
+                            <td>{{element.mod}}</td>
+                            <td>{{element.reason}}</td>
+                            <td>{{element.petitions}}</td>
+                            <td>{{element.members_str}}</td>
+                        </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+            {%elif type == 'selected_petition' or type == 'selected_mon_petition'%}
+            <table class="adminlist" id="userTable">  
+                <thead>
+                    <tr>
+                        <th>Petitions that will be deleted</th>
+                        <th>Moderated or monitored</th>
+                        <th>Reason</th>
+                        <th>Owner type</th>
+                        <th>Owner</th>
+                        <th>Total number of signatures</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for element in elements%}
+                        <tr>
+                            <td>{{element}}</td>
+                            <td>{{element.mod}}</td>
+                            <td>{{element.reason}}</td>
+                            <td>{{element.owner_type}}</td>
+                            <td>{{element.owner}}</td>
+                            <td>{{element.signature_num}}</td>
+                        </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        {%endif%}
+        
+        <p></p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input type="hidden" name ="action" value="{{delete_action}}">
+            
+            {% for element in elements%}
+                <input type="hidden" name ="{{type}}" value="{{element.id}}">
+            {%endfor%}
+
+            <button class="button" type="submit" name="confirm" value="yes">
+                Delete selected elements
+            </button>
+
+            <button class="button" type="submit" name="confirm" value="no">
+                Cancel
+            </button>
+        </form>
+            
+
+    {%endblock%}

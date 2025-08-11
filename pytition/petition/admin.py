@@ -183,12 +183,76 @@ def unpublish_petition(modeladmin, request, queryset):
         petition.unpublish()
 
 # Delete selected elements
+# Redirects to a custom confirmation page with information about the elements to delete
 def delete_element(modeladmin, request, queryset):
-    for element in queryset:
-        if isinstance(element, PytitionUser):
-            element.drop()
-        else:
-            element.delete()
+
+    if request.method == "POST":
+        delete_action = request.POST.get('action')
+        for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition']:
+            if key in request.POST:
+                element_type = key
+
+            for element in queryset:
+                if element.moderated:
+                    element.mod = "moderated"
+                    if element.moderation.last() == None:
+                        element.reason = "not specified"
+                    else:
+                        element.reason = element.moderation.last().reason.msg
+                elif element.monitored:
+                    element.mod = "monitored"
+                    if element.monitoring.last() == None:
+                        element.reason = "not specified"
+                    else:
+                        element.reason = element.monitoring.last().reason.msg
+                
+                if isinstance(element, PytitionUser):
+                    element.petitions = str(list(element.petition_set.all())).replace("[", "").replace("]", "")
+                    element.orgas = str(list(element.organization_set.all())).replace("[", "").replace("]", "").replace("<", "").replace(">", "")
+                    element.orgs = element.organization_set.all()
+                    element.delete_orgas = []
+                    for org in element.orgs:
+                        if org.members.count() == 1:
+                            element.delete_orgas.append(org)
+                    element.delete_orgas = str(list(element.delete_orgas)).replace("[", "").replace("]", "").replace("<", "").replace(">", "")
+
+                elif isinstance(element, Organization):
+                    element.members_str = str(list(element.members.all())).replace("[", "").replace("]", "")
+                    element.petitions = str(list(element.petition_set.all())).replace("[", "").replace("]", "")
+
+                elif isinstance(element, Petition):
+                    if element.user:
+                        element.delete_owner_type= "User"
+                        element.delete_owner = element.user.username
+                        element.delete_owner_id = element.user.user_id
+                    else:
+                        element.delete_owner_type = "Organization"
+                        element.delete_owner = element.org.name
+                        element.delete_owner_id = None
+
+                    element.signature_num = element.get_signature_number()
+
+        if request.POST.get('confirm') == 'yes':
+            for element in queryset:
+                if isinstance(element, PytitionUser):
+                    element.drop()
+                else:
+                    element.delete()
+
+            return HttpResponseRedirect(reverse('admin:moderatedelement_my_view'))
+
+        elif request.POST.get('confirm') == 'no':
+            return HttpResponseRedirect(reverse('admin:moderatedelement_my_view'))
+
+    return TemplateResponse(
+        request,
+        "admin/delete.html", 
+        {
+            "elements": queryset,
+            "type": element_type,
+            "delete_action" : delete_action,
+        }
+    )
 
 # Switch petitions check_signatures_at_creation between True and False. If False, the number of signatures is checked periodically.
 def check_periodically(modeladmin, request, queryset):
@@ -872,10 +936,10 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         
         if request.method == "POST":
             # get the number of petitions (moderated or monitored) to display in the table from the frontend
-            limit_mod = request.POST.get('limit_mod')
-            limit_mon = request.POST.get('limit_mon')
-            limit_users = request.POST.get('limit_users')
-            limit_orgas = request.POST.get('limit_orgas')
+            limit_mod_value = request.POST.get('limit_mod')
+            limit_mon_value = request.POST.get('limit_mon')
+            limit_users_value = request.POST.get('limit_users')
+            limit_orgas_value = request.POST.get('limit_orgas')
             action_name = request.POST.get('action')
 
             ### Admin actions ###
@@ -916,51 +980,51 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                         return HttpResponseRedirect(request.path)
 
             # update the context with the limit of moderated petitions to be displayed 
-            if limit_mod:
+            if limit_mod_value:
                 # to display all moderated petitions
-                if limit_mod == "None":
-                    limit_mod = None
+                if limit_mod_value == "None":
+                    limit_mod_value = None
                 else:
-                    limit_mod = int(limit_mod)
+                    limit_mod_value = int(limit_mod_value)
                     
                 context.update(
-                        mod_petitions= self.get_moderated_petitions(request, limit_mod),
+                        mod_petitions= self.get_moderated_petitions(request, limit_mod_value),
                     )
 
             # update the context with the limit of monitored petitions to be displayed
-            if limit_mon:
+            if limit_mon_value:
                 # to display all monitored petitions
-                if limit_mon == "None":
-                    limit_mon = None
+                if limit_mon_value == "None":
+                    limit_mon_value = None
                 else:
-                    limit_mon = int(limit_mon)
+                    limit_mon_value = int(limit_mon_value)
                    
                 context.update(
-                        mon_petitions = self.get_monitored_petitions(request, limit_mon),
+                        mon_petitions = self.get_monitored_petitions(request, limit_mon_value),
                     )
 
             # update the context with the limit of moderated users to be displayed
-            if limit_users:
+            if limit_users_value:
                 # to display all monitored petitions
-                if limit_users == "None":
-                    limit_users = None
+                if limit_users_value == "None":
+                    limit_users_value = None
                 else:
-                    limit_users = int(limit_users)
+                    limit_users_value = int(limit_users_value)
                     
                 context.update(
-                        mod_users = self.get_moderated_users(request, limit_users),
+                        mod_users = self.get_moderated_users(request, limit_users_value),
                     )
 
             # update the context with the limit of moderated organizations to be displayed
-            if limit_orgas:
+            if limit_orgas_value:
                 # to display all monitored petitions
-                if limit_orgas == "None":
-                    limit_orgas = None
+                if limit_orgas_value == "None":
+                    limit_orgas_value = None
                 else:
-                    limit_orgas = int(limit_orgas)
+                    limit_orgas_value = int(limit_orgas_value)
                    
                 context.update(
-                        mod_organizations = self.get_moderated_organizations(request, limit_orgas),
+                        mod_organizations = self.get_moderated_organizations(request, limit_orgas_value),
                     )
                   
             # reload the page to display the tables with the chosen limit
@@ -1081,7 +1145,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             else:
                 mon_reason = user.monitoring.last().reason.msg
         """
-        org = pytitionuser.organization_set.all
+        org = pytitionuser.organization_set.all()
         
         # display the first n words of the user's petitions in the html table
         petition_queryset = pytitionuser.petition_set.all()
