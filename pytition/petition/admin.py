@@ -185,12 +185,13 @@ def unpublish_petition(modeladmin, request, queryset):
 # Delete selected elements
 # Redirects to a custom confirmation page with information about the elements to delete
 def delete_element(modeladmin, request, queryset):
-
+    detail = True
     if request.method == "POST":
         delete_action = request.POST.get('action')
         for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition']:
             if key in request.POST:
                 element_type = key
+                detail = False
 
             for element in queryset:
                 if element.moderated:
@@ -232,13 +233,23 @@ def delete_element(modeladmin, request, queryset):
 
                     element.signature_num = element.get_signature_number()
 
+        if detail == True:
+            for element in queryset:
+                if isinstance(element, PytitionUser):
+                    element_type = "selected_user"
+
+                elif isinstance(element, Organization):
+                    element_type = "selected_orga"
+
+                elif isinstance(element, Petition):
+                    element_type = "selected_petition"
+
         if request.POST.get('confirm') == 'yes':
             for element in queryset:
                 if isinstance(element, PytitionUser):
                     element.drop()
                 else:
                     element.delete()
-
             return HttpResponseRedirect(reverse('admin:moderatedelement_my_view'))
 
         elif request.POST.get('confirm') == 'no':
@@ -248,6 +259,7 @@ def delete_element(modeladmin, request, queryset):
         request,
         "admin/delete.html", 
         {
+            "detail": detail,
             "elements": queryset,
             "type": element_type,
             "delete_action" : delete_action,
@@ -273,7 +285,6 @@ check_periodically.short_description = gettext_lazy("Switch between bot testing 
 moderate_element.short_description = gettext_lazy("Moderate selected elements")
 submit_spam.short_description = gettext_lazy("Submit spam")
 submit_ham.short_description = gettext_lazy("Submit ham")
-
 
 ### ModelAdmin classes ###
 

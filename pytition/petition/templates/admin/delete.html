@@ -86,9 +86,11 @@
 
             <input type="hidden" name ="action" value="{{delete_action}}">
             
-            {% for element in elements%}
-                <input type="hidden" name ="{{type}}" value="{{element.id}}">
-            {%endfor%}
+            {%if detail == False%}
+                {% for element in elements%}
+                    <input type="hidden" name ="{{type}}" value="{{element.id}}">
+                {%endfor%}
+            {%endif%}
 
             <button class="button" type="submit" name="confirm" value="yes">
                 Delete selected elements
