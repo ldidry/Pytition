@@ -1110,7 +1110,7 @@ class PetitionCreationWizard(SessionWizardView):
                                     is_test = 1) # is_test to change in production
         except Exception as e:
             is_spam = 0
-            send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
+            send_mail_to_moderation_info(settings.MODERATION_EMAIL, f"Akismet is down: {e}")
 
         # Check if the petition includes words we have forbidden in base.py
         content = str(title) + " " + clean_text_msg
@@ -1461,7 +1461,7 @@ def edit_petition(request, petition_id):
                                             is_test = 1) # is_test to change in production
                 except Exception as e:
                     is_spam = 0
-                    send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
+                    send_mail_to_moderation_info(settings.MODERATION_EMAIL, f"Akismet is down: {e}")
 
                 # Check if the petition includes words we have forbidden in base.py
                 content = str(petition.title) + " " + clean_text_msg

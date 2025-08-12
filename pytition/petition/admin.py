@@ -370,14 +370,6 @@ class OrganizationAdmin(admin.ModelAdmin):
 
     #Number of moderated members and moderation of members (we might want to change the position of this function)
     def num_moderated_members(self, org):
-        for member in org.members.all():
-            # If a member is moderated, they lose all permissions in the organization
-            if member.moderated:
-                perm = Permission.objects.get(
-                organization=org,
-                user=member
-                )
-                perm.set_all(False)
         return org.num_mod_members
 
     petition_num.description = gettext_lazy('Number of petitions')

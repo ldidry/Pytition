@@ -2,6 +2,7 @@ from django.core.management.base import BaseCommand
 from petition.models import Petition
 from petition.check_signature_number import check_signature_number, check_signature_variation, check_unconfirmed_signatures, check_creation_signatures
 
+### Command to launch with cron to trigger anti-bot tests on signatures in petitions with cron_to_schedule = True ###
 class Command(BaseCommand):
     help = "launch cron script for bot signatures tests"
 
