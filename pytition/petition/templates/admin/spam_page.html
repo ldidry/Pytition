@@ -87,6 +87,15 @@
         localStorage.setItem(`table_order_${table_id}`, JSON.stringify(rowIds));
     }
 
+    function showVariables() {
+        var x = document.getElementById("mod_variables");
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+
 </script>
 
 {% extends "admin/base_site.html" %}
@@ -95,131 +104,199 @@
 <h1>Spam monitoring page</h1>
 
 <h2>Moderation variables</h2>
+<button class="button" onclick="showVariables()" >Show moderation variables</button>
 
-<p>These variables are used to test for bots and spam in petitions and their associated signatures.
-    You can find and modify their values in pytition/settings/base.py.
-</p>
-<p>The variables defined as VARIABLE_PRIORITY trigger monitoring with said priority. 
-    They are used in functions defined in <strong>pytition/petition/check_signature_number.py</strong>.
-    Four types of monitoring are defined: <br>
-    - <strong>critical</strong>: the petition is moderated, <strong>emails</strong> are sent to admin and owner. <br>
-    - <strong>strong</strong>: the petition is monitored with a strong priority, <strong>emails</strong> are sent to admin and user, display in admin and owner dashboard. <br>
-    - <strong>average</strong>: the petition is monitored with an average priority, display in admin and owner dashboard. <br>
-    - <strong>low</strong>: the petition is monitored with a low priority, display in admin.
-</p>
+<div id = "mod_variables">
+    <p>These variables are used to test for bots and spam in petitions and their associated signatures.
+        You can find and modify their values in pytition/settings/base.py.
+    </p>
+    <p>The variables defined as VARIABLE_PRIORITY trigger monitoring with said priority. 
+        They are used in functions defined in <strong>pytition/petition/check_signature_number.py</strong>.
+        Four types of monitoring are defined: <br>
+        - <strong>critical</strong>: the petition is moderated, <strong>emails</strong> are sent to admin and owner. <br>
+        - <strong>strong</strong>: the petition is monitored with a strong priority, <strong>emails</strong> are sent to admin and user, display in admin and owner dashboard. <br>
+        - <strong>average</strong>: the petition is monitored with an average priority, display in admin and owner dashboard. <br>
+        - <strong>low</strong>: the petition is monitored with a low priority, display in admin.
+    </p>
 
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>SIGNATURE_THROTTLE</th>
-            <th>SIGNATURE_THROTTLE_TIMING</th>
-            <th>MAX_DAY_PETITIONS</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>{{signature_throttle}}</td>
-            <td>{{signature_throttle_timing}}</td>
-            <td>{{max_day_petitions}}</td>
-        </tr>
-    </tbody>
-</table>
-<p></p>
-<p>These variables are used in the <strong>class PetitionCreationWizard(SessionWizardView)</strong> in <strong>pytition/petition/views.py</strong>.</p>
-<p>SIGNATURE_THROTTLE is the <strong>maximum number of signatures from the same IP address</strong> in a petition <strong>in an amout of time</strong> defined by SIGNATURE_THROTTLE_TIMING.</p>
-<p>MAX_DAY_PETITIONS is the <strong>maximum number of petitions</strong> that can be created by a user or an organization <strong>in one day</strong>.</p>
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>SIGNATURE_VARIATION_CRITICAL</th>
-            <th>SIGNATURE_VARIATION_STRONG</th>
-            <th>SIGNATURE_VARIATION_AVERAGE</th>
-            <th>SIGNATURE_VARIATION_LOW</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>{{signature_variation_critical}}</td>
-            <td>{{signature_variation_strong}}</td>
-            <td>{{signature_variation_average}}</td>
-            <td>{{signature_variation_low}}</td>
-        </tr>
-    </tbody>
-</table>
-<p></p>
-<p><strong>Signature variation</strong> from one day to the next or one week to today.
-    For example, here, if there is 10000 times more signatures today than a fixed period of time, we moderate the petition automatically.
-</p>
-<p></p>
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>SIGNATURE_NUMBER_CRITICAL</th>
-            <th>SIGNATURE_NUMBER_STRONG</th>
-            <th>SIGNATURE_NUMBER_AVERAGE</th>
-            <th>SIGNATURE_NUMBER_LOW</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>{{signature_number_critical}}</td>
-            <td>{{signature_number_strong}}</td>
-            <td>{{signature_number_average}}</td>
-            <td>{{signature_number_low}}</td>
-        </tr>
-    </tbody>
-</table>
-<p></p>
-<p><strong>Total signature numbers</strong> in a petition according to monitoring priorities. 
-    For example, here, if there are more than 100000 signatures in a petition, we monitor it with a strong priority.
-</p>
-<p></p>
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>UNCONFIRMED_NUMBER_CRITICAL</th>
-            <th>UNCONFIRMED_NUMBER_STRONG</th>
-            <th>UNCONFIRMED_NUMBER_AVERAGE</th>
-            <th>UNCONFIRMED_NUMBER_LOW</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>{{unconfirmed_signature_critical}}</td>
-            <td>{{unconfirmed_signature_strong}}</td>
-            <td>{{unconfirmed_signature_average}}</td>
-            <td>{{unconfirmed_signature_low}}</td>
-        </tr>
-    </tbody>
-</table>
-<p></p>
-<p><strong>Number of unconfirmed signatures</strong> in the last 6h according to monitoring priorities.
-    For example, here, if there are more than 200 unconfirmed signatures in 6h, we monitor the petition with an average priority.
-</p>
-<p></p>
-<table class="adminlist">  
-    <thead>
-        <tr>
-            <th>CREATION_NUMBER_CRITICAL</th>
-            <th>CREATION_NUMBER_STRONG</th>
-            <th>CREATION_NUMBER_AVERAGE</th>
-            <th>CREATION_NUMBER_LOW</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>{{signature_at_creation_critical}}</td>
-            <td>{{signature_at_creation_strong}}</td>
-            <td>{{signature_at_creation_average}}</td>
-            <td>{{signature_at_creation_low}}</td>
-        </tr>
-    </tbody>
-</table>
-<p></p>
-<p><strong>Number of signatures in the 24h after the creation</strong> of the petition according to monitoring priorities.
-    For example, here, if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority.
-</p>
-<p></p>
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>SIGNATURE_THROTTLE</th>
+                <th>SIGNATURE_THROTTLE_TIMING</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signature_throttle}}</td>
+                <td>{{signature_throttle_timing}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p>These variables are used in the <strong>class PetitionCreationWizard(SessionWizardView)</strong> in <strong>pytition/petition/views.py</strong>.</p>
+    <p>SIGNATURE_THROTTLE is the <strong>maximum number of signatures from the same IP address</strong> in a petition <strong>in an amout of time</strong> defined by SIGNATURE_THROTTLE_TIMING.</p>
+    <p>MAX_DAY_PETITIONS is the <strong>maximum number of petitions</strong> that can be created by a user or an organization <strong>in one day</strong>.</p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>DAY_PETITION_CRITICAL</th>
+                <th>DAY_PETITION_STRONG</th>
+                <th>DAY_PETITION_AVERAGE</th>
+                <th>DAY_PETITION_LOW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{day_petition_critical}}</td>
+                <td>{{day_petition_strong}}</td>
+                <td>{{day_petition_average}}</td>
+                <td>{{day_petition_low}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p>These variables are used in the <strong>class PetitionCreationWizard(SessionWizardView)</strong> in <strong>pytition/petition/views.py</strong>.</p>
+    <p>They define the <strong>maximum number of petitions in a day</strong> for a user or an organization.</p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>MONITORED_PETITIONS_CRITICAL</th>
+                <th>MONITORED_PETITIONS_STRONG</th>
+                <th>MONITORED_PETITIONS_AVERAGE</th>
+                <th>MONITORED_PETITIONS_LOW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{monitored_petitions_critical}}</td>
+                <td>{{monitored_petitions_strong}}</td>
+                <td>{{monitored_petitions_average}}</td>
+                <td>{{monitored_petitions_low}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p>These variables are used in the <strong>class PetitionCreationWizard(SessionWizardView)</strong> in <strong>pytition/petition/views.py</strong>.</p>
+    <p>They define the <strong>maximum number of monitored or moderated petitions </strong> for a user or an organization.</p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>SIGNATURES_TOTAL_CRITICAL</th>
+                <th>SIGNATURES_TOTAL_STRONG</th>
+                <th>SIGNATURES_TOTAL_AVERAGE</th>
+                <th>SIGNATURES_TOTAL_LOW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signatures_total_critical}}</td>
+                <td>{{signatures_total_strong}}</td>
+                <td>{{signatures_total_average}}</td>
+                <td>{{signatures_total_low}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p>These variables are used in the <strong>class PetitionCreationWizard(SessionWizardView)</strong> in <strong>pytition/petition/views.py</strong>.</p>
+    <p>They define the <strong>maximum number of total signatures </strong> for all the petitions of a user or an organization.</p>
+
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>SIGNATURE_VARIATION_CRITICAL</th>
+                <th>SIGNATURE_VARIATION_STRONG</th>
+                <th>SIGNATURE_VARIATION_AVERAGE</th>
+                <th>SIGNATURE_VARIATION_LOW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signature_variation_critical}}</td>
+                <td>{{signature_variation_strong}}</td>
+                <td>{{signature_variation_average}}</td>
+                <td>{{signature_variation_low}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p><strong>Signature variation</strong> from one day to the next or one week to today.
+        For example, here, if there is 10000 times more signatures today than a fixed period of time, we moderate the petition automatically.
+    </p>
+    <p></p>
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>SIGNATURE_NUMBER_CRITICAL</th>
+                <th>SIGNATURE_NUMBER_STRONG</th>
+                <th>SIGNATURE_NUMBER_AVERAGE</th>
+                <th>SIGNATURE_NUMBER_LOW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signature_number_critical}}</td>
+                <td>{{signature_number_strong}}</td>
+                <td>{{signature_number_average}}</td>
+                <td>{{signature_number_low}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p><strong>Total signature numbers</strong> in a petition according to monitoring priorities. 
+        For example, here, if there are more than 100000 signatures in a petition, we monitor it with a strong priority.
+    </p>
+    <p></p>
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>UNCONFIRMED_NUMBER_CRITICAL</th>
+                <th>UNCONFIRMED_NUMBER_STRONG</th>
+                <th>UNCONFIRMED_NUMBER_AVERAGE</th>
+                <th>UNCONFIRMED_NUMBER_LOW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{unconfirmed_signature_critical}}</td>
+                <td>{{unconfirmed_signature_strong}}</td>
+                <td>{{unconfirmed_signature_average}}</td>
+                <td>{{unconfirmed_signature_low}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p><strong>Number of unconfirmed signatures</strong> in the last 6h according to monitoring priorities.
+        For example, here, if there are more than 200 unconfirmed signatures in 6h, we monitor the petition with an average priority.
+    </p>
+    <p></p>
+    <table class="adminlist">  
+        <thead>
+            <tr>
+                <th>CREATION_NUMBER_CRITICAL</th>
+                <th>CREATION_NUMBER_STRONG</th>
+                <th>CREATION_NUMBER_AVERAGE</th>
+                <th>CREATION_NUMBER_LOW</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{signature_at_creation_critical}}</td>
+                <td>{{signature_at_creation_strong}}</td>
+                <td>{{signature_at_creation_average}}</td>
+                <td>{{signature_at_creation_low}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p></p>
+    <p><strong>Number of signatures in the 24h after the creation</strong> of the petition according to monitoring priorities.
+        For example, here, if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority.
+    </p>
+    <p></p>
+</div>
 
     <table>
         <h2>Moderated users</h2>
@@ -265,6 +342,7 @@
                     <th onclick="sortTable('userTable', 2)">Total number of petitions</th>
                     <th onclick="sortTable('userTable', 3)">Day number of petitions</th>
                     <th onclick="sortTable('userTable', 4)">Number of moderated or monitored petitions</th>
+                    <th onclick="sortTable('userTable', 5)">Total number of signatures</th>
                     <th>Moderation reason</th>
                 </tr>
             </thead>
@@ -276,6 +354,7 @@
                         <td>{{user.num_petitions}}</td>
                         <td>{{user.day_num_petitions}}</td>
                         <td>{{user.num_monitored_petitions}}</td>
+                        <td>{{user.signature_num}}</td>
                         <td>{{user.mod_reason}}</td>
                     </tr>
                         {% empty %}
@@ -286,6 +365,79 @@
             </tbody>
         </table>
     </form>
+
+    <table>
+        <h2>Monitored users</h2>
+
+        <p>
+            <input type="checkbox" onclick="toggle(this, 'selected_user');" /> Select All<br />
+        </p>
+
+        <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="Search for users..">
+
+        <form method="post">
+            {% csrf_token %}
+            <select name="limit_users" style="margin-left: 50;">
+                <option value="{{ 50 }}">display 50</option>
+                <option value="{{ 200 }}">display 200</option>
+                <option value="{{ 500 }}">display 500</option>
+                <option value="None">display all</option>
+            </select>
+            <input type="submit" value="Submit" style="margin-left:5;">
+        </form>
+
+
+        <form method="post" id="action_user_mon">
+            {% csrf_token %}
+            <select name="action" style="margin-left: 50;">
+                    {% for action_name in actions_mon_user %}
+                        <option value="{{ action_name }}">{{ action_name }}</option>
+                    {% endfor %}
+            </select>
+            <input type="submit" value="Send" style="margin-left:5">
+
+                <p><strong>Available actions:</strong><br>
+                -<strong>Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. <br>
+                -<strong>Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. 
+                </p>
+                <p><strong>Monitoring priority:</strong> <br>
+                    red: <strong>strong</strong> priority <br>
+                    orange: <strong>average</strong> priority <br>
+                    yellow: <strong>low</strong> priority
+                </p>
+            </table>
+
+            <table class="adminlist" id="userTable" style="display: block; max-height: 500px; overflow: auto;">  
+                <thead>
+                    <tr>
+                        <th>Selection</th>
+                        <th>Username</th>
+                        <th onclick="sortTable('userTable', 2)">Total number of petitions</th>
+                        <th onclick="sortTable('userTable', 3)">Day number of petitions</th>
+                        <th onclick="sortTable('userTable', 4)">Number of moderated or monitored petitions</th>
+                        <th onclick="sortTable('userTable', 5)">Total number of signatures</th>
+                        <th>Monitoring reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in mon_users %}
+                        <tr {%if user.color%}style="background-color: {{user.color}};"{%endif%}>
+                            <td><input type="checkbox" name="selected_user" value= "{{user.pk}}" form="action_user_mon"></td>
+                            <td><a href="{% url 'admin:custom_user_detail' user.id %}">{{user}}</a></td>
+                            <td>{{user.num_petitions}}</td>
+                            <td>{{user.day_num_petitions}}</td>
+                            <td>{{user.num_monitored_petitions}}</td>
+                            <td>{{user.signature_num}}</td>
+                            <td>{{user.mon_reason}}</td>
+                        </tr>
+                            {% empty %}
+                        <tr>
+                            <td colspan="4">No monitored users.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </form>
 
     <table>
         <h2> Petitions to monitor</h2>
@@ -437,6 +589,77 @@
                     {% empty %}
                 <tr>
                     <td colspan="4">No moderated organizations.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </form>
+
+        <table>
+        <h2>Monitored organizations</h2>
+
+        <p>
+            <input type="checkbox" onclick="toggle(this, 'selected_orga');" /> Select All<br />
+        </p>
+
+        <input type="text" id="searchOrg" onkeyup="searchBar('org')" placeholder="Search for organizations..">
+
+        <form method="post">
+            {% csrf_token %}
+                <select name="limit_orgas" style="margin-left: 50;">
+                    <option value="{{ 50 }}">display 50</option>
+                    <option value="{{ 200 }}">display 200</option>
+                    <option value="{{ 500 }}">display 500</option>
+                    <option value="None">display all</option>
+                </select>
+                <input type="submit" value="Submit" style="margin-left:5;">
+        </form>
+
+        <form method="post" id="action_orga_mon">
+            {% csrf_token %}
+            <select name="action" style="margin-left: 50;">
+                {% for action_name in actions_mon_org %}
+                    <option value="{{ action_name }}">{{ action_name }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Send" style="margin-left:5">
+
+            <p><strong>Available actions:</strong><br>
+            -<strong>Demoderate organization</strong>: demoderate selected organizations. They will not appear on this table anymore. <br>
+            -<strong>Delete organization</strong>: delete selected organizations. 
+            </p>
+        </table>
+
+        <table class="adminlist" id="orgTable" style="display: block; max-height: 500px; overflow: auto;">  
+            <thead>
+                <tr>
+                    <th>Selection</th>
+                    <th>Name</th>
+                    <th onclick="sortTable('orgTable', 2)">Total number of petitions</th>
+                    <th onclick="sortTable('orgTable', 3)">Day number of petitions</th>
+                    <th onclick="sortTable('orgTable', 4)">Total number of members</th>
+                    <th onclick="sortTable('orgTable', 5)">Number of moderated members</th>
+                    <th onclick="sortTable('orgTable', 6)">Number of moderated or monitored petitions</th>
+                    <th onclick="sortTable('orgTable', 7)">Total number of signatures</th>
+                    <th>Monitoring reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orga in mon_organizations %}
+                <tr {%if orga.color%}style="background-color: {{orga.color}};"{%endif%}>
+                    <td><input type="checkbox" name="selected_orga" value= "{{orga.pk}}" form="action_orga_mon"></td>
+                    <td><a href="{% url 'admin:custom_org_detail' orga.name %}">{{orga}}</a></td>
+                    <td>{{orga.num_petitions}}</td>
+                    <td>{{orga.day_num_petitions}}</td>
+                    <td>{{orga.user_num}}</td>
+                    <td>{{orga.num_mod_members}}</td>
+                    <td>{{orga.num_monitored_petitions}}</td>
+                    <td>{{orga.signature_num}}</td>
+                    <td>{{orga.mon_reason}}</td>
+                </tr>
+                    {% empty %}
+                <tr>
+                    <td colspan="4">No monitored organizations.</td>
                 </tr>
                 {% endfor %}
             </tbody>

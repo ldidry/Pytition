@@ -57,6 +57,7 @@ from .helpers import get_update_form, petition_detail_meta
 from .helpers import sanitize_html
 from .helpers import remove_user_moderated
 from .check_signature_number import check_signature_number, check_signature_variation, check_unconfirmed_signatures, check_creation_signatures
+from .check_petition_number import check_petition_number_day, check_mon_petition_number, check_user_signature_number
 
 #------------------------------------ Akismet ---------------------------------
 akismet = Akismet(settings.AKISMET_KEY, blog=settings.AKISMET_URL)
@@ -1088,7 +1089,6 @@ class PetitionCreationWizard(SessionWizardView):
         title = self.get_cleaned_data_for_step("step1")["title"]
         message = self.get_cleaned_data_for_step("step2")["message"]
         publish = self.get_cleaned_data_for_step("step3")["publish"]
-        check_signatures_at_creation = self.get_cleaned_data_for_step("step3")["check_signatures_at_creation"]
         template_id = self.get_cleaned_data_for_step("step3")["template_id"]
         use_template = self.get_cleaned_data_for_step("step3")["use_template"]
         pytitionuser = get_session_user(self.request)
@@ -1132,125 +1132,73 @@ class PetitionCreationWizard(SessionWizardView):
                 return redirect("org_dashboard", orgslugname)
 
             # If the organization hasn't created too many petitions in one day and is not moderated, create the petition
-            if org.get_day_petition_number_org() < settings.MAX_DAY_PETITIONS and not org.moderated: 
-                if pytitionuser in org.members.all() and permissions.can_create_petitions:
-                    #FIXME I think new here is better than create
-                    petition = Petition.objects.create(title=title, text=message, org=org)
-                    petition.check_signatures_at_creation = check_signatures_at_creation
+            #if org.get_day_petition_number_org() < settings.MAX_DAY_PETITIONS and not org.moderated: 
+            if pytitionuser in org.members.all() and permissions.can_create_petitions:
 
-                    # store useful data for akismet in the petition model to use them in admin
-                    petition.ipaddr = ipaddr 
-                    petition.user_agent = self.request.META['HTTP_USER_AGENT']
+                check_petition_number_day(pytitionuser, org, self.request)
+                check_mon_petition_number(pytitionuser, org)
+                check_user_signature_number(pytitionuser, org)
 
-                    petitions = org.petition_set.all()
-                    petitions = petitions.filter(Q(moderated=True) | Q(monitored=True))
-                    nb_monitored_petitions = petitions.count()
-                    
-                    # Actions depending on akismet_check response. If 2: moderate automatically. If 1: monitor with strong priority
-                    if is_spam == 2:
-                        petition.moderate()
-                        petition.monitor(False)
-                        moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
-                        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                        send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
-                        send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
-                    
-                    elif is_spam == 1:
+                #FIXME I think new here is better than create
+                petition = Petition.objects.create(title=title, text=message, org=org)
+
+                # store useful data for akismet in the petition model to use them in admin
+                petition.ipaddr = ipaddr 
+                petition.user_agent = self.request.META['HTTP_USER_AGENT']
+                
+                # Actions depending on akismet_check response. If 2: moderate automatically. If 1: monitor with strong priority
+                if is_spam == 2:
+                    petition.moderate()
+                    petition.monitor(False)
+                    moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
+                    moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+                    send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
+                    send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
+                
+                elif is_spam == 1:
+                    petition.monitor()
+                    monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
+                    monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+                    send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+                    send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+                
+                if forbidden_words:
+                    if not petition.moderated:
                         petition.monitor()
                         monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
                         monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
                         send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
                         send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
-                    
-                    if forbidden_words:
-                        if not petition.moderated:
-                            petition.monitor()
-                            monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
-                            monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-                            send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
-                            send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
 
-                    if nb_monitored_petitions > settings.MAX_MONITORED_PETITIONS:
-                        org.moderate()
-                        moderation_reason = ModerationReason.objects.create(msg=f"This organization has more than {settings.MAX_MONITORED_PETITIONS} monitored or moderated petitions.", visible=True)
-                        moderation = Moderation.objects.create(org=org, reason=moderation_reason)
-                        send_mail_to_moderation(settings.MODERATION_EMAIL, org, moderation.reason.msg, "organization") 
-                        send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
-
-                    if use_template:
-                        template = PetitionTemplate.objects.get(pk=template_id)
-                        if template in org.petitiontemplate_set.all():
-                            petition.prepopulate_from_template(template, exclude_fields=['text'])
-                            petition.save()
-                        else:
-                            messages.error(self.request, _("This template does not belong to your organization"))
-                            return redirect("org_dashboard", orgslugname)
-                    if publish:
-                        petition.publish()
-                    if _redirect and _redirect == '1':
-                        return redirect("edit_petition", petition.id)
+                if use_template:
+                    template = PetitionTemplate.objects.get(pk=template_id)
+                    if template in org.petitiontemplate_set.all():
+                        petition.prepopulate_from_template(template, exclude_fields=['text'])
+                        petition.save()
                     else:
+                        messages.error(self.request, _("This template does not belong to your organization"))
                         return redirect("org_dashboard", orgslugname)
+                if publish:
+                    petition.publish()
+                if _redirect and _redirect == '1':
+                    return redirect("edit_petition", petition.id)
                 else:
-                    messages.error(self.request, _("You don't have the permission to create a new petition in this Organization"))
                     return redirect("org_dashboard", orgslugname)
-
-            # If the organization creates too many petitions in one day, emails are sent to the owner and moderation, and the org is moderated
             else:
-                org.moderate()
-                mod_petitions = Petition.objects.filter(org = org)
-                for petition in mod_petitions:
-                    petition.moderate()
-                    petition.monitor(False)
-                    # We create a Moderation object associated to the petition
-                    moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day by the owner.", visible=True)
-                    moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                
-                # We create a Moderation object associated to the organization
-                moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day by your organization.", visible=True)
-                moderation = Moderation.objects.create(org=org, reason=moderation_reason)
-
-                # We send moderation emails and an error message
-                owner_type = "organization"
-                User = pytitionuser.user
-                send_moderation_mail(User.email, org.name, moderation.reason.msg)
-                send_mail_to_moderation(settings.MODERATION_EMAIL, org.name, moderation.reason.msg, owner_type)
-                messages.error(self.request, _("This organization has published too many petitions in one day"))
+                messages.error(self.request, _("You don't have the permission to create a new petition in this Organization"))
                 return redirect("org_dashboard", orgslugname)
+
         else:
-            # If the user creates too many petitions in one day, emails are sent to them and moderation, and they are moderated
-            if pytitionuser.get_day_petition_number() >= settings.MAX_DAY_PETITIONS:
-                pytitionuser.moderate()
-                
-                mod_petitions = Petition.objects.filter(user = pytitionuser)
-                for petition in mod_petitions:
-                    petition.moderate()
-                    petition.monitor(False)
-                    # We create a Moderation object associated to the petition
-                    moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day by the owner.", visible=True)
-                    moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                
-                # We create a Moderation object associated to the user
-                moderation_reason= ModerationReason.objects.create(msg="Too many petitions were created in one day.", visible=True)
-                moderation = Moderation.objects.create(user=pytitionuser, reason=moderation_reason)
-                
-                # We send moderation emails and an error message
-                owner_type = "user"
-                User = pytitionuser.user
-                send_moderation_mail(User.email, User.username, moderation.reason.msg)
-                send_mail_to_moderation(settings.MODERATION_EMAIL, User.username, moderation.reason.msg, owner_type)
-                messages.error(self.request, _("Too many petitions were created in one day"))
+        
+            check_petition_number_day(pytitionuser, None, self.request)
+            check_mon_petition_number(pytitionuser, None)
+            check_user_signature_number(pytitionuser, None)
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser)
-            petition.check_signatures_at_creation = check_signatures_at_creation
 
              # store useful data for akismet in the petition model to use them in admin
             petition.ipaddr = ipaddr 
             petition.user_agent = self.request.META['HTTP_USER_AGENT']
-
-            petitions = pytitionuser.petition_set.all()
-            petitions = petitions.filter(Q(moderated=True) | Q(monitored=True))
-            nb_monitored_petitions = petitions.count()
 
             # Actions depending on akismet_check response. If 2: moderate automatically. If 1: monitor with strong priority
             if is_spam == 2:
@@ -1275,13 +1223,6 @@ class PetitionCreationWizard(SessionWizardView):
                     monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
                     send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
                     send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
-
-            if nb_monitored_petitions > settings.MAX_MONITORED_PETITIONS:
-                pytitionuser.moderate()
-                moderation_reason = ModerationReason.objects.create(msg=f"This user has more than {settings.MAX_MONITORED_PETITIONS} monitored or moderated petitions.", visible=True)
-                moderation = Moderation.objects.create(user=pytitionuser, reason=moderation_reason)
-                send_mail_to_moderation(settings.MODERATION_EMAIL, pytitionuser, moderation.reason.msg, "user") 
-                send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
 
             if use_template:
                 template = PetitionTemplate.objects.get(pk=template_id)

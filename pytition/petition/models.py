@@ -38,6 +38,7 @@ class PytitionUser(models.Model):
     invitations = models.ManyToManyField('Organization', related_name="invited", blank=True)
     default_template = models.ForeignKey('PetitionTemplate', blank=True, null=True, related_name='+', verbose_name=gettext_lazy("Default petition template"), to_field='id', on_delete=models.SET_NULL)
     moderated = models.BooleanField(default=False)
+    monitored = models.BooleanField(default=False)
     
     def drop(self):
         with transaction.atomic():
@@ -57,6 +58,10 @@ class PytitionUser(models.Model):
         self.moderated = do_moderate
         self.save()
 
+    def monitor(self, do_monitor=True):
+        self.monitored = do_monitor
+        self.save()
+
     def get_petition_number(self):
         return self.petition_set.count()
 
@@ -66,6 +71,13 @@ class PytitionUser(models.Model):
         day_petition_count = Petition.objects.filter(
         user=self, publication_date__gte=date_from).count()
         return day_petition_count
+
+    def get_total_signature_number(self):
+        count = 0
+        petitions = Petition.objects.filter(user=self)
+        for petition in petitions:
+            count += petition.get_signature_number()
+        return count
     
     @property
     def is_authenticated(self):
@@ -111,6 +123,7 @@ class Organization(models.Model):
     slugname = models.SlugField(max_length=200, unique=True)
     members = models.ManyToManyField(PytitionUser, through='Permission')
     moderated = models.BooleanField(default=False)
+    monitored = models.BooleanField(default=False)
 
     def is_last_admin(self, user):
         """
@@ -155,6 +168,13 @@ class Organization(models.Model):
         org=self, publication_date__gte=date_from).count()
         return day_petition_count_org
 
+    def get_total_signature_number(self):
+        count = 0
+        petitions = Petition.objects.filter(org=self)
+        for petition in petitions:
+            count += petition.get_signature_number()
+        return count
+
     # Get the number of users
     def get_user_num(self):
         return self.members.count()
@@ -168,6 +188,11 @@ class Organization(models.Model):
     # Moderate the organization
     def moderate(self, do_moderate=True):
         self.moderated = do_moderate
+        self.save()
+
+    # Monitor the organization
+    def monitor(self, do_monitor=True):
+        self.monitored = do_monitor
         self.save()
 
     def __str__(self):
@@ -273,7 +298,7 @@ class Petition(models.Model):
     has_whatsapp_share_button = models.BooleanField(default=False)
     publication_date = models.DateTimeField(blank=True, null=True)
     show_publication_date = models.BooleanField(default=False)
-    check_signatures_at_creation = models.BooleanField(default=False) # The owner chooses to check the total number of signatures at each new signature or periodically
+    check_signatures_at_creation = models.BooleanField(default=False) # The admin chooses to check numbers of signatures at each new signature or periodically
     
     # Boolean field used for cron
     cron_to_schedule = models.BooleanField(default=False) # If we have to call functions periodically for the petition 
@@ -800,7 +825,9 @@ class MonitoringReason(models.Model):
     visible = models.BooleanField(default=True)
 
 class Monitoring(models.Model):
-    petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="monitoring")
+    petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="monitoring", null=True, blank=True)
+    user = models.ForeignKey(PytitionUser, on_delete=models.CASCADE, related_name="monitoring", null=True, blank=True)
+    org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="monitoring", null=True, blank=True)
     reason = models.ForeignKey(MonitoringReason, blank=True, null=True, on_delete=models.SET_NULL)
 
 # ------------------------------------ SpamPage -----------------------------

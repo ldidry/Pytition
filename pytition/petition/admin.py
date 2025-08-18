@@ -148,10 +148,11 @@ def moderate_petition(modeladmin, request, queryset):
 def moderate_element(modeladmin, request, queryset):
     for element in queryset:
         element.moderate(not(element.moderated))
+        if element.moderated:
+            element.monitor(False)
 
         if element.moderated:
             if isinstance(element, Petition):
-                element.monitor(False)
                 moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
                 moderation = Moderation.objects.create(petition=element, reason=moderation_reason)
                 if element.user:
@@ -176,6 +177,10 @@ def moderate_element(modeladmin, request, queryset):
                 moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
                 moderation = Moderation.objects.create(user=element, reason=moderation_reason)
                 send_moderation_mail(element.user.email, element.username, moderation.reason.msg)
+
+def monitor_element(modeladmin, request, queryset):
+    for element in queryset:
+        element.monitor(not(element.monitored))
 
 # Unpublish selected petitions
 def unpublish_petition(modeladmin, request, queryset):
@@ -764,7 +769,7 @@ class PermissionAdmin(admin.ModelAdmin):
 @admin.register(ModeratedElement)
 class SpamMonitoringAdmin(admin.ModelAdmin):
 
-    actions = [unpublish_petition, publish_petition, moderate_element, delete_element, check_periodically, submit_ham, submit_spam]
+    actions = [unpublish_petition, publish_petition, moderate_element, delete_element, check_periodically, submit_ham, submit_spam, monitor_element]
     
     # annotate the queryset to get data from the users for the html page
     def annotate_users_with_status(self, users_queryset):
@@ -780,11 +785,27 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         )
 
         for user in users_queryset:
+            user.signature_num = user.get_total_signature_number()
             user.id = user.user_id
-            if user.moderation.last() == None:
-                user.mod_reason = "not specified"
-            else:
-                user.mod_reason = user.moderation.last().reason.msg
+            if user.moderated:
+                if user.moderation.last() == None:
+                    user.mod_reason = "not specified"
+                else:
+                    user.mod_reason = user.moderation.last().reason.msg
+            elif user.monitored:
+                if user.monitoring.last() == None:
+                    user.mon_reason = "not specified"
+                    user.priority = "not specified"
+                else:
+                    user.mon_reason = user.monitoring.last().reason.msg
+                    user.priority = user.monitoring.last().reason.priority
+                
+                if user.priority == "strong":
+                    user.color = "#ffa7a7"
+                elif user.priority == "average":
+                    user.color = "#ffd2a7"
+                elif user.priority == "low":
+                    user.color = "#ffffa7"
 
         return users_queryset
 
@@ -807,10 +828,26 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         )
 
         for org in orgs_queryset:
-            if org.moderation.last() == None:
-                org.mod_reason = "not specified"
-            else:
-                org.mod_reason = org.moderation.last().reason.msg
+            org.signature_num = org.get_total_signature_number()
+            if org.moderated:
+                if org.moderation.last() == None:
+                    org.mod_reason = "not specified"
+                else:
+                    org.mod_reason = org.moderation.last().reason.msg
+            elif org.monitored:
+                if org.monitoring.last() == None:
+                    org.mon_reason = "not specified"
+                    org.priority = "not specified"
+                else:
+                    org.mon_reason = org.monitoring.last().reason.msg
+                    org.priority = org.monitoring.last().reason.priority
+                
+                if org.priority == "strong":
+                    org.color = "#ffa7a7"
+                elif org.priority == "average":
+                    org.color = "#ffd2a7"
+                elif org.priority == "low":
+                    org.color = "#ffffa7"
 
         return orgs_queryset
 
@@ -861,11 +898,23 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         moderated_users = self.annotate_users_with_status(moderated_users)
         return moderated_users
 
+    # returns the monitored users with an initial limit of 50
+    def get_monitored_users(self, request, limit=50):
+        monitored_users = PytitionUser.objects.filter(monitored=True)[:limit]
+        monitored_users = self.annotate_users_with_status(monitored_users)
+        return monitored_users
+
     # returns the moderated organizations with an initial limit of 50
     def get_moderated_organizations(self, request, limit=50):
         moderated_organizations = Organization.objects.filter(moderated=True)[:limit]
         moderated_organizations = self.annotate_orgs_with_status(moderated_organizations)
         return moderated_organizations
+
+    # returns the monitored organizations with an initial limit of 50
+    def get_monitored_organizations(self, request, limit=50):
+        monitored_organizations = Organization.objects.filter(monitored=True)[:limit]
+        monitored_organizations = self.annotate_orgs_with_status(monitored_organizations)
+        return monitored_organizations
 
     # returns the moderated petitions with an initial limit of 50
     def get_moderated_petitions(self, request, limit=50):
@@ -898,6 +947,8 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         actions  = self.get_actions(request)
         actions_user = ["demoderate user", "delete user"]
         actions_org = ["demoderate organization", "delete organization"]
+        actions_mon_user = ["demonitor user", "moderate user", "delete user"]
+        actions_mon_org = ["demonitor organization", "moderate organization", "delete organization"]
         actions_mon_petition = ["moderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
         actions_mod_petitions = ["demoderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
         
@@ -906,18 +957,21 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             # Include useful variables for rendering the admin template.
             self.admin_site.each_context(request),
             mod_users = self.get_moderated_users(request),
+            mon_users = self.get_monitored_users(request),
             mod_organizations = self.get_moderated_organizations(request),
+            mon_organizations = self.get_monitored_organizations(request),
             mod_petitions = self.get_moderated_petitions(request),
             mon_petitions = self.get_monitored_petitions(request),
             queryset = queryset,
             actions = actions,
             actions_user = actions_user,
             actions_org = actions_org,
+            actions_mon_user = actions_mon_user,
+            actions_mon_org = actions_mon_org,
             actions_mon_petition = actions_mon_petition,
             actions_mod_petitions = actions_mod_petitions,
             signature_throttle = settings.SIGNATURE_THROTTLE,
             signature_throttle_timing = settings.SIGNATURE_THROTTLE_TIMING,
-            max_day_petitions = settings.MAX_DAY_PETITIONS,
             signature_variation_critical = settings.SIGNATURE_VARIATION_CRITICAL,
             signature_variation_strong = settings.SIGNATURE_VARIATION_STRONG,
             signature_variation_average = settings.SIGNATURE_VARIATION_AVERAGE,
@@ -933,7 +987,19 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             signature_at_creation_critical = settings.CREATION_NUMBER_CRITICAL,
             signature_at_creation_strong = settings.CREATION_NUMBER_STRONG,
             signature_at_creation_average = settings.CREATION_NUMBER_AVERAGE,
-            signature_at_creation_low = settings.CREATION_NUMBER_LOW
+            signature_at_creation_low = settings.CREATION_NUMBER_LOW,
+            day_petition_critical = settings.DAY_PETITION_CRITICAL,
+            day_petition_strong = settings.DAY_PETITION_STRONG,
+            day_petition_average = settings.DAY_PETITION_AVERAGE,
+            day_petition_low = settings.DAY_PETITION_LOW,
+            monitored_petitions_critical = settings.MONITORED_PETITIONS_CRITICAL,
+            monitored_petitions_strong = settings.MONITORED_PETITIONS_STRONG,
+            monitored_petitions_average = settings.MONITORED_PETITIONS_AVERAGE,
+            monitored_petitions_low = settings.MONITORED_PETITIONS_LOW,
+            signatures_total_critical = settings.SIGNATURES_TOTAL_CRITICAL,
+            signatures_total_strong = settings.SIGNATURES_TOTAL_STRONG,
+            signatures_total_average = settings.SIGNATURES_TOTAL_AVERAGE,
+            signatures_total_low = settings.SIGNATURES_TOTAL_LOW,
 
         )
         
@@ -959,8 +1025,11 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                     else:
                         queryset = Petition.objects.filter(pk__in=selected_ids)
 
-                    if action_name == "demoderate user" or action_name == "demoderate organization" or action_name == "demoderate petition"  or action_name == "moderate petition":
+                    if action_name == "demoderate user" or action_name == "demoderate organization" or action_name == "demoderate petition"  or action_name == "moderate petition" or action_name == "moderate user" or action_name == "moderate organization":
                         action_name = "moderate_element"
+
+                    elif action_name == "demonitor user" or action_name == "demonitor organization":
+                        action_name = "monitor_element"
 
                     elif action_name == "delete user" or action_name == "delete organization" or action_name == "delete petition":
                         action_name = "delete_element"  
@@ -1129,7 +1198,6 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         mod_reason = None
         mon_reason = None
 
-        actions_user = ["demoderate user", "delete user"]
 
         pytitionuser = PytitionUser.objects.get(user_id=user)
 
@@ -1139,15 +1207,16 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                 mod_reason = "not specified"
             else:
                 mod_reason = pytitionuser.moderation.last().reason.msg
+            actions_user = ["demoderate user", "delete user"]
 
-        """
-        if user.monitored:
+        if pytitionuser.monitored:
             monitored = True
-            if user.monitoring.last() == None:
+            if pytitionuser.monitoring.last() == None:
                 mon_reason = "not specified"
             else:
-                mon_reason = user.monitoring.last().reason.msg
-        """
+                mon_reason = pytitionuser.monitoring.last().reason.msg
+            actions_user = ["demonitor user", "moderate user", "delete user"]
+
         org = pytitionuser.organization_set.all()
         
         # display the first n words of the user's petitions in the html table
@@ -1180,11 +1249,14 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         if request.method == "POST":
             action_name = request.POST.get('action')
-            if action_name == "demoderate user":
+            if action_name == "demoderate user" or action_name == "moderate user":
                 action_name = "moderate_element"
 
             elif action_name == "delete user":
                 action_name = "delete_element"   
+
+            elif action_name == "demonitor user":
+                action_name = "monitor_element"
 
             if action_name in actions:
                 func, _, _ = actions[action_name]
@@ -1203,8 +1275,6 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         mod_reason = None
         mon_reason = None
 
-        actions_org = ["demoderate organization", "delete organization"]
-
         org = Organization.objects.get(name=orga)
 
         if org.moderated:
@@ -1213,15 +1283,16 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                 mod_reason = "not specified"
             else:
                 mod_reason = org.moderation.last().reason.msg
+            actions_org = ["demoderate organization", "delete organization"]
 
-        """
-        if user.monitored:
+        if org.monitored:
             monitored = True
-            if user.monitoring.last() == None:
+            if org.monitoring.last() == None:
                 mon_reason = "not specified"
             else:
-                mon_reason = user.monitoring.last().reason.msg
-        """
+                mon_reason = org.monitoring.last().reason.msg
+            actions_org = ["demonitor organization", "moderate organization", "delete organization"]
+       
         members = org.members.all()
 
         for member in members:
@@ -1256,11 +1327,14 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         if request.method == "POST":
             action_name = request.POST.get('action')
 
-            if action_name == "demoderate organization":
+            if action_name == "demoderate organization" or action_name == "moderate organization":
                 action_name = "moderate_element"
 
             elif action_name == "delete organization":
-                action_name = "delete_element"   
+                action_name = "delete_element" 
+
+            elif action_name == "demonitor organization":
+                action_name = "monitor_element"  
 
             if action_name in actions:
                 func, _, _ = actions[action_name]

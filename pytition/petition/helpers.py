@@ -133,7 +133,7 @@ def send_moderation_mail(email, username, reason):
         msg.send(fail_silently=False)
 
 # Send monitoring mail to user
-def send_monitoring_mail(email, username, petition, reason):
+def send_monitoring_mail(email, username, element_type, element, reason):
     html_message = render_to_string("petition/monitoring_email.html", {'username': username, 'reason': reason})
     message = strip_tags(html_message)
     with get_connection() as connection:
