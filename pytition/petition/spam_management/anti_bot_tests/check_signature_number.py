@@ -19,42 +19,48 @@ Four types of monitoring are defined:
 def check_signature_number(petition):
     # check if the number of signatures requires critical monitoring
     if petition.get_signature_number() > settings.SIGNATURE_NUMBER_CRITICAL:
-        petition.moderate()
-        petition.monitor(False)
-        moderation_reason = ModerationReason.objects.create(msg=f"This petition has more than {settings.SIGNATURE_NUMBER_CRITICAL} signatures.", visible=True)
-        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-        send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
-        
-        if petition.user:
-            send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+        if petition.moderated:
+            pass
+        else:
+            petition.moderate()
+            petition.monitor(False)
+            moderation_reason = ModerationReason.objects.create(msg=f"This petition has more than {settings.SIGNATURE_NUMBER_CRITICAL} signatures.", visible=True)
+            moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+            send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
+            
+            if petition.user:
+                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
         return True
 
     # check if the number of signatures requires strong monitoring
     elif petition.get_signature_number() > settings.SIGNATURE_NUMBER_STRONG:
-        petition.monitor()
-        monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.SIGNATURE_NUMBER_STRONG} signatures.", priority="strong", visible=True)
-        monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-        send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
-        
-        if petition.user:
-            send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
+        if petition.moderated or (petition.monitored and petition.monitoring.last().reason.priority == "strong"):
+            pass
+        else:
+            petition.monitor()
+            monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.SIGNATURE_NUMBER_STRONG} signatures.", priority="strong", visible=True)
+            monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+            send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+            
+            if petition.user:
+                send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
         return False
 
     # check if the number of signatures requires average monitoring
     elif petition.get_signature_number() > settings.SIGNATURE_NUMBER_AVERAGE:
-        if petition.monitored and petition.monitoring.last().reason.priority == "strong":
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average")) or petition.moderated:
                 return False
         else:
             petition.monitor()
@@ -64,7 +70,7 @@ def check_signature_number(petition):
 
     # check if the number of signatures requires low monitoring
     elif petition.get_signature_number() > settings.SIGNATURE_NUMBER_LOW:
-        if petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average"):
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average" or petition.monitoring.last().reason.priority == "low")) or petition.moderated:
                 return False
         else:
             petition.monitor()
@@ -87,41 +93,47 @@ def check_signature_variation(petition, interval):
 
     # check if the variation requires critical monitoring
     if petition.get_day_signature_number() > settings.SIGNATURE_VARIATION_CRITICAL*number_to_compare and number_to_compare != 0:
-        petition.moderate()
-        petition.monitor(False)
-        moderation_reason= ModerationReason.objects.create(msg=f"This petition has much more signatures today than {interval}.", visible=True)
-        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-        send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition")
-        if petition.user:
-            send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+        if petition.moderated:
+            pass
+        else:
+            petition.moderate()
+            petition.monitor(False)
+            moderation_reason= ModerationReason.objects.create(msg=f"This petition has much more signatures today than {interval}.", visible=True)
+            moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+            send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition")
+            if petition.user:
+                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
         return True
 
     # check if the variation requires strong monitoring
     elif petition.get_day_signature_number() > settings.SIGNATURE_VARIATION_STRONG*number_to_compare and number_to_compare != 0:
-        petition.monitor()
-        monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.SIGNATURE_VARIATION_STRONG} times more signatures today than {interval}.", priority="strong", visible=True)
-        monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-        send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+        if petition.moderated or (petition.monitored and petition.monitoring.last().reason.priority == "strong"):
+            pass
+        else:
+            petition.monitor()
+            monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.SIGNATURE_VARIATION_STRONG} times more signatures today than {interval}.", priority="strong", visible=True)
+            monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+            send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
 
-        if petition.user:
-            send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
+            if petition.user:
+                send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
         return False
 
     # check if the variation requires average monitoring
     elif petition.get_day_signature_number() > settings.SIGNATURE_VARIATION_AVERAGE*number_to_compare and number_to_compare != 0:
-        if petition.monitored and petition.monitoring.last().reason.priority == "strong":
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average")) or petition.moderated:
                 return False
         else:
             petition.monitor()
@@ -131,7 +143,7 @@ def check_signature_variation(petition, interval):
     
     # check if the variation requires low monitoring
     elif petition.get_day_signature_number() > settings.SIGNATURE_VARIATION_LOW*number_to_compare and number_to_compare != 0:
-        if petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average"):
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average" or petition.monitoring.last().reason.priority == "low")) or petition.moderated:
                 return False
         else:
             petition.monitor()
@@ -150,43 +162,49 @@ def check_unconfirmed_signatures(petition):
 
     # check if the number of unconfirmed signatures requires critical monitoring (=automatic moderation)
     if unconfirmed_numb > settings.UNCONFIRMED_NUMBER_CRITICAL:
-        petition.moderate()
-        petition.monitor(False)
-        moderation_reason = ModerationReason.objects.create(msg=f"This petition has more than {settings.UNCONFIRMED_NUMBER_CRITICAL} unconfirmed signatures in the last 6h.", visible=True)
-        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-        send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
-        
-        if petition.user:
-            send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+        if petition.moderated:
+            pass
+        else:
+            petition.moderate()
+            petition.monitor(False)
+            moderation_reason = ModerationReason.objects.create(msg=f"This petition has more than {settings.UNCONFIRMED_NUMBER_CRITICAL} unconfirmed signatures in the last 6h.", visible=True)
+            moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+            send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
+            
+            if petition.user:
+                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
         return True
 
     # check if the number of unconfirmed signatures requires strong monitoring
     elif unconfirmed_numb > settings.UNCONFIRMED_NUMBER_STRONG:
-        petition.monitor()
-        monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.UNCONFIRMED_NUMBER_STRONG} unconfirmed signatures in the last 6h.", priority="strong", visible=True)
-        monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-        send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
-        
-        if petition.user:
-            send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
+        if petition.moderated or (petition.monitored and petition.monitoring.last().reason.priority == "strong"):
+            pass
+        else:
+            petition.monitor()
+            monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.UNCONFIRMED_NUMBER_STRONG} unconfirmed signatures in the last 6h.", priority="strong", visible=True)
+            monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+            send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+            
+            if petition.user:
+                send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
         return False
 
     # check if the number of unconfirmed signatures requires average monitoring
     elif unconfirmed_numb > settings.UNCONFIRMED_NUMBER_AVERAGE:
         # average monitoring doesn't replace strong monitoring
-        if petition.monitored and petition.monitoring.last().reason.priority == "strong":
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average")) or petition.moderated:
                 return False
         else:
             petition.monitor()
@@ -197,7 +215,7 @@ def check_unconfirmed_signatures(petition):
     # check if the number of unconfirmed signatures requires low monitoring
     elif unconfirmed_numb > settings.UNCONFIRMED_NUMBER_LOW:
         # low monitoring doesn't replace strong or average monitoring
-        if petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average"):
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average" or petition.monitoring.last().reason.priority == "low")) or petition.moderated:
                 return False
         else:
             petition.monitor()
@@ -212,43 +230,49 @@ def check_unconfirmed_signatures(petition):
 def check_creation_signatures(petition):
     # check if the number of signatures 24h after creation requires critical monitoring (=automatic moderation)
     if petition.get_creation_signature_number() > settings.CREATION_NUMBER_CRITICAL:
-        petition.moderate()
-        petition.monitor(False)
-        moderation_reason = ModerationReason.objects.create(msg=f"This petition has more than {settings.CREATION_NUMBER_CRITICAL} signatures 24h after its creation.", visible=True)
-        moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-        send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
-        
-        if petition.user:
-            send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+        if petition.moderated:
+            pass
+        else:
+            petition.moderate()
+            petition.monitor(False)
+            moderation_reason = ModerationReason.objects.create(msg=f"This petition has more than {settings.CREATION_NUMBER_CRITICAL} signatures 24h after its creation.", visible=True)
+            moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
+            send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
+            
+            if petition.user:
+                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
         return True
 
     # check if the number of signatures 24h after creation requires strong monitoring
     elif petition.get_creation_signature_number() > settings.CREATION_NUMBER_STRONG:
-        petition.monitor()
-        monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.CREATION_NUMBER_STRONG} signatures 24h after its creation.", priority="strong", visible=True)
-        monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-        send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
-        
-        if petition.user:
-            send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
-        elif petition.org:
-            for member in petition.org.members.all():
-                permissions = Permission.objects.get(organization=petition.org, user=member)
-                if permissions:
-                    if permissions.can_modify_permissions:
-                        send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
+        if petition.moderated or (petition.monitored and petition.monitoring.last().reason.priority == "strong"):
+            pass
+        else:
+            petition.monitor()
+            monitoring_reason = MonitoringReason.objects.create(msg=f"This petition has more than {settings.CREATION_NUMBER_STRONG} signatures 24h after its creation.", priority="strong", visible=True)
+            monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
+            send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
+            
+            if petition.user:
+                send_monitoring_mail(petition.user.user.email, petition.user.username, petition, monitoring.reason.msg)
+            elif petition.org:
+                for member in petition.org.members.all():
+                    permissions = Permission.objects.get(organization=petition.org, user=member)
+                    if permissions:
+                        if permissions.can_modify_permissions:
+                            send_monitoring_mail(member.user.email, member.user.username, petition, monitoring.reason.msg)
         return False
 
     # check if the number of signatures 24h after creation requires average monitoring
     elif petition.get_creation_signature_number() > settings.CREATION_NUMBER_AVERAGE:
         # average monitoring doesn't replace strong monitoring
-        if petition.monitored and petition.monitoring.last().reason.priority == "strong":
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average")) or petition.moderated:
                 return False
         else:
             petition.monitor()
@@ -259,7 +283,7 @@ def check_creation_signatures(petition):
     # check if the number of signatures 24h after creation requires low monitoring
     elif petition.get_creation_signature_number() > settings.CREATION_NUMBER_LOW:
         # low monitoring doesn't replace strong or average monitoring
-        if petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average"):
+        if (petition.monitored and (petition.monitoring.last().reason.priority == "strong" or petition.monitoring.last().reason.priority == "average" or petition.monitoring.last().reason.priority == "low")) or petition.moderated:
                 return False
         else:
             petition.monitor()

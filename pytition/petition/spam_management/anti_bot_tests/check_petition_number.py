@@ -22,7 +22,7 @@ def check_petition_number_day(user, orga, request):
         
         # Automatic moderation
         if day_petition_number >= settings.DAY_PETITION_CRITICAL:
-            if settings.DAY_PETITION_CRITICAL > 0:
+            if settings.DAY_PETITION_CRITICAL > 0 and not(user.moderated):
                 user.moderate()
                 user.monitor(False)
                     
@@ -48,7 +48,7 @@ def check_petition_number_day(user, orga, request):
         # strong monitoring
         elif day_petition_number >= settings.DAY_PETITION_STRONG:
             if settings.DAY_PETITION_STRONG > 0:
-                if user.moderated:
+                if user.moderated or (user.monitored and user.monitoring.last().reason.priority == "strong"):
                     pass
                 else:
                     user.monitor()
@@ -60,7 +60,7 @@ def check_petition_number_day(user, orga, request):
         # average monitoring
         elif day_petition_number >= settings.DAY_PETITION_AVERAGE:
             if settings.DAY_PETITION_AVERAGE > 0:
-                if (user.monitored and user.monitoring.last().reason.priority == "strong") or user.moderated:
+                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average")) or user.moderated:
                     pass
                 else:
                     user.monitor()
@@ -70,7 +70,7 @@ def check_petition_number_day(user, orga, request):
         # low monitoring
         elif day_petition_number >= settings.DAY_PETITION_LOW:
             if settings.DAY_PETITION_LOW > 0:
-                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average")) or user.moderated:
+                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average" or user.monitoring.last().reason.priority == "low")) or user.moderated:
                     pass
                 else:
                     user.monitor()
@@ -82,7 +82,7 @@ def check_petition_number_day(user, orga, request):
         day_petition_number = orga.get_day_petition_number_org()
         # automatic moderation
         if day_petition_number >= settings.DAY_PETITION_CRITICAL:
-            if settings.DAY_PETITION_CRITICAL > 0:
+            if settings.DAY_PETITION_CRITICAL > 0 and not(orga.moderated):
                 orga.moderate()
                 orga.monitor(False)
                 User = user.user
@@ -108,7 +108,7 @@ def check_petition_number_day(user, orga, request):
         # strong monitoring
         elif day_petition_number >= settings.DAY_PETITION_STRONG:
             if settings.DAY_PETITION_STRONG > 0:
-                if orga.moderated:
+                if orga.moderated or (orga.monitored and orga.monitoring.last().reason.priority == "strong"):
                     pass
                 else:
                     orga.monitor()
@@ -120,7 +120,7 @@ def check_petition_number_day(user, orga, request):
         # average monitoring
         elif day_petition_number >= settings.DAY_PETITION_AVERAGE:
             if settings.DAY_PETITION_AVERAGE > 0:
-                if (orga.monitored and orga.monitoring.last().reason.priority == "strong") or orga.moderated:
+                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average")) or orga.moderated:
                     pass
                 else:
                     user.monitor()
@@ -130,7 +130,7 @@ def check_petition_number_day(user, orga, request):
         # low monitoring
         elif day_petition_number >= settings.DAY_PETITION_LOW:
             if settings.DAY_PETITION_LOW > 0:
-                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average")) or orga.moderated:
+                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average" or orga.monitoring.last().reason.priority == "low")) or orga.moderated:
                     pass
                 else:
                     orga.monitor()
@@ -147,7 +147,7 @@ def check_mon_petition_number(user, orga):
 
         # automatic moderation
         if nb_monitored_petitions > settings.MONITORED_PETITIONS_CRITICAL:
-            if settings.MONITORED_PETITIONS_CRITICAL > 0:
+            if settings.MONITORED_PETITIONS_CRITICAL > 0 and not(user.moderated):
                 user.moderate()
                 user.monitor(False)
 
@@ -167,7 +167,7 @@ def check_mon_petition_number(user, orga):
         # strong monitoring
         elif nb_monitored_petitions > settings.MONITORED_PETITIONS_STRONG:
             if settings.MONITORED_PETITIONS_STRONG > 0:
-                if user.moderated:
+                if user.moderated or (user.monitored and user.monitoring.last().reason.priority == "strong"):
                     pass
                 else:
                     user.monitor()
@@ -179,7 +179,7 @@ def check_mon_petition_number(user, orga):
         # average monitoring
         elif nb_monitored_petitions > settings.MONITORED_PETITIONS_AVERAGE:
             if settings.MONITORED_PETITIONS_AVERAGE > 0:
-                if (user.monitored and user.monitoring.last().reason.priority == "strong") or user.moderated:
+                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average")) or user.moderated:
                     pass
                 else:
                     user.monitor()
@@ -189,7 +189,7 @@ def check_mon_petition_number(user, orga):
         # low monitoring
         elif nb_monitored_petitions > settings.MONITORED_PETITIONS_LOW:
             if settings.MONITORED_PETITIONS_LOW > 0:
-                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average")) or user.moderated:
+                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average" or user.monitoring.last().reason.priority == "low")) or user.moderated:
                     pass
                 else:
                     user.monitor()
@@ -204,7 +204,7 @@ def check_mon_petition_number(user, orga):
 
         # automatic moderation
         if nb_monitored_petitions > settings.MONITORED_PETITIONS_CRITICAL:
-            if settings.MONITORED_PETITIONS_CRITICAL > 0:
+            if settings.MONITORED_PETITIONS_CRITICAL > 0 and not(orga.moderated):
                 orga.moderate()
                 orga.monitor(False)
 
@@ -224,7 +224,7 @@ def check_mon_petition_number(user, orga):
         # strong monitoring
         elif nb_monitored_petitions > settings.MONITORED_PETITIONS_STRONG:
             if settings.MONITORED_PETITIONS_STRONG > 0:
-                if orga.moderated:
+                if orga.moderated or (orga.monitored and orga.monitoring.last().reason.priority == "strong"):
                     pass
                 else:
                     orga.monitor()
@@ -236,7 +236,7 @@ def check_mon_petition_number(user, orga):
         # average monitoring
         elif nb_monitored_petitions > settings.MONITORED_PETITIONS_AVERAGE:
             if settings.MONITORED_PETITIONS_AVERAGE > 0:
-                if (orga.monitored and orga.monitoring.last().reason.priority == "strong") or orga.moderated:
+                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average")) or orga.moderated:
                     pass
                 else:
                     orga.monitor()
@@ -246,7 +246,7 @@ def check_mon_petition_number(user, orga):
         # low monitoring
         elif nb_monitored_petitions > settings.MONITORED_PETITIONS_LOW:
             if settings.MONITORED_PETITIONS_LOW > 0:
-                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average")) or orga.moderated:
+                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average" or orga.monitoring.last().reason.priority == "low")) or orga.moderated:
                     pass
                 else:
                     orga.monitor()
@@ -261,7 +261,7 @@ def check_user_signature_number(user, orga):
 
         # automatic moderation
         if nb_signatures > settings.SIGNATURES_TOTAL_CRITICAL:
-            if settings.SIGNATURES_TOTAL_CRITICAL > 0:
+            if settings.SIGNATURES_TOTAL_CRITICAL > 0 and not(user.moderated):
                 user.moderate()
                 user.monitor(False)
 
@@ -281,7 +281,7 @@ def check_user_signature_number(user, orga):
         # strong monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_STRONG:
             if settings.SIGNATURES_TOTAL_STRONG > 0:
-                if user.moderated:
+                if user.moderated or (user.monitored and user.monitoring.last().reason.priority == "strong"):
                     pass
                 else:
                     user.monitor()
@@ -293,7 +293,7 @@ def check_user_signature_number(user, orga):
         # average monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_AVERAGE:
             if settings.SIGNATURES_TOTAL_AVERAGE > 0:
-                if (user.monitored and user.monitoring.last().reason.priority == "strong") or user.moderated:
+                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average")) or user.moderated:
                     pass
                 else:
                     user.monitor()
@@ -303,7 +303,7 @@ def check_user_signature_number(user, orga):
         # low monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_LOW:
             if settings.SIGNATURES_TOTAL_LOW > 0:
-                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average")) or user.moderated:
+                if (user.monitored and (user.monitoring.last().reason.priority == "strong" or user.monitoring.last().reason.priority == "average" or user.monitoring.last().reason.priority == "low")) or user.moderated:
                     pass
                 else:
                     user.monitor()
@@ -316,7 +316,7 @@ def check_user_signature_number(user, orga):
 
         # automatic moderation
         if nb_signatures > settings.SIGNATURES_TOTAL_CRITICAL:
-            if settings.SIGNATURES_TOTAL_CRITICAL > 0:
+            if settings.SIGNATURES_TOTAL_CRITICAL > 0 and not(orga.moderated):
                 orga.moderate()
                 orga.monitor(False)
 
@@ -336,7 +336,7 @@ def check_user_signature_number(user, orga):
         # strong monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_STRONG:
             if settings.SIGNATURES_TOTAL_STRONG > 0:
-                if orga.moderated:
+                if orga.moderated or (orga.monitored and orga.monitoring.last().reason.priority == "strong"):
                     pass
                 else:
                     orga.monitor()
@@ -348,7 +348,7 @@ def check_user_signature_number(user, orga):
         # average monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_AVERAGE:
             if settings.SIGNATURES_TOTAL_AVERAGE > 0:
-                if (orga.monitored and orga.monitoring.last().reason.priority == "strong") or orga.moderated:
+                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average")) or orga.moderated:
                     pass
                 else:
                     orga.monitor()
@@ -358,7 +358,7 @@ def check_user_signature_number(user, orga):
         # low monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_LOW:
             if settings.SIGNATURES_TOTAL_LOW > 0:
-                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average")) or orga.moderated:
+                if (orga.monitored and (orga.monitoring.last().reason.priority == "strong" or orga.monitoring.last().reason.priority == "average" or orga.monitoring.last().reason.priority == "low")) or orga.moderated:
                     pass
                 else:
                     orga.monitor()
