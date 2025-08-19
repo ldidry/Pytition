@@ -29,7 +29,12 @@ AKISMET_KEY = AKISMET_SECRET_KEY
 AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
 
 # Key words that trigger monitoring
-FORBIDDEN_WORDS = ["viagra", "casino"]
+FORBIDDEN_WORDS = ["viagra", "casino", "VIAGRA", "CASINO"]
+
+SPAM_DETECTORS = [
+    'petition.spam_management.detectors.keywords_detector.KeywordSpamDetector',
+    'petition.spam_management.detectors.akismet_detector.AkismetSpamDetector',
+]
 
 # Application definition
 
@@ -272,13 +277,13 @@ CREATION_NUMBER_AVERAGE = 10000 #if there are more than 10000 signatures 24h aft
 CREATION_NUMBER_LOW = 1000 #if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority
 
 # Maximum numbers of petitions created in one day by a user or an organization
-DAY_PETITION_CRITICAL = 100 # More than 10 petitions from the same user or orga in one day trigger automatic moderation
+DAY_PETITION_CRITICAL = 10 # More than 10 petitions from the same user or orga in one day trigger automatic moderation
 DAY_PETITION_STRONG = 7 # More than 7 petitions from the same user or orga in one day trigger strong monitoring
 DAY_PETITION_AVERAGE = 6 # More than 6 petitions from the same user or orga in one day trigger average monitoring
 DAY_PETITION_LOW = 5 # More than 5 petitions from the same user or orga in one day trigger low monitoring
 
 # Maximum numbers of monitored or moderated petitions for a user or an organization. Checked at the creation of a petition in views.py
-MONITORED_PETITIONS_CRITICAL = 100 # if a user or an organization has more than 10 moderated or monitored petitions, it is automatically moderated.
+MONITORED_PETITIONS_CRITICAL = 10 # if a user or an organization has more than 10 moderated or monitored petitions, it is automatically moderated.
 MONITORED_PETITIONS_STRONG = 7 # if a user or an organization has more than 7 moderated or monitored petitions, it is monitored with a strong priority.
 MONITORED_PETITIONS_AVERAGE = 5 # if a user or an organization has more than 5 moderated or monitored petitions, it is monitored with an average priority.
 MONITORED_PETITIONS_LOW = 3 # if a user or an organization has more than 3 moderated or monitored petitions, it is monitored with a low priority.

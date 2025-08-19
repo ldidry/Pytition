@@ -1,5 +1,5 @@
-from .models import Petition, Moderation, ModerationReason, Monitoring, MonitoringReason, Permission, Signature
-from .helpers import send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail, send_moderation_mail
+from petition.models import Petition, Moderation, ModerationReason, Monitoring, MonitoringReason, Permission, Signature
+from petition.helpers import send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail, send_moderation_mail
 from django.conf import settings
 from django.shortcuts import render, redirect
 from django.contrib import messages

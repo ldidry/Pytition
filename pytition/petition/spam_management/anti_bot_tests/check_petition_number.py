@@ -1,5 +1,5 @@
-from .models import PytitionUser, Organization, Petition, Moderation, ModerationReason, Monitoring, MonitoringReason, Signature
-from .helpers import send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail, send_moderation_mail
+from petition.models import PytitionUser, Organization, Petition, Moderation, ModerationReason, Monitoring, MonitoringReason, Signature
+from petition.helpers import send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail, send_moderation_mail
 from django.conf import settings
 from django.db.models import Q
 from django.contrib import messages
