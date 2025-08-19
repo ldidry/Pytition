@@ -29,7 +29,7 @@ AKISMET_KEY = AKISMET_SECRET_KEY
 AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
 
 # Key words that trigger monitoring
-FORBIDDEN_WORDS = ["viagra", "casino", "VIAGRA", "CASINO"]
+FORBIDDEN_WORDS = ["viagra", "casino"]
 
 SPAM_DETECTORS = [
     'petition.spam_management.detectors.keywords_detector.KeywordSpamDetector',
