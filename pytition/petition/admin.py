@@ -135,7 +135,7 @@ def moderate_petition(modeladmin, request, queryset):
             moderation_reason = ModerationReason.objects.create(msg="The reason is not specified.", visible=True)
             moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
             if petition.user:
-                send_moderation_mail(element.user.user.email, element.user.username, moderation.reason.msg)
+                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)

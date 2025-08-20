@@ -1113,11 +1113,7 @@ class PetitionCreationWizard(SessionWizardView):
                 check_user_signature_number(pytitionuser, org)
 
                 #FIXME I think new here is better than create
-                petition = Petition.objects.create(title=title, text=message, org=org)
-
-                # store useful data for akismet in the petition model to use them in admin
-                petition.ipaddr = get_client_ip(self.request)
-                petition.user_agent = self.request.META['HTTP_USER_AGENT']
+                petition = Petition.objects.create(title=title, text=message, org=org, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
 
                 # is_spam function from detector launches all the other detectors to detect if a petition is spam
                 # if is_spam returns 2: definite spam, automatic moderation
@@ -1162,11 +1158,7 @@ class PetitionCreationWizard(SessionWizardView):
             check_mon_petition_number(pytitionuser, None)
             check_user_signature_number(pytitionuser, None)
             
-            petition = Petition.objects.create(title=title, text=message, user=pytitionuser)
-
-             # store useful data for akismet in the petition model to use them in admin
-            petition.ipaddr = get_client_ip(self.request)
-            petition.user_agent = self.request.META['HTTP_USER_AGENT']
+            petition = Petition.objects.create(title=title, text=message, user=pytitionuser, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
 
             # is_spam function from detector launches all the other detectors to detect if a petition is spam
             # if is_spam returns 2: definite spam, automatic moderation

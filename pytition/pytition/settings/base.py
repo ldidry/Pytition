@@ -17,15 +17,13 @@ from django.urls import reverse_lazy
 from django.conf import global_settings
 from django.utils.translation import gettext_lazy
 
-from .config import AKISMET_SECRET_KEY
-
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
 
 # Akismet variables
-AKISMET_KEY = AKISMET_SECRET_KEY
+AKISMET_KEY = ""
 AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
 
 # Key words that trigger monitoring
