@@ -193,7 +193,7 @@ def delete_element(modeladmin, request, queryset):
     detail = True
     if request.method == "POST":
         delete_action = request.POST.get('action')
-        for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition']:
+        for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition', 'selected_mon_user', 'selected_mon_orga']:
             if key in request.POST:
                 element_type = key
                 detail = False
@@ -241,13 +241,22 @@ def delete_element(modeladmin, request, queryset):
         if detail == True:
             for element in queryset:
                 if isinstance(element, PytitionUser):
-                    element_type = "selected_user"
+                    if element.moderated:
+                        element_type = "selected_user"
+                    else:
+                        element_type = "selected_mon_user"
 
                 elif isinstance(element, Organization):
-                    element_type = "selected_orga"
+                    if element.moderated:
+                        element_type = "selected_orga"
+                    else:
+                        element_type = "selected_mon_orga"
 
                 elif isinstance(element, Petition):
-                    element_type = "selected_petition"
+                    if element.moderated:
+                        element_type = "selected_petition"
+                    else:
+                        element_type = "selected_mon_petition"
 
         if request.POST.get('confirm') == 'yes':
             for element in queryset:
@@ -1008,18 +1017,20 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             limit_mod_value = request.POST.get('limit_mod')
             limit_mon_value = request.POST.get('limit_mon')
             limit_users_value = request.POST.get('limit_users')
+            limit_mon_users_value = request.POST.get('limit_mon_users')
             limit_orgas_value = request.POST.get('limit_orgas')
+            limit_mon_orgas_value = request.POST.get('limit_mon_orgas')
             action_name = request.POST.get('action')
 
             ### Admin actions ###
-            for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition']:
+            for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition', 'selected_mon_user', 'selected_mon_orga']:
                 # get the queryset with the selected ids depending on the type of element
                 if key in request.POST:
                     selected_ids = request.POST.getlist(key)
-                    if key == "selected_user":
+                    if key == "selected_user" or key == "selected_mon_user":
                         queryset = PytitionUser.objects.filter(pk__in=selected_ids)
                       
-                    elif key == "selected_orga":
+                    elif key == "selected_orga" or key == "selected_mon_orga":
                         queryset = Organization.objects.filter(pk__in=selected_ids)
                    
                     else:
@@ -1087,6 +1098,18 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                         mod_users = self.get_moderated_users(request, limit_users_value),
                     )
 
+            # update the context with the limit of monitored users to be displayed
+            if limit_mon_users_value:
+                # to display all monitored petitions
+                if limit_mon_users_value == "None":
+                    limit_mon_users_value = None
+                else:
+                    limit_mon_users_value = int(limit_mon_users_value)
+                    
+                context.update(
+                        mon_users = self.get_monitored_users(request, limit_mon_users_value),
+                    )
+
             # update the context with the limit of moderated organizations to be displayed
             if limit_orgas_value:
                 # to display all monitored petitions
@@ -1097,6 +1120,18 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                    
                 context.update(
                         mod_organizations = self.get_moderated_organizations(request, limit_orgas_value),
+                    )
+
+            # update the context with the limit of monitored organizations to be displayed
+            if limit_mon_orgas_value:
+                # to display all monitored petitions
+                if limit_mon_orgas_value == "None":
+                    limit_mon_orgas_value = None
+                else:
+                    limit_mon_orgas_value = int(limit_mon_orgas_value)
+                   
+                context.update(
+                        mon_organizations = self.get_monitored_organizations(request, limit_mon_orgas_value),
                     )
                   
             # reload the page to display the tables with the chosen limit

@@ -4,7 +4,7 @@
         <h1>Are you sure you want to delete these elements ?</h1>
 
 
-        {%if type == 'selected_user'%}
+        {%if type == 'selected_user' or type == 'selected_mon_user'%}
             <table class="adminlist" id="userTable">  
                 <thead>
                     <tr>
@@ -29,7 +29,7 @@
                     {%endfor%}
                 </tbody>
             </table>
-        {%elif type == 'selected_orga'%}
+        {%elif type == 'selected_orga' or type == 'selected_mon_orga' %}
             <table class="adminlist" id="userTable">  
                 <thead>
                     <tr>
