@@ -105,28 +105,24 @@
 
 </script>
 
-<style>
-    select, input[type="submit"] {
-        height: 30px;
-        line-height: 0;
-        vertical-align: bottom;
-    }
-
-    input[type="checkbox"] {
-        vertical-align: bottom;
-    }
-    
-</style>
-
 {% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/custom_admin_style.css' %}">
+{% endblock %}
+
 {% csrf_token %}
 {% block content %}
-<h1 style="font-size: 40">Spam monitoring page</h1>
 
-<div style="background-color: rgb(222, 239, 239); padding: 30; margin-top: 20px; border-radius: 5px;">
-    <h2 style="font-size: 30; margin-top: 0">Moderation variables</h2>
+<h1>Spam monitoring page</h1>
 
-    <p>These variables are used to test for bots and spam in petitions and their associated signatures.
+<div id="section">
+    <h2 id="title">Moderation variables</h2>
+
+    <p>
+        These variables are used to test for bots and spam in petitions and their associated signatures.
         You can find and modify their values in <strong>pytition/pytition/settings/base.py</strong>.
     </p>
 
@@ -134,8 +130,8 @@
 
     <div id = "mod_variables">
 
-        <div style="padding-bottom: 10;">
-            <h2 style="font-size: 20px;">Cron commands</h2>
+        <div id="subsection1">
+            <h2>Cron commands</h2>
             <p>
                 Petitions require their signatures to be checked periodically to avoid spam. 
                 You can change this and make the verification at each signatures by using the <strong>switch check signatures at creation</strong> action in petitions tables. <br>
@@ -153,8 +149,8 @@
     </p>
         </div>
 
-        <div style="padding-bottom: 10;">
-            <h2 style="font-size: 20px;">Number of signatures from the same IP address</h2>
+        <div id="subsection1">
+            <h2>Number of signatures from the same IP address</h2>
             <p>These variables are used in the class PetitionCreationWizard(SessionWizardView) in <strong>pytition/petition/views.py</strong>.</p>
             
             <table class="adminlist">  
@@ -180,18 +176,18 @@
         </div>
         
 
-        <div style="padding-bottom: 10;">
-            <h2 style="font-size: 20px;">Monitoring variables</h2>
+        <div id="subsection1">
+            <h2>Monitoring variables</h2>
             <p>The variables defined as VARIABLE_PRIORITY trigger monitoring with said priority. 
                 Four types of monitoring are defined: </p>
                
-                <p style="background-color: white; width: 1000; text-align: center;">Critical: the petition is moderated, <strong>emails</strong> are sent to admin and owner.</p>
-                <p style="background-color: #ffa7a7; width: 1000; text-align: center;">Strong: the petition is monitored with a strong priority, <strong>emails</strong> are sent to admin and user, display in admin and owner dashboard.</p>
-                <p style="background-color: #ffd2a7; width: 1000; text-align: center;">Average: the petition is monitored with an average priority, display in admin and owner dashboard.</p>
-                <p style="background-color: #ffffa7; width: 1000; text-align: center;">Low: the petition is monitored with a low priority, display in admin.</p>  
+                <p id="white_description">Critical: the petition is moderated, <strong>emails</strong> are sent to admin and owner.</p>
+                <p id="red_description">Strong: the petition is monitored with a strong priority, <strong>emails</strong> are sent to admin and user, display in admin and owner dashboard.</p>
+                <p id="orange_description">Average: the petition is monitored with an average priority, display in admin and owner dashboard.</p>
+                <p id="yellow_description">Low: the petition is monitored with a low priority, display in admin.</p>  
         </div>
 
-        <h2 style="font-size: 20px;">Monitoring of users and organizations</h2>
+        <h2 id="subtitle">Monitoring of users and organizations</h2>
         <p>
             These variables are used in functions in <strong>pytition/petition/spam_management/anti_bot_tests/check_petition_number.py</strong>. <br>
             These functions are called <strong>pytition/petition/views.py</strong> to monitor users and organizations.
@@ -199,24 +195,24 @@
 
 
 
-        <div style="padding-left: 20; padding-bottom: 20;">
+        <div id="subsection2">
             <h2>Number of petitions in one day</h2>
             
             <table class="adminlist" width="60%">  
                 <thead>
                     <tr>
                         <th>DAY_PETITION_CRITICAL</th>
-                        <th style="background-color: #ffa7a7;">DAY_PETITION_STRONG</th>
-                        <th style="background-color: #ffd2a7;">DAY_PETITION_AVERAGE</th>
-                        <th style="background-color: #ffffa7;">DAY_PETITION_LOW</th>
+                        <th id="red">DAY_PETITION_STRONG</th>
+                        <th id="orange">DAY_PETITION_AVERAGE</th>
+                        <th id="yellow">DAY_PETITION_LOW</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>{{day_petition_critical}}</td>
-                        <td style="background-color: #ffa7a7;">{{day_petition_strong}}</td>
-                        <td style="background-color: #ffd2a7;">{{day_petition_average}}</td>
-                        <td style="background-color: #ffffa7;">{{day_petition_low}}</td>
+                        <td id="red">{{day_petition_strong}}</td>
+                        <td id="orange">{{day_petition_average}}</td>
+                        <td id="yellow">{{day_petition_low}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -232,17 +228,17 @@
                 <thead>
                     <tr>
                         <th>MONITORED_PETITIONS_CRITICAL</th>
-                        <th style="background-color: #ffa7a7;">MONITORED_PETITIONS_STRONG</th>
-                        <th style="background-color: #ffd2a7;">MONITORED_PETITIONS_AVERAGE</th>
-                        <th style="background-color: #ffffa7;">MONITORED_PETITIONS_LOW</th>
+                        <th id="red">MONITORED_PETITIONS_STRONG</th>
+                        <th id="orange">MONITORED_PETITIONS_AVERAGE</th>
+                        <th id="yellow">MONITORED_PETITIONS_LOW</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>{{monitored_petitions_critical}}</td>
-                        <td style="background-color: #ffa7a7;">{{monitored_petitions_strong}}</td>
-                        <td style="background-color: #ffd2a7;">{{monitored_petitions_average}}</td>
-                        <td style="background-color: #ffffa7;">{{monitored_petitions_low}}</td>
+                        <td id="red">{{monitored_petitions_strong}}</td>
+                        <td id="orange">{{monitored_petitions_average}}</td>
+                        <td id="yellow">{{monitored_petitions_low}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -258,17 +254,17 @@
                 <thead>
                     <tr>
                         <th>SIGNATURES_TOTAL_CRITICAL</th>
-                        <th style="background-color: #ffa7a7;">SIGNATURES_TOTAL_STRONG</th>
-                        <th style="background-color: #ffd2a7;">SIGNATURES_TOTAL_AVERAGE</th>
-                        <th style="background-color: #ffffa7;">SIGNATURES_TOTAL_LOW</th>
+                        <th id="red">SIGNATURES_TOTAL_STRONG</th>
+                        <th id="orange">SIGNATURES_TOTAL_AVERAGE</th>
+                        <th id="yellow">SIGNATURES_TOTAL_LOW</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>{{signatures_total_critical}}</td>
-                        <td style="background-color: #ffa7a7;">{{signatures_total_strong}}</td>
-                        <td style="background-color: #ffd2a7;">{{signatures_total_average}}</td>
-                        <td style="background-color: #ffffa7;">{{signatures_total_low}}</td>
+                        <td id="red">{{signatures_total_strong}}</td>
+                        <td id="orange">{{signatures_total_average}}</td>
+                        <td id="yellow">{{signatures_total_low}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -279,30 +275,30 @@
             </p>
     </div>
 
-    <h2 style="font-size: 20px;">Monitoring of petitions</h2>
+    <h2 id="subtitle">Monitoring of petitions</h2>
     <p>
         These variables are used in functions in <strong>pytition/petition/spam_management/anti_bot_tests/check_signature_number.py</strong>. <br> 
         These functions are called <strong>pytition/petition/views.py</strong> to monitor petitions.
     </p>
 
-    <div style="padding-left: 20;">
+    <div id="subsection2">
             <h2>Signature variation</h2>
 
             <table class="adminlist" width="60%">  
                 <thead>
                     <tr>
                         <th>SIGNATURE_VARIATION_CRITICAL</th>
-                        <th style="background-color: #ffa7a7;">SIGNATURE_VARIATION_STRONG</th>
-                        <th style="background-color: #ffd2a7;">SIGNATURE_VARIATION_AVERAGE</th>
-                        <th style="background-color: #ffffa7;">SIGNATURE_VARIATION_LOW</th>
+                        <th id="red">SIGNATURE_VARIATION_STRONG</th>
+                        <th id="orange">SIGNATURE_VARIATION_AVERAGE</th>
+                        <th id="yellow">SIGNATURE_VARIATION_LOW</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>{{signature_variation_critical}}</td>
-                        <td style="background-color: #ffa7a7;">{{signature_variation_strong}}</td>
-                        <td style="background-color: #ffd2a7;">{{signature_variation_average}}</td>
-                        <td style="background-color: #ffffa7;">{{signature_variation_low}}</td>
+                        <td id="red">{{signature_variation_strong}}</td>
+                        <td id="orange">{{signature_variation_average}}</td>
+                        <td id="yellow">{{signature_variation_low}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -319,17 +315,17 @@
                 <thead>
                     <tr>
                         <th>SIGNATURE_NUMBER_CRITICAL</th>
-                        <th style="background-color: #ffa7a7;">SIGNATURE_NUMBER_STRONG</th>
-                        <th style="background-color: #ffd2a7;">SIGNATURE_NUMBER_AVERAGE</th>
-                        <th style="background-color: #ffffa7;">SIGNATURE_NUMBER_LOW</th>
+                        <th id="red">SIGNATURE_NUMBER_STRONG</th>
+                        <th id="orange">SIGNATURE_NUMBER_AVERAGE</th>
+                        <th id="yellow">SIGNATURE_NUMBER_LOW</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>{{signature_number_critical}}</td>
-                        <td style="background-color: #ffa7a7;">{{signature_number_strong}}</td>
-                        <td style="background-color: #ffd2a7;">{{signature_number_average}}</td>
-                        <td style="background-color: #ffffa7;">{{signature_number_low}}</td>
+                        <td id="red">{{signature_number_strong}}</td>
+                        <td id="orange">{{signature_number_average}}</td>
+                        <td id="yellow">{{signature_number_low}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -345,17 +341,17 @@
                 <thead>
                     <tr>
                         <th>UNCONFIRMED_NUMBER_CRITICAL</th>
-                        <th style="background-color: #ffa7a7;">UNCONFIRMED_NUMBER_STRONG</th>
-                        <th style="background-color: #ffd2a7;">UNCONFIRMED_NUMBER_AVERAGE</th>
-                        <th style="background-color: #ffffa7;">UNCONFIRMED_NUMBER_LOW</th>
+                        <th id="red">UNCONFIRMED_NUMBER_STRONG</th>
+                        <th id="orange">UNCONFIRMED_NUMBER_AVERAGE</th>
+                        <th id="yellow">UNCONFIRMED_NUMBER_LOW</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>{{unconfirmed_signature_critical}}</td>
-                        <td style="background-color: #ffa7a7;">{{unconfirmed_signature_strong}}</td>
-                        <td style="background-color: #ffd2a7;">{{unconfirmed_signature_average}}</td>
-                        <td style="background-color: #ffffa7;">{{unconfirmed_signature_low}}</td>
+                        <td id="red">{{unconfirmed_signature_strong}}</td>
+                        <td id="orange">{{unconfirmed_signature_average}}</td>
+                        <td id="yellow">{{unconfirmed_signature_low}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -372,17 +368,17 @@
                 <thead>
                     <tr>
                         <th>CREATION_NUMBER_CRITICAL</th>
-                        <th style="background-color: #ffa7a7;">CREATION_NUMBER_STRONG</th>
-                        <th style="background-color: #ffd2a7;">CREATION_NUMBER_AVERAGE</th>
-                        <th style="background-color: #ffffa7;">CREATION_NUMBER_LOW</th>
+                        <th id="red">CREATION_NUMBER_STRONG</th>
+                        <th id="orange">CREATION_NUMBER_AVERAGE</th>
+                        <th id="yellow">CREATION_NUMBER_LOW</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td>{{signature_at_creation_critical}}</td>
-                        <td style="background-color: #ffa7a7;">{{signature_at_creation_strong}}</td>
-                        <td style="background-color: #ffd2a7;">{{signature_at_creation_average}}</td>
-                        <td style="background-color: #ffffa7;">{{signature_at_creation_low}}</td>
+                        <td id="red">{{signature_at_creation_strong}}</td>
+                        <td id="orange">{{signature_at_creation_average}}</td>
+                        <td id="yellow">{{signature_at_creation_low}}</td>
                     </tr>
                 </tbody>
             </table>
@@ -397,9 +393,9 @@
 
 </div>
 
-<div style="background-color: rgb(222, 239, 239); padding: 30; margin-top: 20px; border-radius: 5px;">
+<div id="section">
     <table>
-        <h2 style="font-size: 30; margin-top: 0">Moderated users</h2>
+        <h2 id="title">Moderated users</h2>
 
         <h2>Available actions</h2>
         <ul>
@@ -409,33 +405,33 @@
 
         <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="Search for users..">
 
-        <form method="post" style="display: flex;">
+        <form method="post">
             {% csrf_token %}
-            <select name="limit_users" style="margin-left: 50;">
+            <select name="limit_users">
                 <option value="{{ 50 }}">display 50</option>
                 <option value="{{ 200 }}">display 200</option>
                 <option value="{{ 500 }}">display 500</option>
                 <option value="None">display all</option>
             </select>
-            <input type="submit" value="Submit" style="margin-left:5;">
+            <input type="submit" value="Submit">
         </form>
 
 
         <form method="post" id="action_user">
             {% csrf_token %}
-            <select name="action" style="margin-left: 50;">
+            <select name="action">
                     {% for action_name in actions_user %}
                         <option value="{{ action_name }}">{{ action_name }}</option>
                     {% endfor %}
             </select>
-            <input type="submit" value="Send" style="margin-left:5">
+            <input type="submit" value="Send">
 
             <p>
                 <input type="checkbox" onclick="toggle(this, 'selected_user');" /> Select All<br />
             </p>
     </table>
 
-        <table class="adminlist" id="userTable" style="display: block; max-height: 500px; overflow: auto;" width="100%">  
+        <table class="adminlist" id="userTable" width="100%">  
             <thead>
                 <tr>
                     <th>Selection</th>
@@ -460,7 +456,7 @@
                     </tr>
                         {% empty %}
                     <tr>
-                        <td colspan="7" style="text-align: center;">No moderated users.</td>
+                        <td colspan="7" id="no_element">No moderated users.</td>
                     </tr>
                 {% endfor %}
             </tbody>
@@ -468,9 +464,9 @@
     </form>
 </div>
 
-<div style="background-color: rgb(222, 239, 239); padding: 30; margin-top: 20px; border-radius: 5px;">
+<div id="section">
     <table>
-        <h2 style="font-size: 30; margin-top: 0">Monitored users</h2>
+        <h2 id="title">Monitored users</h2>
 
         <h2>Available actions</h2>
         <ul>
@@ -481,40 +477,40 @@
 
         <h2>Monitoring priority</h2>
         <ul>
-            <li style="background-color: #ffa7a7; width: 60; text-align: center;">Strong</li>
-            <li style="background-color: #ffd2a7; width: 60; text-align: center;">Average</li>
-            <li style="background-color: #ffffa7; width: 60; text-align: center;">Low</li>
+            <li id="red_priority">Strong</li>
+            <li id="orange_priority">Average</li>
+            <li id="yellow_priority">Low</li>
         </ul>
 
         <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="Search for users..">
 
         <form method="post">
             {% csrf_token %}
-            <select name="limit_mon_users" style="margin-left: 50;">
+            <select name="limit_mon_users">
                 <option value="{{ 50 }}">display 50</option>
                 <option value="{{ 200 }}">display 200</option>
                 <option value="{{ 500 }}">display 500</option>
                 <option value="None">display all</option>
             </select>
-            <input type="submit" value="Submit" style="margin-left:5;">
+            <input type="submit" value="Submit">
         </form>
 
 
         <form method="post" id="action_user_mon">
             {% csrf_token %}
-            <select name="action" style="margin-left: 50;">
+            <select name="action">
                     {% for action_name in actions_mon_user %}
                         <option value="{{ action_name }}">{{ action_name }}</option>
                     {% endfor %}
             </select>
-            <input type="submit" value="Send" style="margin-left:5">
+            <input type="submit" value="Send">
 
             <p>
                 <input type="checkbox" onclick="toggle(this, 'selected_mon_user');" /> Select All<br />
             </p>
     </table>
 
-            <table class="adminlist" id="userTable" style="display: block; max-height: 500px; overflow: auto;">  
+            <table class="adminlist" id="userTable" width="100%">  
                 <thead>
                     <tr>
                         <th>Selection</th>
@@ -539,7 +535,7 @@
                         </tr>
                             {% empty %}
                         <tr>
-                            <td colspan="7" style="text-align: center;">No monitored users.</td>
+                            <td colspan="7" id="no_element">No monitored users.</td>
                         </tr>
                     {% endfor %}
                 </tbody>
@@ -547,9 +543,9 @@
         </form>
 </div>
 
-<div style="background-color: rgb(222, 239, 239); padding: 30; margin-top: 20px; border-radius: 5px;">
+<div id="section">
     <table>
-        <h2 style="font-size: 30; margin-top: 0">Monitored petitions</h2>
+        <h2 id="title">Monitored petitions</h2>
 
         <h2>Available actions</h2>
         <ul>
@@ -562,32 +558,32 @@
 
         <h2>Monitoring priority</h2>
         <ul>
-            <li style="background-color: #ffa7a7; width: 60; text-align: center;">Strong</li>
-            <li style="background-color: #ffd2a7; width: 60; text-align: center;">Average</li>
-            <li style="background-color: #ffffa7; width: 60; text-align: center;">Low</li>
+            <li id="red_priority">Strong</li>
+            <li id="orange_priority">Average</li>
+            <li id="yellow_priority">Low</li>
         </ul>
 
         <input type="text" id="searchMonPetition" onkeyup="searchBar('mon_petition')" placeholder="Search for petitions..">
 
         <form method="post">
             {% csrf_token %}
-            <select name="limit_mon" style="margin-left: 50;">
+            <select name="limit_mon">
                 <option value="{{ 50 }}">display 50</option>
                 <option value="{{ 200 }}">display 200</option>
                 <option value="{{ 500 }}">display 500</option>
                 <option value="None">display all</option>
             </select>
-            <input type="submit" value="Submit" style="margin-left:5;">
+            <input type="submit" value="Submit">
         </form>
 
         <form method="post" id="action_mon_petition">
             {% csrf_token %}
-            <select name="action" style="margin-left: 50;">
+            <select name="action">
                 {% for action_name in actions_mon_petition %}
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send" style="margin-left:5">
+            <input type="submit" value="Send">
 
             <p>
                 <input type="checkbox" onclick="toggle(this, 'selected_mon_petition');" /> Select All<br />
@@ -595,7 +591,7 @@
 
     </table>
 
-    <table class="adminlist" id="monPetitionTable" style="display: block; max-height: 500px; overflow: auto;">  
+    <table class="adminlist" id="monPetitionTable" width="100%">  
         <thead>
             <tr>
                 <th>Selection</th>
@@ -630,7 +626,7 @@
             </tr>
                 {% empty %}
             <tr>
-                <td colspan="10" style="text-align: center;">No monitored petitions.</td>
+                <td colspan="10" id="no_element">No monitored petitions.</td>
             </tr>
             {% endfor %}
         </tbody>
@@ -638,9 +634,9 @@
 </form>
 </div>
 
-<div style="background-color: rgb(222, 239, 239); padding: 30; margin-top: 20px; border-radius: 5px;">
+<div id="section">
     <table>
-        <h2 style="font-size: 30; margin-top: 0">Moderated organizations</h2>
+        <h2 id="title">Moderated organizations</h2>
 
         <h2>Available actions</h2>
         <ul>
@@ -652,23 +648,23 @@
 
         <form method="post">
             {% csrf_token %}
-                <select name="limit_orgas" style="margin-left: 50;">
+                <select name="limit_orgas">
                     <option value="{{ 50 }}">display 50</option>
                     <option value="{{ 200 }}">display 200</option>
                     <option value="{{ 500 }}">display 500</option>
                     <option value="None">display all</option>
                 </select>
-                <input type="submit" value="Submit" style="margin-left:5;">
+                <input type="submit" value="Submit">
         </form>
 
         <form method="post" id="action_orga">
             {% csrf_token %}
-            <select name="action" style="margin-left: 50;">
+            <select name="action">
                 {% for action_name in actions_org %}
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send" style="margin-left:5">
+            <input type="submit" value="Send">
 
             <p>
                 <input type="checkbox" onclick="toggle(this, 'selected_orga');" /> Select All<br />
@@ -676,7 +672,7 @@
 
         </table>
 
-        <table class="adminlist" id="orgTable" style="display: block; max-height: 500px; overflow: auto;">  
+        <table class="adminlist" id="orgTable" width="100%">  
             <thead>
                 <tr>
                     <th>Selection</th>
@@ -703,7 +699,7 @@
                 </tr>
                     {% empty %}
                 <tr>
-                    <td colspan="8" style="text-align: center;">No moderated organizations.</td>
+                    <td colspan="8" id="no_element">No moderated organizations.</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -711,9 +707,9 @@
         </form>
 </div>
 
-<div style="background-color: rgb(222, 239, 239); padding: 30; margin-top: 20px; border-radius: 5px;">
+<div id="section">
     <table>
-        <h2 style="font-size: 30; margin-top: 0">Monitored organizations</h2>
+        <h2 id="title">Monitored organizations</h2>
 
         <h2>Available actions</h2>
         <ul>
@@ -726,30 +722,30 @@
 
         <form method="post">
             {% csrf_token %}
-                <select name="limit_mon_orgas" style="margin-left: 50;">
+                <select name="limit_mon_orgas">
                     <option value="{{ 50 }}">display 50</option>
                     <option value="{{ 200 }}">display 200</option>
                     <option value="{{ 500 }}">display 500</option>
                     <option value="None">display all</option>
                 </select>
-                <input type="submit" value="Submit" style="margin-left:5;">
+                <input type="submit" value="Submit">
         </form>
 
         <form method="post" id="action_orga_mon">
             {% csrf_token %}
-            <select name="action" style="margin-left: 50;">
+            <select name="action">
                 {% for action_name in actions_mon_org %}
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send" style="margin-left:5">
+            <input type="submit" value="Send">
             
             <p>
                 <input type="checkbox" onclick="toggle(this, 'selected_mon_orga');" /> Select All<br />
             </p>
     </table>
 
-        <table class="adminlist" id="orgTable" style="display: block; max-height: 500px; overflow: auto;">  
+        <table class="adminlist" id="orgTable" width="100%">  
             <thead>
                 <tr>
                     <th>Selection</th>
@@ -778,7 +774,7 @@
                 </tr>
                     {% empty %}
                 <tr>
-                    <td colspan="9" style="text-align: center;">No monitored organizations.</td>
+                    <td colspan="9" id="no_element">No monitored organizations.</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -786,9 +782,9 @@
         </form>
 </div>
 
-<div style="background-color: rgb(222, 239, 239); padding: 30; margin-top: 20px; border-radius: 5px;">
+<div id="section">
     <table>
-        <h2 style="font-size: 30; margin-top: 0">Moderated petitions</h2>
+        <h2 id="title">Moderated petitions</h2>
 
         <h2>Available actions</h2>
         <ul>
@@ -803,23 +799,23 @@
 
         <form method="post">
             {% csrf_token %}
-            <select name="limit_mod" style="margin-left: 50;">
+            <select name="limit_mod">
                 <option value="{{ 50 }}">display 50</option>
                 <option value="{{ 200 }}">display 200</option>
                 <option value="{{ 500 }}">display 500</option>
                 <option value="None">display all</option>
             </select>
-            <input type="submit" value="Submit" style="margin-left:5;">
+            <input type="submit" value="Submit">
         </form>
 
         <form method="post" id="action_mod_petition">
             {% csrf_token %}
-            <select name="action" style="margin-left: 50;">
+            <select name="action">
                 {% for action_name in actions_mod_petitions %}
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send" style="margin-left:5;">
+            <input type="submit" value="Send">
 
             <p>
                 <input type="checkbox" onclick="toggle(this, 'selected_petition');" /> Select All<br />
@@ -827,7 +823,7 @@
 
     </table>
 
-        <table class="adminlist" id="modPetitionTable" style="display: block; max-height: 500px; overflow: auto;">  
+        <table class="adminlist" id="modPetitionTable" width="100%">  
             <thead>
                 <tr>
                     <th>Selection</th>
@@ -864,7 +860,7 @@
                 </tr>
                     {% empty %}
                 <tr>
-                    <td colspan="11" style="text-align: center;">No moderated petitions.</td>
+                    <td colspan="11" id="no_element">No moderated petitions.</td>
                 </tr>
                 {% endfor %}
             </tbody>
