@@ -85,7 +85,7 @@ li[id="yellow_priority"] {
     text-align: center;
 }
 
-table[class=adminlist] {
+table[id="userTable"], table[id="monPetitionTable"], table[id="orgTable"], table[id="modPetitionTable"] {
     display: block; 
     max-height: 500px; 
     overflow: auto;
