@@ -9,11 +9,15 @@ input[type="checkbox"] {
 }
 
 input[type="submit"] {
-    margin-left:5
+    margin-left:5;
 }
 
-select {
+select:not([id="detail_actions"]) {
     margin-left: 50;
+}
+
+select[id="detail_actions"] {
+    margin-left: 0;
 }
 
 h1 {

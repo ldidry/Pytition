@@ -1,73 +1,106 @@
 <form method="post">
     {% extends "admin/base_site.html" %}
+    {% load static %}
+
+    {% block extrahead %}
+        {{ block.super }}
+        <link rel="stylesheet" href="{% static 'css/custom_admin_style.css' %}">
+    {% endblock %}
+
     {% csrf_token %}
     {% block content %}
-        <h1>Organization detail</h1>
+        <h1>Organization detail: {{org.name}}</h1>
 
-        <h2>Basic information</h2>
-        <p>Name: {{name}}</p>
+        <div id="section">
+            <h2 id="title">Basic information</h2>
+            <p>Name: {{org.name}}</p>
 
-        <h2>Members list</h2>
-        <p>These users belong to this organization:</p>
+            <h2 id="table">Members list</h2>
+            <p>These users belong to this organization:</p>
 
-        <table class="adminlist" id="userTable">  
-            <thead>
-                <tr>
-                    <th>Members</th>
-                </tr>
-            </thead>
-            <tbody>
-                {%for member in members%}
+            <table class="adminlist" id="userTable">  
+                <thead>
                     <tr>
-                        <td><a href="{% url 'admin:custom_user_detail' member.id %}">{{member}}</a></td>
+                        <th>Full name</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Number of petitions</th>
+                        <th>Total number of signatures</th>
                     </tr>
-                {%endfor%}
-            </tbody>
-        <table>
-
-        <h2>Petition list</h2>
-        <p>The organization has created these petitions:</p>
-
-        <table class="adminlist" id="userTable">  
-            <thead>
-                <tr>
-                    <th>Petition</th>
-                    <th>Beginning of the petition content</th>
-                </tr>
-            </thead>
-            <tbody>
-                {%for petition in petitions%}
-                    <tr>
-                        <td><a href="{% url 'admin:custom_petition_detail' petition org.id 'org'%}">{{petition.title}}</a></td>
-                        <td>{{petition.cut_text_str}}</td>
-                    </tr>
-                    {% empty %}
+                </thead>
+                <tbody>
+                    {%for member in members%}
                         <tr>
-                            <td colspan="4">This organization hasn't created any petition yet.</td>
+                            <td><a href="{% url 'admin:custom_user_detail' member.user_id %}">{{member}}</a></td>
+                            <td>{{member.username}}</td>
+                            <td>{{member.user.email}}</td>
+                            <td>{{member.num_petitions}}</td>
+                            <td>{{member.num_signatures}}</td>
                         </tr>
-                {%endfor%}
-            </tbody>
-        <table>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
 
-        <h2>Moderation and monitoring</h2>
-        {%if moderated%}
-            <p>Moderated: {{mod_reason}}</p>
-        {%else%}
-            <p>This organization is not moderated.</p>
-        {%endif%}
+        <div id="section">
+            <h2 id="title">Petition list</h2>
+            <p>The organization has created these petitions:</p>
 
-        <h2>Actions</h2>
+            <table class="adminlist" id="userTable">  
+                <thead>
+                    <tr>
+                        <th>Petition</th>
+                        <th>Beginning of the petition content</th>
+                        <th>Number of signatures</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for petition in petitions%}
+                        <tr>
+                            <td><a href="{% url 'admin:custom_petition_detail' petition org.id 'org'%}">{{petition.title}}</a></td>
+                            <td>{{petition.cut_text_str}}</td>
+                            <td>{{petition.num_signatures}}</td>
+                        </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">This organization hasn't created any petition yet.</td>
+                            </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
 
-        <p>
-           -<strong>Demoderate organization</strong>: demoderate the organization. <br>
-           -<strong>Delete organization</strong>: delete the organization. 
-        </p>
+        <div id="section">
+            <h2 id="title">Moderation and monitoring</h2>
+            {%if org.moderated%}
+                <p>Moderated: {{mod_reason}}</p>
+            {%elif org.monitored%}
+                <p>Monitored: {{mon_reason}}</p>
+            {%else%}
+                <p>This organization is neither moderated nor monitored.</p>
+            {%endif%}
 
-        <select name="action">
-            {% for action_name in actions_org %}
-                <option value="{{ action_name }}">{{ action_name }}</option>
-            {% endfor %}
-        </select>
-        <input type="submit" value="Send" style="margin-left:5">
+            <h2>Actions</h2>
+
+            {% if org.moderated %}
+                <ul>
+                    <li><strong>Demoderate organization</strong></li>
+                    <li><strong>Delete organization</strong></li>
+                </ul>
+            {% elif org.monitored %}
+                <ul>
+                    <li><strong>Demonitor organization</strong></li>
+                    <li><strong>Moderate organization</strong></li>
+                    <li><strong>Delete organization</strong></li>
+                </ul>
+            {% endif %}
+
+            <select name="action" id="detail_actions">
+                {% for action_name in actions_org %}
+                    <option value="{{ action_name }}">{{ action_name }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Send">
+        </div>
 
     {%endblock%}

@@ -1,99 +1,130 @@
 <form method="post">
     {% extends "admin/base_site.html" %}
+    {% load static %}
+
+    {% block extrahead %}
+        {{ block.super }}
+        <link rel="stylesheet" href="{% static 'css/custom_admin_style.css' %}">
+    {% endblock %}
+
     {% csrf_token %}
     {% block content %}
-        <h1>User detail</h1>
+    
+        <h1>User detail: {{user.user.username}}</h1>
 
-        <h2>Basic information</h2>
+        <div id="section">
+            <h2 id="title">Basic information</h2>
 
-        <table class="adminlist" id="userTable">  
-            <thead>
-                <tr>
-                    <th>Username</th>
-                    <th>Full name</th>
-                    <th>email</th>
-                <tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>{{username}}</td>
-                    <td>{{name}}</td>
-                    <td>{{email}}</td>
-                <tr>
-            </tbody>
-        <table>
-
-        <h2>Relevant dates</h2>
-        <p>Last connexion</p>
-        <p>Registration date</p>
-
-        <h2>Organizations list</h2>
-        <p>The user belongs to these organizations:</p>
-
-        <table class="adminlist" id="userTable">  
-            <thead>
-                <tr>
-                    <th>Organization</th>
-                </tr>
-            </thead>
-            <tbody>
-                {%for org in orga%}
+            <table class="adminlist" id="userTableDetail">  
+                <thead>
                     <tr>
-                        <td><a href="{% url 'admin:custom_org_detail' org %}">{{org}}</a></td>
-                    </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="4">This user doesn't belong to any organization.</td>
-                        </tr>
-                {%endfor%}
-            </tbody>
-        <table>
-
-        <h2>Petition list</h2>
-        <p>The user has created these petitions:</p>
-
-        <table class="adminlist" id="userTable">  
-            <thead>
-                <tr>
-                    <th>Petition</th>
-                    <th>Beginning of the petition content</th>
-                </tr>
-            </thead>
-            <tbody>
-                {%for petition in petitions%}
+                        <th>Username</th>
+                        <th>Full name</th>
+                        <th>Email</th>
+                        <th>Number of petitions</th>
+                        <th>Total number of signatures</th>
                     <tr>
-                        <td><a href="{% url 'admin:custom_petition_detail' petition user.id 'user'%}">{{petition.title}}</a></td>
-                        <td>{{petition.cut_text_str}}</td>
-                    </tr>
-                    {% empty %}
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{user.user.username}}</td>
+                        <td>{{name}}</td>
+                        <td>{{user.user.email}}</td>
+                        <td>{{num_petitions}}</td>
+                        <td>{{num_signatures}}</td>
+                    <tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div id="section">
+            <h2 id="title">Organizations list</h2>
+            <p>The user belongs to these organizations:</p>
+
+                <table class="adminlist" id="userTable">  
+                    <thead>
                         <tr>
-                            <td colspan="4">This user hasn't created any petition yet.</td>
+                            <th>Organization</th>
+                            <th>Number of petitions</th>
+                            <th>Total number of signatures</th>
                         </tr>
-                {%endfor%}
-            </tbody>
-        <table>
+                    </thead>
+                    <tbody>
+                        {%for org in orga%}
+                            <tr>
+                                <td><a href="{% url 'admin:custom_org_detail' org %}">{{org}}</a></td>
+                                <td>{{org.num_petitions}}</td>
+                                <td>{{org.num_signatures}}</td>
+                            </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4">This user doesn't belong to any organization.</td>
+                                </tr>
+                        {%endfor%}
+                    </tbody>
+                </table>
+        </div>
 
-        <h2>Moderation and monitoring</h2>
-        {%if moderated%}
-            <p>Moderated: {{mod_reason}}</p>
-        {%elif monitored%}
-            <p>Monitored: {{mon_reason}}</p>
-        {%else%}
-            <p>This user is neither moderated nor monitored.</p>
-        {%endif%}
+        <div id="section">
+            <h2 id="title">Petition list</h2>
+            <p>The user has created these petitions:</p>
 
-        <h2>Actions</h2>
+            <table class="adminlist" id="userTable">  
+                <thead>
+                    <tr>
+                        <th>Petition</th>
+                        <th>Beginning of the petition content</th>
+                        <th>Number of signatures</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {%for petition in petitions%}
+                        <tr>
+                            <td><a href="{% url 'admin:custom_petition_detail' petition user.user_id 'user'%}">{{petition.title}}</a></td>
+                            <td>{{petition.cut_text_str}}</td>
+                            <td>{{petition.num_signatures}}</td>
+                        </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">This user hasn't created any petition yet.</td>
+                            </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
 
-        <p>
-            -<strong>Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. <br>
-            -<strong>Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. 
-        </p>
+        <div id="section">
+            <h2 id="title">Moderation and monitoring</h2>
+            {%if user.moderated%}
+                <p>Moderated: {{mod_reason}}</p>
+            {%elif user.monitored%}
+                <p>Monitored: {{mon_reason}}</p>
+            {%else%}
+                <p>This user is neither moderated nor monitored.</p>
+            {%endif%}
 
-        <select name="action">
-            {% for action_name in actions_user %}
-                <option value="{{ action_name }}">{{ action_name }}</option>
-            {% endfor %}
-        </select>
-        <input type="submit" value="Send" style="margin-left:5">
+            <h2>Actions</h2>
+
+            {% if user.moderated %}
+                <ul>
+                    <li><strong> Demoderate user</strong></li>
+                    <li><strong> Delete user</strong>: delete the user and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+                </ul>
+            {% elif user.monitored %}
+                <ul>
+                    <li><strong> Demonitor user</strong></li>
+                    <li><strong> Moderate user</strong></li>
+                    <li><strong> Delete user</strong>: delete the user and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+                </ul>
+            {% endif %}
+
+            <select name="action" id="detail_actions">
+                {% for action_name in actions_user %}
+                    <option value="{{ action_name }}">{{ action_name }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Send">
+        </div>
 
     {%endblock%}

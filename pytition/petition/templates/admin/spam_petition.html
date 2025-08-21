@@ -1,8 +1,18 @@
 <form method="post">
     {% extends "admin/base_site.html" %}
+    {% load static %}
+
+    {% block extrahead %}
+        {{ block.super }}
+        <link rel="stylesheet" href="{% static 'css/custom_admin_style.css' %}">
+    {% endblock %}
+
     {% csrf_token %}
     {% block content %}
-        <h1>Petition detail</h1>
+        <h1>Petition detail: {{petition}}</h1>
+
+    <div id="section">
+        <h2 id="title">Basic information</h2>
         <h2>Title</h2>
         <p>{{petition}}</p>
         <h2>Content</h2>
@@ -14,12 +24,19 @@
             <p><a href="{% url 'admin:custom_org_detail' owner %}">{{owner_type}}: {{owner}}</a></p>
         {%endif%}
         <h2>Creation date</h2>
-        <p>{{date}}</p>
+        <p>{{petition.creation_date}}</p>
 
-        <h2>Moderation and monitoring</h2>
-        {%if moderated%}
+        <h2>Ip address</h2>
+        <p>{{petition.ipaddr}}</p>
+        <h2>User agent</h2>
+        <p>{{petition.user_agent}}</p>
+    </div>
+
+    <div id="section">
+        <h2 id="title">Moderation and monitoring</h2>
+        {%if petition.moderated%}
             <p>Moderated: {{mod_reason}}</p>
-        {%elif monitored%}
+        {%elif petition.monitored%}
             <p>Monitored: {{mon_reason}}</p>
         {%else%}
             <p>This petition is neither moderated nor monitored.</p>
@@ -27,26 +44,41 @@
 
         <h2>Actions</h2>
 
-        <p>Available actions: <br>
-           -<strong>Moderate petition</strong>: If the petition is moderated, demoderate it. If the petition is not moderated, moderate it. <br>
-           -<strong>Delete petition</strong>: delete the petition. <br>
-           -<strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically. <br>
-           -<strong>Submit petition as ham</strong>: tell Akismet that the petition is not spam. If it is moderated (or monitored), it will be demoderated (or demonitored). <br>
-           -<strong>Submit petition as spam</strong>: tell Akismet that the petition is spam and moderate it. <br>
-        </p>
+        {% if petition.moderated %}
+            <ul>
+                <li><strong>Demoderate petition</strong></li>
+                <li><strong>Delete petition</strong></li>
+                <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
+                <li><strong>Submit petition as ham</strong>: tell Akismet that the petition is not spam. It will be demoderated.</li>
+                <li><strong>Submit petition as spam</strong>: tell Akismet that the petition is spam.</li>
+            </ul>
+        {% elif petition.monitored %}
+            <ul>
+                <li><strong>Demonitor petition</strong></li>
+                <li><strong>Moderate petition</strong></li>
+                <li><strong>Delete petition</strong></li>
+                <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
+                <li><strong>Submit petition as ham</strong>: tell Akismet that the petition is not spam. It will be demonitored.</li>
+                <li><strong>Submit petition as spam</strong>: tell Akismet that the petition is spam and moderate it.</li>
+            </ul>
+        {% endif %}
 
-        <select name="action">
+        <select name="action" id="detail_actions">
             {% for action_name in actions_petition %}
                 <option value="{{ action_name }}">{{ action_name }}</option>
             {% endfor %}
         </select>
-        <input type="submit" value="Send" style="margin-left:5">
+        <input type="submit" value="Send">
+    </div>
 
+    <div id="section">
+        <h2 id="title">Signatures</h2>
         <form action="{% url 'get_csv_confirmed_signature' petition.id %}">
             <input type="submit" value="Generate confirmed signatures CSV file">
         </form>
         <form action="{% url 'get_csv_signature' petition.id %}">
             <input type="submit" value="Generate ALL-signatures CSV file">
         </form>
+    </div>
 
     {%endblock%}

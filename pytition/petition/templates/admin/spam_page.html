@@ -447,7 +447,7 @@
                 {% for user in mod_users %}
                     <tr>
                         <td><input type="checkbox" name="selected_user" value= "{{user.pk}}" form="action_user"></td>
-                        <td><a href="{% url 'admin:custom_user_detail' user.id %}">{{user}}</a></td>
+                        <td><a href="{% url 'admin:custom_user_detail' user.user_id %}">{{user}}</a></td>
                         <td>{{user.num_petitions}}</td>
                         <td>{{user.day_num_petitions}}</td>
                         <td>{{user.num_monitored_petitions}}</td>
@@ -526,7 +526,7 @@
                     {% for user in mon_users %}
                         <tr {%if user.color%}style="background-color: {{user.color}};"{%endif%}>
                             <td><input type="checkbox" name="selected_mon_user" value= "{{user.pk}}" form="action_user_mon"></td>
-                            <td><a href="{% url 'admin:custom_user_detail' user.id %}">{{user}}</a></td>
+                            <td><a href="{% url 'admin:custom_user_detail' user.user_id %}">{{user}}</a></td>
                             <td>{{user.num_petitions}}</td>
                             <td>{{user.day_num_petitions}}</td>
                             <td>{{user.num_monitored_petitions}}</td>
@@ -621,7 +621,7 @@
                 <td>{{petition.unconfirmed_num}}</td>
                 <td>{{petition.day_num_signatures}}</td>
                 <td>{{petition.yesterday_num_signatures}}</td>
-                <td>{{petition.check_at_creation}}</td>
+                <td>{{petition.check_signatures_at_creation}}</td>
                 <td>{{petition.mon_reason}}</td>
             </tr>
                 {% empty %}
@@ -854,8 +854,8 @@
                     <td>{{petition.day_num_signatures}}</td>
                     <td>{{petition.yesterday_num_signatures}}</td>
                     <td>{{petition.unconfirmed_num}}</td>
-                    <td>{{petition.check_at_creation}}</td>
-                    <td>{{petition.status}}</td>
+                    <td>{{petition.check_signatures_at_creation}}</td>
+                    <td>{{petition.published}}</td>
                     <td>{{petition.mod_reason}}</td>
                 </tr>
                     {% empty %}
