@@ -97,15 +97,39 @@ table[id="userTable"], table[id="monPetitionTable"], table[id="orgTable"], table
 
 th[id="yellow"], td[id="yellow"] {
     background-color: #ffffa7;
+    color: black;
 }
 
 th[id="orange"], td[id="orange"] {
     background-color: #ffd2a7;
+    color: black;
 }
 
 th[id="red"], td[id="red"] {
     background-color: #ffa7a7;
+    color: black;
 }
+
+th[id="white"], td[id="white"] {
+    color: black;
+}
+
+th[onclick] {
+    cursor: pointer;
+}
+
+th[onclick]:hover {
+    color:black;
+}
+
+#content-start a {
+    color: rgb(33, 72, 97);
+}
+
+#content-start a:hover {
+    color: rgb(0, 27, 44);
+}
+
 
 p[id="white_description"] {
     background-color: white; 
