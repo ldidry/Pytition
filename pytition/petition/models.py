@@ -807,8 +807,15 @@ def post_delete_user(sender, instance, *args, **kwargs):
 # ------------------------------------ ModerationReason -----------------------------
 
 class ModerationReason(models.Model):
-    msg = models.TextField(verbose_name=gettext_lazy("message"))
+    msg = models.TextField(verbose_name=gettext_lazy("message"), unique=True)
     visible = models.BooleanField(default=True)
+
+    @property
+    def text(self):
+        try:
+            return settings.REASONS[self.msg]
+        except: 
+            return self.msg
 
 class Moderation(models.Model):
     petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="moderation", null=True, blank=True)
@@ -820,15 +827,22 @@ class Moderation(models.Model):
 # We can moderate or monitor an element depending on the priority. Monitoring has three levels of priority: strong, average, low
 
 class MonitoringReason(models.Model):
-    msg = models.TextField(verbose_name=gettext_lazy("message"))
-    priority = models.TextField(verbose_name=gettext_lazy("priority"))
+    msg = models.TextField(verbose_name=gettext_lazy("message"), unique=True)
     visible = models.BooleanField(default=True)
+
+    @property
+    def text(self):
+        try:
+            return settings.REASONS[self.msg]
+        except: 
+            return self.msg
 
 class Monitoring(models.Model):
     petition = models.ForeignKey(Petition, on_delete=models.CASCADE, related_name="monitoring", null=True, blank=True)
     user = models.ForeignKey(PytitionUser, on_delete=models.CASCADE, related_name="monitoring", null=True, blank=True)
     org = models.ForeignKey(Organization, on_delete=models.CASCADE, related_name="monitoring", null=True, blank=True)
     reason = models.ForeignKey(MonitoringReason, blank=True, null=True, on_delete=models.SET_NULL)
+    priority = models.TextField(verbose_name=gettext_lazy("priority"), blank=True)
 
 # ------------------------------------ SpamPage -----------------------------
 # This model is used for the creation of the custom view in the spam monitoring page in the admin

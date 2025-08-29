@@ -72,7 +72,9 @@
           {% trans "Why do you want to report this petition?" %}
             <select id="reason_selector" class="custom-select">
             {% for reason in moderation_reasons %}
-                <option value="{% url "report_petition" petition.id reason.id %}">{{ reason.msg }}</option>
+              {% if reason.visible %}
+                <option value="{% url "report_petition" petition.id reason.id %}">{{ reason.text }}</option>
+              {% endif %}
             {% endfor %}
             </select>
         {% else %}

@@ -1,5 +1,6 @@
 <form method="post">
     {% extends "admin/base_site.html" %}
+    {% load i18n %}
     {% load static %}
 
     {% block extrahead %}
@@ -10,19 +11,19 @@
     {% csrf_token %}
     {% block content %}
     
-        <h1>User detail: {{user.user.username}}</h1>
+        <h1>{% trans "User detail: " %} {{user.user.username}}</h1>
 
         <div id="section">
-            <h2 id="title">Basic information</h2>
+            <h2 id="title">{% trans "Basic information" %}</h2>
 
             <table class="adminlist" id="userTableDetail">  
                 <thead>
                     <tr>
-                        <th>Username</th>
-                        <th>Full name</th>
-                        <th>Email</th>
-                        <th>Number of petitions</th>
-                        <th>Total number of signatures</th>
+                        <th>{% trans "Username" %}</th>
+                        <th>{% trans "Full name" %}</th>
+                        <th>{% trans "Email" %}</th>
+                        <th>{% trans "Number of petitions" %}</th>
+                        <th>{% trans "Total number of signatures" %}</th>
                     <tr>
                 </thead>
                 <tbody>
@@ -39,15 +40,15 @@
         </div>
 
         <div id="section">
-            <h2 id="title">Organizations list</h2>
-            <p>The user belongs to these organizations:</p>
+            <h2 id="title">{% trans "Organizations list" %}</h2>
+            <p>{% trans "The user belongs to these organizations:" %}</p>
 
                 <table class="adminlist" id="userTable">  
                     <thead>
                         <tr>
-                            <th>Organization</th>
-                            <th>Number of petitions</th>
-                            <th>Total number of signatures</th>
+                            <th>{% trans "Organization" %}</th>
+                            <th>{% trans "Number of petitions" %}</th>
+                            <th>{% trans "Total number of signatures" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -59,7 +60,7 @@
                             </tr>
                             {% empty %}
                                 <tr>
-                                    <td colspan="4">This user doesn't belong to any organization.</td>
+                                    <td colspan="4" id="no_element">{% trans "This user doesn't belong to any organization." %}</td>
                                 </tr>
                         {%endfor%}
                     </tbody>
@@ -67,15 +68,15 @@
         </div>
 
         <div id="section">
-            <h2 id="title">Petition list</h2>
-            <p>The user has created these petitions:</p>
+            <h2 id="title">{% trans "Petition list" %}</h2>
+            <p>{% trans "The user has created these petitions:" %}</p>
 
             <table class="adminlist" id="userTable">  
                 <thead>
                     <tr>
-                        <th>Petition</th>
-                        <th>Beginning of the petition content</th>
-                        <th>Number of signatures</th>
+                        <th>{% trans "Petition" %}</th>
+                        <th>{% trans "Beginning of the petition content" %}</th>
+                        <th>{% trans "Number of signatures" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -87,7 +88,7 @@
                         </tr>
                         {% empty %}
                             <tr>
-                                <td colspan="4">This user hasn't created any petition yet.</td>
+                                <td colspan="4" id="no_element">{% trans "This user hasn't created any petition yet." %}</td>
                             </tr>
                     {%endfor%}
                 </tbody>
@@ -95,27 +96,31 @@
         </div>
 
         <div id="section">
-            <h2 id="title">Moderation and monitoring</h2>
+            <h2 id="title">{% trans "Moderation and monitoring" %}</h2>
             {%if user.moderated%}
-                <p>Moderated: {{mod_reason}}</p>
+                <p>{% trans "Moderated: " %} {{mod_reason}}</p>
             {%elif user.monitored%}
-                <p>Monitored: {{mon_reason}}</p>
+                <p>{% trans "Monitored: " %} {{mon_reason}}</p>
             {%else%}
-                <p>This user is neither moderated nor monitored.</p>
+                <p>{% trans "This user is neither moderated nor monitored." %}</p>
             {%endif%}
 
             <h2>Actions</h2>
 
             {% if user.moderated %}
                 <ul>
-                    <li><strong> Demoderate user</strong></li>
-                    <li><strong> Delete user</strong>: delete the user and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+                    {% blocktrans %}
+                        <li><strong> Demoderate user</strong></li>
+                        <li><strong> Delete user</strong>: delete the user and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+                    {% endblocktrans %}
                 </ul>
             {% elif user.monitored %}
                 <ul>
-                    <li><strong> Demonitor user</strong></li>
-                    <li><strong> Moderate user</strong></li>
-                    <li><strong> Delete user</strong>: delete the user and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+                    {% blocktrans %}
+                        <li><strong> Demonitor user</strong></li>
+                        <li><strong> Moderate user</strong></li>
+                        <li><strong> Delete user</strong>: delete the user and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+                    {% endblocktrans %}
                 </ul>
             {% endif %}
 

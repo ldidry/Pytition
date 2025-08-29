@@ -1,5 +1,6 @@
 <form method="post">
     {% extends "admin/base_site.html" %}
+    {% load i18n %}
     {% load static %}
 
     {% block extrahead %}
@@ -9,14 +10,14 @@
 
     {% csrf_token %}
     {% block content %}
-        <h1>Organization detail: {{org.name}}</h1>
+        <h1>{% trans "Organization detail: " %} {{org.name}}</h1>
 
         <div id="section">
-            <h2 id="title">Basic information</h2>
-            <p>Name: {{org.name}}</p>
+            <h2 id="title">{% trans "Basic information" %}</h2>
+            <p>{% trans "Name: " %} {{org.name}}</p>
 
-            <h2 id="table">Members list</h2>
-            <p>These users belong to this organization:</p>
+            <h2 id="table">{% trans "Members list" %}</h2>
+            <p>{% trans "These users belong to this organization:" %}</p>
 
             <table class="adminlist" id="userTable">  
                 <thead>
@@ -43,8 +44,8 @@
         </div>
 
         <div id="section">
-            <h2 id="title">Petition list</h2>
-            <p>The organization has created these petitions:</p>
+            <h2 id="title">{% trans "Petition list" %}</h2>
+            <p>{% trans "The organization has created these petitions:" %}</p>
 
             <table class="adminlist" id="userTable">  
                 <thead>
@@ -71,27 +72,31 @@
         </div>
 
         <div id="section">
-            <h2 id="title">Moderation and monitoring</h2>
+            <h2 id="title">{% trans "Moderation and monitoring" %}</h2>
             {%if org.moderated%}
-                <p>Moderated: {{mod_reason}}</p>
+                <p>{% trans "Moderated: " %} {{mod_reason}}</p>
             {%elif org.monitored%}
-                <p>Monitored: {{mon_reason}}</p>
+                <p>{% trans "Monitored: " %} {{mon_reason}}</p>
             {%else%}
-                <p>This organization is neither moderated nor monitored.</p>
+                <p>{% trans "This organization is neither moderated nor monitored." %}</p>
             {%endif%}
 
             <h2>Actions</h2>
 
             {% if org.moderated %}
                 <ul>
-                    <li><strong>Demoderate organization</strong></li>
-                    <li><strong>Delete organization</strong></li>
+                    {% blocktrans %}
+                        <li><strong>Demoderate organization</strong></li>
+                        <li><strong>Delete organization</strong></li>
+                    {% endblocktrans %}
                 </ul>
             {% elif org.monitored %}
                 <ul>
-                    <li><strong>Demonitor organization</strong></li>
-                    <li><strong>Moderate organization</strong></li>
-                    <li><strong>Delete organization</strong></li>
+                    {% blocktrans %}
+                        <li><strong>Demonitor organization</strong></li>
+                        <li><strong>Moderate organization</strong></li>
+                        <li><strong>Delete organization</strong></li>
+                    {% endblocktrans %}
                 </ul>
             {% endif %}
 

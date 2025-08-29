@@ -106,6 +106,7 @@
 </script>
 
 {% extends "admin/base_site.html" %}
+{% load i18n %}
 {% load static %}
 
 {% block extrahead %}
@@ -116,37 +117,39 @@
 {% csrf_token %}
 {% block content %}
 
-<h1>Spam monitoring page</h1>
+<h1>{% trans "Spam monitoring page" %}</h1>
 
 <div id="section" name="monitoredUsers">
     <table>
-        <h2 id="title">Monitored users</h2>
+        <h2 id="title">{% trans "Monitored users" %}</h2>
 
-        <h2>Available actions</h2>
+        <h2>{%trans "Available actions" %}</h2>
         <ul>
-            <li><strong> Demonitor user</strong>: demonitor selected users. They will not appear on this table anymore. </li>
-            <li><strong> Moderate user</strong>: moderate selected users. They will not appear on this table anymore. </li>
-            <li><strong> Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+            {% blocktrans %}
+                <li><strong> Demonitor user</strong>: demonitor selected users. They will not appear on this table anymore. </li>
+                <li><strong> Moderate user</strong>: moderate selected users. They will not appear on this table anymore. </li>
+                <li><strong> Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+            {% endblocktrans %}
         </ul>
 
-        <h2>Monitoring priority</h2>
+        <h2>{% trans "Monitoring priority" %}</h2>
         <ul>
-            <li id="red_priority">Strong</li>
-            <li id="orange_priority">Average</li>
-            <li id="yellow_priority">Low</li>
+            <li id="red_priority">{% trans "Strong" %}</li>
+            <li id="orange_priority">{% trans "Average" %}</li>
+            <li id="yellow_priority">{% trans "Low" %}</li>
         </ul>
 
-        <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="Search for users..">
+        <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="{% trans 'Search for users..' %}">
 
         <form method="post">
             {% csrf_token %}
             <select name="limit_mon_users">
-                <option value="{{ 50 }}">display 50</option>
-                <option value="{{ 200 }}">display 200</option>
-                <option value="{{ 500 }}">display 500</option>
-                <option value="None">display all</option>
+                <option value="{{ 50 }}">{% trans "display 50" %}</option>
+                <option value="{{ 200 }}">{% trans "display 200" %}</option>
+                <option value="{{ 500 }}">{% trans "display 500" %}</option>
+                <option value="None">{% trans "display all" %}</option>
             </select>
-            <input type="submit" value="Submit">
+            <input type="submit" value="{% trans 'Send' %}">
         </form>
 
 
@@ -157,23 +160,23 @@
                         <option value="{{ action_name }}">{{ action_name }}</option>
                     {% endfor %}
             </select>
-            <input type="submit" value="Send">
+            <input type="submit" value="{% trans 'Send' %}">
 
             <p>
-                <input type="checkbox" onclick="toggle(this, 'selected_mon_user');" /> Select All<br />
+                <input type="checkbox" onclick="toggle(this, 'selected_mon_user');" /> {%trans "Select All" %}<br />
             </p>
     </table>
 
             <table class="adminlist" id="monUserTable" width="100%">  
                 <thead>
                     <tr>
-                        <th>Selection</th>
-                        <th>Username</th>
-                        <th onclick="sortTable('monUserTable', 2)">Total number of petitions</th>
-                        <th onclick="sortTable('monUserTable', 3)">Day number of petitions</th>
-                        <th onclick="sortTable('monUserTable', 4)">Number of moderated or monitored petitions</th>
-                        <th onclick="sortTable('monUserTable', 5)">Total number of signatures</th>
-                        <th>Monitoring reason</th>
+                        <th>{% trans "Selection" %}</th>
+                        <th>{% trans "Username" %}</th>
+                        <th onclick="sortTable('monUserTable', 2)">{% trans "Total number of petitions" %}</th>
+                        <th onclick="sortTable('monUserTable', 3)">{% trans "Day number of petitions" %}</th>
+                        <th onclick="sortTable('monUserTable', 4)">{% trans "Number of moderated or monitored petitions" %}</th>
+                        <th onclick="sortTable('monUserTable', 5)">{% trans "Total number of signatures" %}</th>
+                        <th>{% trans "Monitoring reason" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -185,11 +188,11 @@
                             <td>{{user.day_num_petitions}}</td>
                             <td>{{user.num_monitored_petitions}}</td>
                             <td>{{user.signature_num}}</td>
-                            <td width="50%">{{user.mon_reason}}</td>
+                            <td>{{user.mon_reason}}</td>
                         </tr>
                             {% empty %}
                         <tr>
-                            <td colspan="7" id="no_element">No monitored users.</td>
+                            <td colspan="7" id="no_element">{% trans "No monitored users." %}</td>
                         </tr>
                     {% endfor %}
                 </tbody>
@@ -199,25 +202,27 @@
 
 <div id="section" name="moderatedUsers">
     <table>
-        <h2 id="title">Moderated users</h2>
+        <h2 id="title">{% trans "Moderated users" %}</h2>
 
-        <h2>Available actions</h2>
+        <h2>{%trans "Available actions" %}</h2>
         <ul>
-            <li><strong> Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. </li>
-            <li><strong> Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+            {% blocktrans %}
+                <li><strong> Demoderate user</strong>: demoderate selected users. They will not appear on this table anymore. </li>
+                <li><strong> Delete user</strong>: delete selected users and their associated petitions. If they are the last member of an organization, delete the organization. </li>
+            {% endblocktrans %}
         </ul>
 
-        <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="Search for users..">
+        <input type="text" id="searchUser" onkeyup="searchBar('user')" placeholder="{% trans 'Search for users..' %}">
 
         <form method="post">
             {% csrf_token %}
             <select name="limit_users">
-                <option value="{{ 50 }}">display 50</option>
-                <option value="{{ 200 }}">display 200</option>
-                <option value="{{ 500 }}">display 500</option>
-                <option value="None">display all</option>
+                <option value="{{ 50 }}">{% trans "display 50" %}</option>
+                <option value="{{ 200 }}">{% trans "display 200" %}</option>
+                <option value="{{ 500 }}">{% trans "display 500" %}</option>
+                <option value="None">{% trans "display all" %}</option>
             </select>
-            <input type="submit" value="Submit">
+            <input type="submit" value="{% trans 'Send' %}">
         </form>
 
 
@@ -228,23 +233,23 @@
                         <option value="{{ action_name }}">{{ action_name }}</option>
                     {% endfor %}
             </select>
-            <input type="submit" value="Send">
+            <input type="submit" value="{% trans 'Send' %}">
 
             <p>
-                <input type="checkbox" onclick="toggle(this, 'selected_user');" /> Select All<br />
+                <input type="checkbox" onclick="toggle(this, 'selected_user');" /> {%trans "Select All" %}<br />
             </p>
     </table>
 
         <table class="adminlist" id="userTable" width="100%">  
             <thead>
                 <tr>
-                    <th>Selection</th>
-                    <th>Username</th>
-                    <th onclick="sortTable('userTable', 2)">Total number of petitions</th>
-                    <th onclick="sortTable('userTable', 3)">Day number of petitions</th>
-                    <th onclick="sortTable('userTable', 4)">Number of moderated or monitored petitions</th>
-                    <th onclick="sortTable('userTable', 5)">Total number of signatures</th>
-                    <th>Moderation reason</th>
+                    <th>{% trans "Selection" %}</th>
+                    <th>{% trans "Username" %}</th>
+                    <th onclick="sortTable('userTable', 2)">{% trans "Total number of petitions" %}</th>
+                    <th onclick="sortTable('userTable', 3)">{% trans "Day number of petitions" %}</th>
+                    <th onclick="sortTable('userTable', 4)">{% trans "Number of moderated or monitored petitions" %}</th>
+                    <th onclick="sortTable('userTable', 5)">{% trans "Total number of signatures" %}</th>
+                    <th>{% trans "Moderation reason" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -270,35 +275,37 @@
 
 <div id="section" name="monitoredPetitions">
     <table>
-        <h2 id="title">Monitored petitions</h2>
+        <h2 id="title">{% trans "Monitored petitions" %}</h2>
 
-        <h2>Available actions</h2>
+        <h2>{%trans "Available actions" %}</h2>
         <ul>
-            <li><strong>Moderate petition</strong>: moderate selected petitions. They will not appear on this table anymore but on the Moderated Petitions table.</li>
-            <li><strong>Delete petition</strong>: delete selected petitions.</li>
-            <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
-            <li><strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demonitored.</li>
-            <li><strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. They are moderated.</li>
+            {% blocktrans %}
+                <li><strong>Moderate petition</strong>: moderate selected petitions. They will not appear on this table anymore but on the Moderated Petitions table.</li>
+                <li><strong>Delete petition</strong>: delete selected petitions.</li>
+                <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
+                <li><strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demonitored.</li>
+                <li><strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. They are moderated.</li>
+            {% endblocktrans %}
         </ul>
 
-        <h2>Monitoring priority</h2>
+        <h2>{% trans "Monitoring priority" %}</h2>
         <ul>
-            <li id="red_priority">Strong</li>
-            <li id="orange_priority">Average</li>
-            <li id="yellow_priority">Low</li>
+            <li id="red_priority">{% trans "Strong" %}</li>
+            <li id="orange_priority">{% trans "Average" %}</li>
+            <li id="yellow_priority">{% trans "Low" %}</li>
         </ul>
 
-        <input type="text" id="searchMonPetition" onkeyup="searchBar('mon_petition')" placeholder="Search for petitions..">
+        <input type="text" id="searchMonPetition" onkeyup="searchBar('mon_petition')" placeholder="{% trans 'Search for petitions..' %}">
 
         <form method="post">
             {% csrf_token %}
             <select name="limit_mon">
-                <option value="{{ 50 }}">display 50</option>
-                <option value="{{ 200 }}">display 200</option>
-                <option value="{{ 500 }}">display 500</option>
-                <option value="None">display all</option>
+                <option value="{{ 50 }}">{% trans "display 50" %}</option>
+                <option value="{{ 200 }}">{% trans "display 200" %}</option>
+                <option value="{{ 500 }}">{% trans "display 500" %}</option>
+                <option value="None">{% trans "display all" %}</option>
             </select>
-            <input type="submit" value="Submit">
+            <input type="submit" value="{% trans 'Send' %}">
         </form>
 
         <form method="post" id="action_mon_petition">
@@ -308,10 +315,10 @@
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send">
+            <input type="submit" value="{% trans 'Send' %}">
 
             <p>
-                <input type="checkbox" onclick="toggle(this, 'selected_mon_petition');" /> Select All<br />
+                <input type="checkbox" onclick="toggle(this, 'selected_mon_petition');" /> {%trans "Select All" %}<br />
             </p>
 
     </table>
@@ -319,16 +326,16 @@
     <table class="adminlist" id="monPetitionTable" width="100%">  
         <thead>
             <tr>
-                <th>Selection</th>
-                <th>Name</th>
-                <th>Owner type</th>
-                <th>Owner</th>
-                <th onclick="sortTable('monPetitionTable', 4)">Total number of signatures</th>
-                <th onclick="sortTable('monPetitionTable', 5)">Number of unconfirmed signatures in the last 6h</th>
-                <th onclick="sortTable('monPetitionTable', 6)">Number of signatures today</th>
-                <th onclick="sortTable('monPetitionTable', 7)">Number of signatures yesterday</th>
-                <th>Number of signatures checked at creation ? (if False, periodically)</th>
-                <th>Monitoring reason</th>
+                <th>{% trans "Selection" %}</th>
+                <th>{% trans "Title" %}</th>
+                <th>{% trans "Owner type" %}</th>
+                <th>{% trans "Owner" %}</th>
+                <th onclick="sortTable('monPetitionTable', 4)">{% trans "Total number of signatures" %}</th>
+                <th onclick="sortTable('monPetitionTable', 5)">{% trans "Number of signatures today" %}</th>
+                <th onclick="sortTable('monPetitionTable', 6)">{% trans "Number of signatures yesterday" %}</th>
+                <th onclick="sortTable('monPetitionTable', 7)">{% trans "Number of unconfirmed signatures in the last 6h" %}</th>
+                <th>{% trans "Number of signatures checked at creation ? (if False, periodically)" %}</th>
+                <th>{% trans "Monitoring reason" %}</th>
             </tr>
         </thead>
         <tbody>
@@ -343,9 +350,9 @@
                     <td><a href="{% url 'admin:custom_org_detail' petition.owner %}">{{petition.owner}}</a></td>
                 {%endif%}
                 <td>{{petition.signature_num}}</td>
-                <td>{{petition.unconfirmed_num}}</td>
                 <td>{{petition.day_num_signatures}}</td>
                 <td>{{petition.yesterday_num_signatures}}</td>
+                <td>{{petition.unconfirmed_num}}</td>
                 <td>{{petition.check_signatures_at_creation}}</td>
                 <td>{{petition.mon_reason}}</td>
             </tr>
@@ -361,28 +368,30 @@
 
 <div id="section" name="moderatedPetitions">
     <table>
-        <h2 id="title">Moderated petitions</h2>
+        <h2 id="title">{% trans "Moderated petitions" %}</h2>
 
-        <h2>Available actions</h2>
+        <h2>{%trans "Available actions" %}</h2>
         <ul>
-            <li><strong>Demoderate petition</strong>: demoderate selected petitions. They will not appear on this table anymore.</li>
-            <li><strong>Delete petition</strong>: delete selected petitions.</li>
-            <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
-            <li><strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demoderated.</li>
-            <li><strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam.</li>
+            {% blocktrans %}
+                <li><strong>Demoderate petition</strong>: demoderate selected petitions. They will not appear on this table anymore.</li>
+                <li><strong>Delete petition</strong>: delete selected petitions.</li>
+                <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
+                <li><strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demoderated.</li>
+                <li><strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam.</li>
+            {% endblocktrans %}
         </ul>
 
-        <input type="text" id="searchModPetition" onkeyup="searchBar('mod_petition')" placeholder="Search for petitions..">
+        <input type="text" id="searchModPetition" onkeyup="searchBar('mod_petition')" placeholder="{% trans 'Search for petitions..' %}">
 
         <form method="post">
             {% csrf_token %}
             <select name="limit_mod">
-                <option value="{{ 50 }}">display 50</option>
-                <option value="{{ 200 }}">display 200</option>
-                <option value="{{ 500 }}">display 500</option>
-                <option value="None">display all</option>
+                <option value="{{ 50 }}">{% trans "display 50" %}</option>
+                <option value="{{ 200 }}">{% trans "display 200" %}</option>
+                <option value="{{ 500 }}">{% trans "display 500" %}</option>
+                <option value="None">{% trans "display all" %}</option>
             </select>
-            <input type="submit" value="Submit">
+            <input type="submit" value="{% trans 'Send' %}">
         </form>
 
         <form method="post" id="action_mod_petition">
@@ -392,10 +401,10 @@
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send">
+            <input type="submit" value="{% trans 'Send' %}">
 
             <p>
-                <input type="checkbox" onclick="toggle(this, 'selected_petition');" /> Select All<br />
+                <input type="checkbox" onclick="toggle(this, 'selected_petition');" /> {%trans "Select All" %}<br />
             </p>
 
     </table>
@@ -403,17 +412,16 @@
         <table class="adminlist" id="modPetitionTable" width="100%">  
             <thead>
                 <tr>
-                    <th>Selection</th>
-                    <th>Name</th>
-                    <th>Owner type</th>
-                    <th>Owner</th>
-                    <th onclick="sortTable('modPetitionTable', 4)">Total number of signatures</th>
-                    <th onclick="sortTable('modPetitionTable', 5)">Number of signatures today</th>
-                    <th onclick="sortTable('modPetitionTable', 6)">Number of signatures yesterday</th>
-                    <th onclick="sortTable('modPetitionTable', 7)">Number of unconfirmed signatures in the last 6h</th>
-                    <th>Number of signatures checked at creation ? (if False, periodically)</th>
-                    <th>Is published</th>
-                    <th>Moderation reason</th>
+                    <th>{% trans "Selection" %}</th>
+                    <th>{% trans "Title" %}</th>
+                    <th>{% trans "Owner type" %}</th>
+                    <th>{% trans "Owner" %}</th>
+                    <th onclick="sortTable('modPetitionTable', 4)">{% trans "Total number of signatures" %}</th>
+                    <th onclick="sortTable('modPetitionTable', 5)">{% trans "Number of signatures today" %}</th>
+                    <th onclick="sortTable('modPetitionTable', 6)">{% trans "Number of signatures yesterday" %}</th>
+                    <th onclick="sortTable('modPetitionTable', 7)">{% trans "Number of unconfirmed signatures in the last 6h" %}</th>
+                    <th>{% trans "Number of signatures checked at creation ? (if False, periodically)" %}</th>
+                    <th>{% trans "Moderation reason" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -432,7 +440,6 @@
                     <td>{{petition.yesterday_num_signatures}}</td>
                     <td>{{petition.unconfirmed_num}}</td>
                     <td>{{petition.check_signatures_at_creation}}</td>
-                    <td>{{petition.published}}</td>
                     <td>{{petition.mod_reason}}</td>
                 </tr>
                     {% empty %}
@@ -447,26 +454,35 @@
 
 <div id="section" name="monitoredOrgas">
     <table>
-        <h2 id="title">Monitored organizations</h2>
+        <h2 id="title">{% trans "Monitored organizations" %}</h2>
 
-        <h2>Available actions</h2>
+        <h2>{%trans "Available actions" %}</h2>
         <ul>
-            <li><strong>Demonitor organization</strong>: demonitor selected organizations. They will not appear on this table anymore.</li>
-            <li><strong>Moderate organization</strong>: moderate selected organizations. They will not appear on this table anymore.</li>
-            <li><strong>Delete organization</strong>: delete selected organizations.</li>
+            {% blocktrans %}
+                <li><strong>Demonitor organization</strong>: demonitor selected organizations. They will not appear on this table anymore.</li>
+                <li><strong>Moderate organization</strong>: moderate selected organizations. They will not appear on this table anymore.</li>
+                <li><strong>Delete organization</strong>: delete selected organizations.</li>
+            {% endblocktrans %}
+        </ul>
+
+        <h2>{% trans "Monitoring priority" %}</h2>
+        <ul>
+            <li id="red_priority">{% trans "Strong" %}</li>
+            <li id="orange_priority">{% trans "Average" %}</li>
+            <li id="yellow_priority">{% trans "Low" %}</li>
         </ul>
             
-        <input type="text" id="searchOrg" onkeyup="searchBar('org')" placeholder="Search for organizations..">
+        <input type="text" id="searchOrg" onkeyup="searchBar('org')" placeholder="{% trans 'Search for organizations..' %}">
 
         <form method="post">
             {% csrf_token %}
                 <select name="limit_mon_orgas">
-                    <option value="{{ 50 }}">display 50</option>
-                    <option value="{{ 200 }}">display 200</option>
-                    <option value="{{ 500 }}">display 500</option>
-                    <option value="None">display all</option>
+                    <option value="{{ 50 }}">{% trans "display 50" %}</option>
+                    <option value="{{ 200 }}">{% trans "display 200" %}</option>
+                    <option value="{{ 500 }}">{% trans "display 500" %}</option>
+                    <option value="None">{% trans "display all" %}</option>
                 </select>
-                <input type="submit" value="Submit">
+                <input type="submit" value="{% trans 'Send' %}">
         </form>
 
         <form method="post" id="action_orga_mon">
@@ -476,25 +492,25 @@
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send">
+            <input type="submit" value="{% trans 'Send' %}">
             
             <p>
-                <input type="checkbox" onclick="toggle(this, 'selected_mon_orga');" /> Select All<br />
+                <input type="checkbox" onclick="toggle(this, 'selected_mon_orga');" /> {%trans "Select All" %}<br />
             </p>
     </table>
 
         <table class="adminlist" id="monOrgTable" width="100%">  
             <thead>
                 <tr>
-                    <th>Selection</th>
-                    <th>Name</th>
-                    <th onclick="sortTable('monOrgTable', 2)">Total number of petitions</th>
-                    <th onclick="sortTable('monOrgTable', 3)">Day number of petitions</th>
-                    <th onclick="sortTable('monOrgTable', 4)">Total number of members</th>
-                    <th onclick="sortTable('monOrgTable', 5)">Number of moderated members</th>
-                    <th onclick="sortTable('monOrgTable', 6)">Number of moderated or monitored petitions</th>
-                    <th onclick="sortTable('monOrgTable', 7)">Total number of signatures</th>
-                    <th>Monitoring reason</th>
+                    <th>{% trans "Selection" %}</th>
+                    <th>{% trans "Name" %}</th>
+                    <th onclick="sortTable('monOrgTable', 2)">{% trans "Total number of petitions" %}</th>
+                    <th onclick="sortTable('monOrgTable', 3)">{% trans "Day number of petitions" %}</th>
+                    <th onclick="sortTable('monOrgTable', 4)">{% trans "Total number of members" %}</th>
+                    <th onclick="sortTable('monOrgTable', 5)">{% trans "Number of moderated members" %}</th>
+                    <th onclick="sortTable('monOrgTable', 6)">{% trans "Number of moderated or monitored petitions" %}</th>
+                    <th onclick="sortTable('monOrgTable', 7)">{% trans "Total number of signatures" %}</th>
+                    <th>{% trans "Monitoring reason" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -522,25 +538,27 @@
 
 <div id="section" name="moderatedOrgas">
     <table>
-        <h2 id="title">Moderated organizations</h2>
+        <h2 id="title">{% trans "Moderated organizations" %}</h2>
 
-        <h2>Available actions</h2>
+        <h2>{%trans "Available actions" %}</h2>
         <ul>
-            <li><strong>Demoderate organization</strong>: demoderate selected organizations. They will not appear on this table anymore.</li>
-            <li><strong>Delete organization</strong>: delete selected organizations.</li>
+            {% blocktrans %}
+                <li><strong>Demoderate organization</strong>: demoderate selected organizations. They will not appear on this table anymore.</li>
+                <li><strong>Delete organization</strong>: delete selected organizations.</li>
+            {% endblocktrans %}
         </ul>
 
-        <input type="text" id="searchOrg" onkeyup="searchBar('org')" placeholder="Search for organizations..">
+        <input type="text" id="searchOrg" onkeyup="searchBar('org')" placeholder="{% trans 'Search for organizations..' %}">
 
         <form method="post">
             {% csrf_token %}
                 <select name="limit_orgas">
-                    <option value="{{ 50 }}">display 50</option>
-                    <option value="{{ 200 }}">display 200</option>
-                    <option value="{{ 500 }}">display 500</option>
-                    <option value="None">display all</option>
+                    <option value="{{ 50 }}">{% trans "display 50" %}</option>
+                    <option value="{{ 200 }}">{% trans "display 200" %}</option>
+                    <option value="{{ 500 }}">{% trans "display 500" %}</option>
+                    <option value="None">{% trans "display all" %}</option>
                 </select>
-                <input type="submit" value="Submit">
+                <input type="submit" value="{% trans 'Send' %}">
         </form>
 
         <form method="post" id="action_orga">
@@ -550,10 +568,10 @@
                     <option value="{{ action_name }}">{{ action_name }}</option>
                 {% endfor %}
             </select>
-            <input type="submit" value="Send">
+            <input type="submit" value="{% trans 'Send' %}">
 
             <p>
-                <input type="checkbox" onclick="toggle(this, 'selected_orga');" /> Select All<br />
+                <input type="checkbox" onclick="toggle(this, 'selected_orga');" /> {%trans "Select All" %}<br />
             </p>
 
         </table>
@@ -561,14 +579,15 @@
         <table class="adminlist" id="orgTable" width="100%">  
             <thead>
                 <tr>
-                    <th>Selection</th>
-                    <th>Name</th>
-                    <th onclick="sortTable('orgTable', 2)">Total number of petitions</th>
-                    <th onclick="sortTable('orgTable', 3)">Day number of petitions</th>
-                    <th onclick="sortTable('orgTable', 4)">Total number of members</th>
-                    <th onclick="sortTable('orgTable', 5)">Number of moderated members</th>
-                    <th onclick="sortTable('orgTable', 6)">Number of moderated or monitored petitions</th>
-                    <th>Moderation reason</th>
+                    <th>{% trans "Selection" %}</th>
+                    <th>{% trans "Name" %}</th>
+                    <th onclick="sortTable('orgTable', 2)">{% trans "Total number of petitions" %}</th>
+                    <th onclick="sortTable('orgTable', 3)">{% trans "Day number of petitions" %}</th>
+                    <th onclick="sortTable('orgTable', 4)">{% trans "Total number of members" %}</th>
+                    <th onclick="sortTable('orgTable', 5)">{% trans "Number of moderated members" %}</th>
+                    <th onclick="sortTable('orgTable', 6)">{% trans "Number of moderated or monitored petitions" %}</th>
+                    <th onclick="sortTable('orgTable', 7)">{% trans "Total number of signatures" %}</th>
+                    <th>{% trans "Moderation reason" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -581,7 +600,8 @@
                     <td>{{orga.user_num}}</td>
                     <td>{{orga.num_mod_members}}</td>
                     <td>{{orga.num_monitored_petitions}}</td>
-                    <td width="50%">{{orga.mod_reason}}</td>
+                    <td>{{orga.signature_num}}</td>
+                    <td>{{orga.mod_reason}}</td>
                 </tr>
                     {% empty %}
                 <tr>
@@ -594,26 +614,29 @@
 </div>
 
 <div id="section" name="moderationVariables">
-    <h2 id="title">Moderation variables</h2>
-
+    <h2 id="title">{% trans "Moderation variables" %}</h2>
+    
     <p>
-        These variables are used to test for bots and spam in petitions and their associated signatures.
-        You can find and modify their values in <strong>pytition/pytition/settings/base.py</strong>.
+        {% trans "These variables are used to test for bots and spam in petitions and their associated signatures. You can find and modify their values in " %} <strong>pytition/pytition/settings/base.py</strong>.
     </p>
 
-    <button class="button" onclick="showVariables()" >Hide moderation variables</button>
+    <button class="button" onclick="showVariables()" >{% trans "Hide moderation variables" %}</button>
 
     <div id = "mod_variables">
 
         <div id="subsection1">
-            <h2>Cron commands</h2>
+            <h2>{% trans "Cron commands" %}</h2>
+
+            {% blocktrans %}
+                <p>
+                    Petitions require their signatures to be checked periodically to avoid spam. 
+                    You can change this and make the verification at each signatures by using the <strong>switch check signatures at creation</strong> action in petitions tables. <br>
+                    Permissions for organizations are also checked periodically. If a user is moderated, they lose their permissions in their organizations. 
+                </p>
+            {% endblocktrans %}
+
             <p>
-                Petitions require their signatures to be checked periodically to avoid spam. 
-                You can change this and make the verification at each signatures by using the <strong>switch check signatures at creation</strong> action in petitions tables. <br>
-                Permissions for organizations are also checked periodically. If a user is moderated, they lose their permissions in their organizations. 
-            </p>
-            <p>
-                In order to launch these Cron jobs, you can put the following commands in crontab by using the crontab -e command at the root of the project, outside of the docker container:
+                {% trans "In order to launch these Cron jobs, you can put the following commands in crontab by using the crontab -e command at the root of the project, outside of the docker container:" %}"
             </p>
 
             <p>
@@ -625,8 +648,8 @@
         </div>
 
         <div id="subsection1">
-            <h2>Number of signatures from the same IP address</h2>
-            <p>These variables are used in the class PetitionCreationWizard(SessionWizardView) in <strong>pytition/petition/views.py</strong>.</p>
+            <h2>{% trans "Number of signatures from the same IP address" %}</h2>
+            <p>{% trans "These variables are used in the class PetitionCreationWizard(SessionWizardView) in " %}<strong>pytition/petition/views.py</strong>.</p>
             
             <table class="adminlist">  
                 <thead>
@@ -643,18 +666,19 @@
                 </tbody>
             </table>
 
-            <p>
-                SIGNATURE_THROTTLE: maximum number of signatures from the same IP address in a petition in an amout of time defined by SIGNATURE_THROTTLE_TIMING.<br>
-                Here, {{signature_throttle}} signatures can be made by the same IP address in {{signature_throttle_timing}} seconds.
-            </p>
+            {% blocktrans %}
+                <p>
+                    SIGNATURE_THROTTLE: maximum number of signatures from the same IP address in a petition in an amout of time defined by SIGNATURE_THROTTLE_TIMING.<br>
+                    Here, {{signature_throttle}} signatures can be made by the same IP address in {{signature_throttle_timing}} seconds.
+                </p>
+            {% endblocktrans %}
 
         </div>
         
 
         <div id="subsection1">
-            <h2>Monitoring variables</h2>
-            <p>The variables defined as VARIABLE_PRIORITY trigger monitoring with said priority. 
-                Four types of monitoring are defined: </p>
+            <h2>{% trans "Monitoring variables" %}</h2>
+            <p>{% trans "The variables defined as VARIABLE_PRIORITY trigger monitoring with said priority. Four types of monitoring are defined:" %}</p>
                
                 <p id="white_description">Critical: the petition is moderated, <strong>emails</strong> are sent to admin and owner.</p>
                 <p id="red_description">Strong: the petition is monitored with a strong priority, <strong>emails</strong> are sent to admin and user, display in admin and owner dashboard.</p>
@@ -662,16 +686,16 @@
                 <p id="yellow_description">Low: the petition is monitored with a low priority, display in admin.</p>  
         </div>
 
-        <h2 id="subtitle">Monitoring of users and organizations</h2>
+        <h2 id="subtitle">{% trans "Monitoring of users and organizations" %}</h2>
         <p>
-            These variables are used in functions in <strong>pytition/petition/spam_management/anti_bot_tests/check_petition_number.py</strong>. <br>
-            These functions are called <strong>pytition/petition/views.py</strong> to monitor users and organizations.
+            {% trans "These variables are used in functions in " %} <strong>pytition/petition/spam_management/anti_bot_tests/check_petition_number.py</strong>. <br>
+            {% trans "These functions are called to monitor users and organizations in " %}<strong>pytition/petition/views.py</strong>
         </p>
 
 
 
         <div id="subsection2">
-            <h2>Number of petitions in one day</h2>
+            <h2>{% trans "Number of petitions in one day" %}</h2>
             
             <table class="adminlist" width="60%">  
                 <thead>
@@ -692,12 +716,14 @@
                 </tbody>
             </table>
             
-            <p>
-                Maximum numbers of petitions in a day for a user or an organization. <br>
-                Here, if a user creates {{day_petition_critical}} petitions in a day, they are moderated automatically.
-            </p>
+            {% blocktrans %}
+                <p>
+                    Maximum numbers of petitions in a day for a user or an organization. <br>
+                    Here, if a user creates {{day_petition_critical}} petitions in a day, they are moderated automatically.
+                </p>
+            {% endblocktrans %}
 
-            <h2>Number of monitored or moderated petitions</h2>
+            <h2>{% trans "Number of monitored or moderated petitions" %}</h2>
 
             <table class="adminlist" width="60%">  
                 <thead>
@@ -718,12 +744,14 @@
                 </tbody>
             </table>
 
-            <p>
-                Maximum numbers of monitored or moderated petitions for a user or an organization. <br>
-                Here, if a user or an organization has more than {{monitored_petitions_critical}}, they are moderated automatically.
-            </p>
+            {% blocktrans %}
+                <p>
+                    Maximum numbers of monitored or moderated petitions for a user or an organization. <br>
+                    Here, if a user or an organization has more than {{monitored_petitions_critical}}, they are moderated automatically.
+                </p>
+            {% endblocktrans %}
 
-            <h2>Total number of signatures</h2>
+            <h2>{% trans "Total number of signatures" %}</h2>
 
             <table class="adminlist" width="60%">  
                 <thead>
@@ -744,20 +772,22 @@
                 </tbody>
             </table>
 
-            <p>
-                Maximum numbers of total signatures for all the petitions of a user or an organization. <br>
-                Here if a user or an organization has more than {{signatures_total_critical}} signatures in all their petitions, they are moderated automatically.
-            </p>
+            {% blocktrans %}
+                <p>
+                    Maximum numbers of total signatures for all the petitions of a user or an organization. <br>
+                    Here if a user or an organization has more than {{signatures_total_critical}} signatures in all their petitions, they are moderated automatically.
+                </p>
+            {% endblocktrans %}
     </div>
 
-    <h2 id="subtitle">Monitoring of petitions</h2>
+    <h2 id="subtitle">{% trans "Monitoring of petitions" %}</h2>
     <p>
-        These variables are used in functions in <strong>pytition/petition/spam_management/anti_bot_tests/check_signature_number.py</strong>. <br> 
-        These functions are called <strong>pytition/petition/views.py</strong> to monitor petitions.
+        {% trans "These variables are used in functions in " %}<strong>pytition/petition/spam_management/anti_bot_tests/check_signature_number.py</strong>. <br> 
+        {% trans "These functions are called to monitor petitions in " %}<strong>pytition/petition/views.py</strong>
     </p>
 
     <div id="subsection2">
-            <h2>Signature variation</h2>
+            <h2>{% trans "Signature variation" %}</h2>
 
             <table class="adminlist" width="60%">  
                 <thead>
@@ -778,13 +808,14 @@
                 </tbody>
             </table>
         
-            <p>
-                Maximum signature variations from one day to the next or one week to today. <br>
-                Here, if there is {{signature_variation_strong}} times more signatures today than a fixed period of time, we monitor the petition with a strong priority.
-            </p>
-            
+            {% blocktrans %}
+                <p>
+                    Maximum signature variations from one day to the next or one week to today. <br>
+                    Here, if there is {{signature_variation_strong}} times more signatures today than a fixed period of time, we monitor the petition with a strong priority.
+                </p>
+            {% endblocktrans %}
 
-            <h2>Number of signatures</h2>
+            <h2>{% trans "Number of signatures" %}</h2>
 
             <table class="adminlist" width="60%">  
                 <thead>
@@ -805,12 +836,14 @@
                 </tbody>
             </table>
             
-            <p>
-                Maximum total signature numbers in a petition. <br>
-                Here, if there are more than {{signature_number_strong}} signatures in a petition, we monitor it with a strong priority.
-            </p>
+            {% blocktrans %}
+                <p>
+                    Maximum total signature numbers in a petition. <br>
+                    Here, if there are more than {{signature_number_strong}} signatures in a petition, we monitor it with a strong priority.
+                </p>
+            {% endblocktrans %}
             
-            <h2>Number of unconfirmed signatures</h2>
+            <h2>{% trans "Number of unconfirmed signatures" %}</h2>
 
             <table class="adminlist" width="60%">  
                 <thead>
@@ -831,13 +864,14 @@
                 </tbody>
             </table>
         
-            <p>
-                Maximum numbers of unconfirmed signatures in the last 6h. <br>
-                For example, here, if there are more than 200 unconfirmed signatures in 6h, we monitor the petition with an average priority.
-            </p>
-        
+            {% blocktrans %}
+                <p>
+                    Maximum numbers of unconfirmed signatures in the last 6h. <br>
+                    For example, here, if there are more than 200 unconfirmed signatures in 6h, we monitor the petition with an average priority.
+                </p>
+            {% endblocktrans %}
 
-            <h2>Number of signatures 24h after creation</h2>
+            <h2>{% trans "Number of signatures 24h after creation" %}</h2>
 
             <table class="adminlist" width="60%">  
                 <thead>
@@ -856,12 +890,15 @@
                         <td id="yellow">{{signature_at_creation_low}}</td>
                     </tr>
                 </tbody>
-            </table>
-        
-            <p>
-                Maximum numbers of signatures in the 24h after the creationof the petition. <br>
-                For example, here, if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority.
-            </p>
+            </table>    
+
+            {% blocktrans %}
+                <p>
+                    Maximum numbers of signatures in the 24h after the creation of the petition. <br>
+                    For example, here, if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority.
+                </p>
+            {% endblocktrans %}
+            
     </div>
        
     </div>

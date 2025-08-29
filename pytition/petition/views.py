@@ -1089,7 +1089,8 @@ class PetitionCreationWizard(SessionWizardView):
         use_template = self.get_cleaned_data_for_step("step3")["use_template"]
         pytitionuser = get_session_user(self.request)
         _redirect = self.request.POST.get('redirect', '')
-        
+
+        # if an organization creates a petition
         if org_petition:
             orgslugname = self.kwargs['orgslugname']
             try:
@@ -1104,36 +1105,20 @@ class PetitionCreationWizard(SessionWizardView):
             except Permission.DoesNotExist:
                 return redirect("org_dashboard", orgslugname)
 
-            # If the organization hasn't created too many petitions in one day and is not moderated, create the petition
-            #if org.get_day_petition_number_org() < settings.MAX_DAY_PETITIONS and not org.moderated: 
             if pytitionuser in org.members.all() and permissions.can_create_petitions:
 
+                # Anti-bot tests for the organization
                 check_petition_number_day(pytitionuser, org, self.request)
                 check_mon_petition_number(pytitionuser, org)
                 check_user_signature_number(pytitionuser, org)
 
                 #FIXME I think new here is better than create
                 petition = Petition.objects.create(title=title, text=message, org=org, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
-
+                
                 # is_spam function from detector launches all the other detectors to detect if a petition is spam
-                # if is_spam returns 2: definite spam, automatic moderation
-                if is_spam(petition, pytitionuser) == 2:
-                    petition.moderate()
-                    petition.monitor(False)
-                    moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
-                    moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                    send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
-                    send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
-
-                # if is_spam returns 1: possible spam, strong monitoring
-                elif is_spam(petition, pytitionuser) == 1:
-                    if not petition.moderated:
-                        petition.monitor()
-                        monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
-                        monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-                        send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
-                        send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, "petition", petition, monitoring.reason.msg)
-
+                # it does moderation actions
+                is_spam(petition, pytitionuser)
+                
                 if use_template:
                     template = PetitionTemplate.objects.get(pk=template_id)
                     if template in org.petitiontemplate_set.all():
@@ -1152,8 +1137,10 @@ class PetitionCreationWizard(SessionWizardView):
                 messages.error(self.request, _("You don't have the permission to create a new petition in this Organization"))
                 return redirect("org_dashboard", orgslugname)
 
+        # If a user creates the petition
         else:
-        
+
+            # Anti-bots tests for the user
             check_petition_number_day(pytitionuser, None, self.request)
             check_mon_petition_number(pytitionuser, None)
             check_user_signature_number(pytitionuser, None)
@@ -1161,24 +1148,9 @@ class PetitionCreationWizard(SessionWizardView):
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
 
             # is_spam function from detector launches all the other detectors to detect if a petition is spam
-            # if is_spam returns 2: definite spam, automatic moderation
-            if is_spam(petition, pytitionuser) == 2:
-                petition.moderate()
-                petition.monitor(False)
-                moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
-                moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
-                send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
-            
-            # if is_spam returns 1: possible spam, strong monitoring
-            elif is_spam(petition, pytitionuser) == 1:
-                if not petition.moderated:
-                    petition.monitor()
-                    monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
-                    monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-                    send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
-                    send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, "petition", petition, monitoring.reason.msg)
-            
+            # it does moderation actions
+            is_spam(petition, pytitionuser)
+           
             if use_template:
                 template = PetitionTemplate.objects.get(pk=template_id)
                 if template in pytitionuser.petitiontemplate_set.all():
@@ -1342,22 +1314,8 @@ def edit_petition(request, petition_id):
                 petition.save()
 
                 # is_spam function from detector launches all the other detectors to detect if a petition is spam
-                # if is_spam returns 2: definite spam, automatic moderation
-                if is_spam(petition, pytitionuser) == 2:
-                    petition.moderate()
-                    petition.monitor(False)
-                    moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
-                    moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                    send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.msg, "petition") 
-                    send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.msg)
-                
-                # if is_spam returns 1: possible spam, strong monitoring
-                elif is_spam(petition, pytitionuser) == 1:
-                    petition.monitor()
-                    monitoring_reason = MonitoringReason.objects.create(msg="This petition seems inappropriate.", priority="strong", visible=True)
-                    monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason)
-                    send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.msg, "petition", "strong") 
-                    send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, petition, monitoring.reason.msg)
+                # it does moderation actions
+                is_spam(petition, pytitionuser)
 
         else:
             content_form = ContentFormPetition({f: getattr(petition, f) for f in ContentFormPetition.base_fields})

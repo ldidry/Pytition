@@ -127,25 +127,28 @@ def publish_petition(modeladmin, request, queryset):
 # Switch selected petitions status between 'moderated' and 'not moderated'
 # if we moderate a petition, we send an email to the owner of the petition: user or org member
 def moderate_petition(modeladmin, request, queryset):
+    moderation_reason, created = ModerationReason.objects.get_or_create(msg="manual_moderation")
+
     for petition in queryset:
         petition.moderate(not(petition.moderated))
 
         if petition.moderated:
             petition.monitor(False)
-            moderation_reason = ModerationReason.objects.create(msg="The reason is not specified.", visible=True)
             moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
             if petition.user:
-                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.text)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
 
 # Switch selected elements status between 'moderated' and 'not moderated'
 # if we moderate an element, we send an email to the user, the org or the owner of the petition depending on the type of the element in the queryset
 def moderate_element(modeladmin, request, queryset):
+    moderation_reason, created = ModerationReason.objects.get_or_create(msg="manual_moderation")
+
     for element in queryset:
         element.moderate(not(element.moderated))
         if element.moderated:
@@ -153,30 +156,27 @@ def moderate_element(modeladmin, request, queryset):
 
         if element.moderated:
             if isinstance(element, Petition):
-                moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
                 moderation = Moderation.objects.create(petition=element, reason=moderation_reason)
                 if element.user:
-                    send_moderation_mail(element.user.user.email, element.user.username, moderation.reason.msg)
+                    send_moderation_mail(element.user.user.email, element.user.username, moderation.reason.text)
                 elif element.org:
                     for member in element.org.members.all():
                         permissions = Permission.objects.get(organization=element.org, user=member)
                         if permissions:
                             if permissions.can_modify_permissions:
-                                send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+                                send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
             
             elif isinstance(element, Organization):
-                moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
                 moderation = Moderation.objects.create(org=element, reason=moderation_reason)
                 for member in element.members.all():
                     permissions = Permission.objects.get(organization=element, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.msg)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
             
             elif isinstance(element, PytitionUser):
-                moderation_reason = ModerationReason.objects.create(msg="The reason is not specified", visible=True)
                 moderation = Moderation.objects.create(user=element, reason=moderation_reason)
-                send_moderation_mail(element.user.email, element.username, moderation.reason.msg)
+                send_moderation_mail(element.user.email, element.username, moderation.reason.text)
 
 def monitor_element(modeladmin, request, queryset):
     for element in queryset:
@@ -796,17 +796,17 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         for user in users_queryset:
             user.signature_num = user.get_total_signature_number()
             if user.moderated:
-                if user.moderation.last() == None:
-                    user.mod_reason = "not specified"
+                if user.moderation.last().reason == None:
+                    user.mod_reason = gettext_lazy("not specified")
                 else:
-                    user.mod_reason = user.moderation.last().reason.msg
+                    user.mod_reason = user.moderation.last().reason.text
             elif user.monitored:
-                if user.monitoring.last() == None:
-                    user.mon_reason = "not specified"
+                if user.monitoring.last().reason == None:
+                    user.mon_reason = gettext_lazy("not specified")
                     user.priority = "not specified"
                 else:
-                    user.mon_reason = user.monitoring.last().reason.msg
-                    user.priority = user.monitoring.last().reason.priority
+                    user.mon_reason = user.monitoring.last().reason.text
+                    user.priority = user.monitoring.last().priority
                 
                 if user.priority == "strong":
                     user.color = "#ffa7a7"
@@ -838,17 +838,17 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         for org in orgs_queryset:
             org.signature_num = org.get_total_signature_number()
             if org.moderated:
-                if org.moderation.last() == None:
-                    org.mod_reason = "not specified"
+                if org.moderation.last().reason == None:
+                    org.mod_reason = gettext_lazy("not specified")
                 else:
-                    org.mod_reason = org.moderation.last().reason.msg
+                    org.mod_reason = org.moderation.last().reason.text
             elif org.monitored:
-                if org.monitoring.last() == None:
-                    org.mon_reason = "not specified"
+                if org.monitoring.last().reason == None:
+                    org.mon_reason = gettext_lazy("not specified")
                     org.priority = "not specified"
                 else:
-                    org.mon_reason = org.monitoring.last().reason.msg
-                    org.priority = org.monitoring.last().reason.priority
+                    org.mon_reason = org.monitoring.last().reason.text
+                    org.priority = org.monitoring.last().priority
                 
                 if org.priority == "strong":
                     org.color = "#ffa7a7"
@@ -876,18 +876,18 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         for petition in petitions_queryset:
             if petition.moderated:
-                if petition.moderation.last() == None:
-                    petition.mod_reason = "not specified"
+                if petition.moderation.last().reason == None:
+                    petition.mod_reason = gettext_lazy("not specified")
                 else:
-                    petition.mod_reason = petition.moderation.last().reason.msg
+                    petition.mod_reason = petition.moderation.last().reason.text
 
             if petition.monitored:
-                if petition.monitoring.last() == None:
-                    petition.mon_reason = "not specified"
+                if petition.monitoring.last().reason == None:
+                    petition.mon_reason = gettext_lazy("not specified")
                     petition.priority = "not specified"
                 else:
-                    petition.mon_reason = petition.monitoring.last().reason.msg
-                    petition.priority = petition.monitoring.last().reason.priority
+                    petition.mon_reason = petition.monitoring.last().reason.text
+                    petition.priority = petition.monitoring.last().priority
 
                 if petition.priority == "strong":
                     petition.color = "#ffa7a7"
@@ -951,12 +951,12 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
     # defines the custom view "spam monitoring page" and the context we send
     def my_view(self, request):
         actions  = self.get_actions(request)
-        actions_user = ["demoderate user", "delete user"]
-        actions_org = ["demoderate organization", "delete organization"]
-        actions_mon_user = ["demonitor user", "moderate user", "delete user"]
-        actions_mon_org = ["demonitor organization", "moderate organization", "delete organization"]
-        actions_mon_petition = ["demonitor petition", "moderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
-        actions_mod_petitions = ["demoderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
+        actions_user = [gettext_lazy("demoderate user"), gettext_lazy("delete user")]
+        actions_org = [gettext_lazy("demoderate organization"), gettext_lazy("delete organization")]
+        actions_mon_user = [gettext_lazy("demonitor user"), gettext_lazy("moderate user"), gettext_lazy("delete user")]
+        actions_mon_org = [gettext_lazy("demonitor organization"), gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
+        actions_mon_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
+        actions_mod_petitions = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
         
         queryset = self.model.objects.all()
         context = dict(
@@ -1033,22 +1033,22 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                     else:
                         queryset = Petition.objects.filter(pk__in=selected_ids)
 
-                    if action_name == "demoderate user" or action_name == "demoderate organization" or action_name == "demoderate petition"  or action_name == "moderate petition" or action_name == "moderate user" or action_name == "moderate organization":
+                    if action_name == gettext_lazy("demoderate user") or action_name == gettext_lazy("demoderate organization") or action_name == gettext_lazy("demoderate petition")  or action_name == gettext_lazy("moderate petition") or action_name == gettext_lazy("moderate user") or action_name == gettext_lazy("moderate organization"):
                         action_name = "moderate_element"
 
-                    elif action_name == "demonitor user" or action_name == "demonitor organization" or action_name == "demonitor petition":
+                    elif action_name == gettext_lazy("demonitor user") or action_name == gettext_lazy("demonitor organization") or action_name == gettext_lazy("demonitor petition"):
                         action_name = "monitor_element"
 
-                    elif action_name == "delete user" or action_name == "delete organization" or action_name == "delete petition":
+                    elif action_name == gettext_lazy("delete user") or action_name == gettext_lazy("delete organization") or action_name == gettext_lazy("delete petition"):
                         action_name = "delete_element"  
 
-                    elif action_name == "submit petition as ham":
+                    elif action_name == gettext_lazy("submit petition as ham"):
                         action_name = "submit_ham"
 
-                    elif action_name == "submit petition as spam":
+                    elif action_name == gettext_lazy("submit petition as spam"):
                         action_name = "submit_spam"
 
-                    elif action_name == "switch check signatures at creation":
+                    elif action_name == gettext_lazy("switch check signatures at creation"):
                         action_name = "check_periodically"
 
                     # call the selected admin action on the defined queryset
@@ -1151,23 +1151,23 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         text_msg = soup.get_text(separator = " ")
         clean_text_msg = ' '.join(text_msg.split())
 
-        actions_petition = ["moderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
+        actions_petition = [gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
 
         if petition.moderated:
-            if petition.moderation.last() == None:
-                mod_reason = "not specified"
+            if petition.moderation.last().reason == None:
+                mod_reason = gettext_lazy("not specified")
             else:
-                mod_reason = petition.moderation.last().reason.msg
+                mod_reason = petition.moderation.last().reason.text
 
-            actions_petition = ["demoderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
+            actions_petition = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
 
         if petition.monitored:
-            if petition.monitoring.last() == None:
-                mon_reason = "not specified"
+            if petition.monitoring.last().reason == None:
+                mon_reason = gettext_lazy("not specified")
             else:
-                mon_reason = petition.monitoring.last().reason.msg
+                mon_reason = petition.monitoring.last().reason.text
             
-            actions_petition = ["demonitor petition", "moderate petition", "delete petition", "switch check signatures at creation", "submit petition as ham", "submit petition as spam"]
+            actions_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
 
         if petition.user:
             owner_type= "User"
@@ -1194,22 +1194,22 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         if request.method == "POST":
             action_name = request.POST.get('action')
         
-            if action_name == "demonitor petition":
+            if action_name == gettext_lazy("demonitor petition"):
                 action_name = "monitor_element"
 
-            elif action_name == "moderate petition" or action_name ==  "demoderate petition":
+            elif action_name == gettext_lazy("moderate petition") or action_name == gettext_lazy("demoderate petition"):
                 action_name = "moderate_element"
 
-            elif action_name == "delete petition":
+            elif action_name == gettext_lazy("delete petition"):
                 action_name = "delete_element"   
 
-            elif action_name == "submit petition as ham":
+            elif action_name == gettext_lazy("submit petition as ham"):
                 action_name = "submit_ham"
 
-            elif action_name == "submit petition as spam":
+            elif action_name == gettext_lazy("submit petition as spam"):
                 action_name = "submit_spam"
 
-            elif action_name == "switch check signatures at creation":
+            elif action_name == gettext_lazy("switch check signatures at creation"):
                 action_name = "check_periodically"
 
             if action_name in actions:
@@ -1231,21 +1231,21 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         pytitionuser = PytitionUser.objects.get(user_id=user)
 
-        actions_user = ["moderate user", "delete user"]
+        actions_user = [gettext_lazy("moderate user"), gettext_lazy("delete user")]
 
         if pytitionuser.moderated:
-            if pytitionuser.moderation.last() == None:
-                mod_reason = "not specified"
+            if pytitionuser.moderation.last().reason == None:
+                mod_reason = gettext_lazy("not specified")
             else:
-                mod_reason = pytitionuser.moderation.last().reason.msg
-            actions_user = ["demoderate user", "delete user"]
+                mod_reason = pytitionuser.moderation.last().reason.text
+            actions_user = [gettext_lazy("demoderate user"), gettext_lazy("delete user")]
 
         if pytitionuser.monitored:
-            if pytitionuser.monitoring.last() == None:
-                mon_reason = "not specified"
+            if pytitionuser.monitoring.last().reason == None:
+                mon_reason = gettext_lazy("not specified")
             else:
-                mon_reason = pytitionuser.monitoring.last().reason.msg
-            actions_user = ["demonitor user", "moderate user", "delete user"]
+                mon_reason = pytitionuser.monitoring.last().reason.text
+            actions_user = [gettext_lazy("demonitor user"), gettext_lazy("moderate user"), gettext_lazy("delete user")]
 
         org = pytitionuser.organization_set.all()
 
@@ -1281,13 +1281,13 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         if request.method == "POST":
             action_name = request.POST.get('action')
-            if action_name == "demoderate user" or action_name == "moderate user":
+            if action_name == gettext_lazy("demoderate user") or action_name == gettext_lazy("moderate user"):
                 action_name = "moderate_element"
 
-            elif action_name == "delete user":
+            elif action_name == gettext_lazy("delete user"):
                 action_name = "delete_element"   
 
-            elif action_name == "demonitor user":
+            elif action_name == gettext_lazy("demonitor user"):
                 action_name = "monitor_element"
 
             if action_name in actions:
@@ -1307,21 +1307,21 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         org = Organization.objects.get(name=orga)
 
-        actions_org = ["moderate organization", "delete organization"]
+        actions_org = [gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
 
         if org.moderated:
-            if org.moderation.last() == None:
-                mod_reason = "not specified"
+            if org.moderation.last().reason == None:
+                mod_reason = gettext_lazy("not specified")
             else:
-                mod_reason = org.moderation.last().reason.msg
-            actions_org = ["demoderate organization", "delete organization"]
+                mod_reason = org.moderation.last().reason.text
+            actions_org = [gettext_lazy("demoderate organization"), gettext_lazy("delete organization")]
 
         if org.monitored:
-            if org.monitoring.last() == None:
-                mon_reason = "not specified"
+            if org.monitoring.last().reason == None:
+                mon_reason = gettext_lazy("not specified")
             else:
-                mon_reason = org.monitoring.last().reason.msg
-            actions_org = ["demonitor organization", "moderate organization", "delete organization"]
+                mon_reason = org.monitoring.last().reason.text
+            actions_org = [gettext_lazy("demonitor organization"), gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
        
         members = org.members.all()
 
@@ -1355,13 +1355,13 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         if request.method == "POST":
             action_name = request.POST.get('action')
 
-            if action_name == "demoderate organization" or action_name == "moderate organization":
+            if action_name == gettext_lazy("demoderate organization") or action_name == gettext_lazy("moderate organization"):
                 action_name = "moderate_element"
 
-            elif action_name == "delete organization":
+            elif action_name == gettext_lazy("delete organization"):
                 action_name = "delete_element" 
 
-            elif action_name == "demonitor organization":
+            elif action_name == gettext_lazy("demonitor organization"):
                 action_name = "monitor_element"  
 
             if action_name in actions:

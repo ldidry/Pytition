@@ -250,6 +250,7 @@ SIGNATURE_THROTTLE = 5 # 5 signatures from same IP allowed
 SIGNATURE_THROTTLE_TIMING = 60*60*24 # in a 1 day time frame
 
 ### Temporary values ###
+# Set variable to 0 if you want to disable a test
 # Signature variation from one day to the next (temporary values)
 SIGNATURE_VARIATION_CRITICAL = 10000 # if there is 10000 times more signatures today than a fixed period of time, we moderate the petition automatically
 SIGNATURE_VARIATION_STRONG = 1000 # if there is 1000 times more signatures today than a fixed period of time, we monitor the petition with a strong priority
@@ -293,6 +294,19 @@ SIGNATURES_TOTAL_AVERAGE = 10000 # if a user or an organization has more than 10
 SIGNATURES_TOTAL_LOW = 1000 # if a user or an organization has more than 1000 signatures in all their petitions, they are monitored with a low priority.
 
 MODERATION_EMAIL = "admin@test.fr" # moderation email
+
+REASONS = {
+    "owner_petition_number": gettext_lazy("This owner has created too many petitions in one day."),
+    "owner_monpetition_number": gettext_lazy("This owner has too many moderated or monitored petitions."),
+    "owner_signature_number": gettext_lazy("This owner has too many signatures in their petitions."),
+    "petition_inappropriate": gettext_lazy("This petition seems inappropriate."),
+    "petition_spam": gettext_lazy("This petition is spam."),
+    "signature_number": gettext_lazy("This petition has too many signatures."),
+    "signature_variation": gettext_lazy("This petition has a high variation in its number of signatures."),
+    "signature_unconfirmed": gettext_lazy("This petition has too many unconfirmed signatures in the last 6h."),
+    "signature_creation": gettext_lazy("This petition has had too many signatures 24h after its creation."),
+    "manual_moderation": gettext_lazy("Manual moderation."),
+}
 
 LANGUAGES = [
     ('en', gettext_lazy('English')),
