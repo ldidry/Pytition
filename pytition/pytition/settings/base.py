@@ -34,6 +34,7 @@ FORBIDDEN_WORDS = ["viagra", "casino"]
 SPAM_DETECTORS = [
     'petition.spam_management.detectors.keywords_detector.KeywordSpamDetector',
     'petition.spam_management.detectors.akismet_detector.AkismetSpamDetector',
+    'petition.spam_management.detectors.alt_profanity_check_detector.ProfanitySpamDetector',
 ]
 
 # Application definition
