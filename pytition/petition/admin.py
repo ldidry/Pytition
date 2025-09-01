@@ -92,7 +92,15 @@ def submit_spam(modeladmin, request, queryset):
                 petition.moderate(True)
                 moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
                 moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.msg)
+                
+                if petition.user:
+                    send_moderation_mail(petition.user.user.email, petition.user.user.username, moderation.reason.text, "petition", petition)
+                elif petition.org:
+                    for member in petition.org.members.all():
+                        permissions = Permission.objects.get(organization=petition.org, user=member)
+                        if permissions:
+                            if permissions.can_modify_permissions:
+                                send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "petition", petition)
 
             except Exception as e:
                 is_spam = 0
@@ -136,13 +144,13 @@ def moderate_petition(modeladmin, request, queryset):
             petition.monitor(False)
             moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
             if petition.user:
-                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.text)
+                send_moderation_mail(petition.user.user.email, petition.user.user.username, moderation.reason.text, "petition", petition)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "petition", petition)
 
 # Switch selected elements status between 'moderated' and 'not moderated'
 # if we moderate an element, we send an email to the user, the org or the owner of the petition depending on the type of the element in the queryset
@@ -158,13 +166,13 @@ def moderate_element(modeladmin, request, queryset):
             if isinstance(element, Petition):
                 moderation = Moderation.objects.create(petition=element, reason=moderation_reason)
                 if element.user:
-                    send_moderation_mail(element.user.user.email, element.user.username, moderation.reason.text)
+                    send_moderation_mail(element.user.user.email, element.user.user.username, moderation.reason.text, "petition", element)
                 elif element.org:
                     for member in element.org.members.all():
                         permissions = Permission.objects.get(organization=element.org, user=member)
                         if permissions:
                             if permissions.can_modify_permissions:
-                                send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
+                                send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "petition", element)
             
             elif isinstance(element, Organization):
                 moderation = Moderation.objects.create(org=element, reason=moderation_reason)
@@ -172,11 +180,11 @@ def moderate_element(modeladmin, request, queryset):
                     permissions = Permission.objects.get(organization=element, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "organization", element)
             
             elif isinstance(element, PytitionUser):
                 moderation = Moderation.objects.create(user=element, reason=moderation_reason)
-                send_moderation_mail(element.user.email, element.username, moderation.reason.text)
+                send_moderation_mail(element.user.email, element.user.username, moderation.reason.text, "user", element)
 
 def monitor_element(modeladmin, request, queryset):
     for element in queryset:

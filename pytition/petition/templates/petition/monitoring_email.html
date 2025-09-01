@@ -9,9 +9,14 @@
 
 <h2>{% trans "Hello" %} {{ username }}!</h2>
 
-{% blocktrans %}
-This {{element_type}} is being monitored with a high priority: {{element}}.
-{% endblocktrans %}
+{% if element_type == "user" %}
+    {% trans "You have been monitored with a strong priority for this reason: " %}
+{% elif element_type == "organization" %}
+    {% trans "Your organization has been monitored with a strong priority: " %} {{ element }}.
+{% elif element_type == "petition" %}
+    {% trans "Your petition has been monitored with a strong priority: " %} {{ element }}.
+{% endif %}
+
 {{ reason }}
 </body>
 </html>

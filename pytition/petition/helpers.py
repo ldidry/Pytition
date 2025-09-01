@@ -122,8 +122,8 @@ def send_welcome_mail(user_infos):
 
 
 # Send moderation mail to user
-def send_moderation_mail(email, username, reason):
-    html_message = render_to_string("petition/moderation_email.html", {'username': username, 'reason': reason})
+def send_moderation_mail(email, username, reason, element_type, element):
+    html_message = render_to_string("petition/moderation_email.html", {'username': username, 'reason': reason, 'element_type': element_type, 'element': element})
     message = strip_tags(html_message)
     with get_connection() as connection:
         msg = EmailMultiAlternatives(_("Moderation"),
@@ -134,7 +134,7 @@ def send_moderation_mail(email, username, reason):
 
 # Send monitoring mail to user
 def send_monitoring_mail(email, username, element_type, element, reason):
-    html_message = render_to_string("petition/monitoring_email.html", {'username': username, 'reason': reason})
+    html_message = render_to_string("petition/monitoring_email.html", {'username': username, 'reason': reason, 'element_type': element_type, 'element': element,})
     message = strip_tags(html_message)
     with get_connection() as connection:
         msg = EmailMultiAlternatives(_("Strong monitoring"),
@@ -159,7 +159,7 @@ def send_mail_to_moderation_monitor(moderation_email, username, reason, owner_ty
     html_message = render_to_string("petition/email_to_moderation_monitor.html", {'username': username, 'reason': reason, 'owner_type': owner_type})
     message = strip_tags(html_message)
     with get_connection() as connection:
-        msg = EmailMultiAlternatives(_(f"{priority} monitoring"),
+        msg = EmailMultiAlternatives(_("Strong monitoring"),
                                      message, to=[moderation_email], connection=connection,
                                      reply_to=[settings.DEFAULT_NOREPLY_MAIL])
         msg.attach_alternative(html_message, "text/html")

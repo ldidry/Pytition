@@ -31,13 +31,13 @@ def check_signature_number(petition):
             send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.text, "petition") 
             
             if petition.user:
-                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.text)
+                send_moderation_mail(petition.user.user.email, petition.user.user.username, moderation.reason.text, "petition", petition)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "petition", petition)
         return True
 
     # check if the number of signatures requires strong monitoring
@@ -50,7 +50,7 @@ def check_signature_number(petition):
             send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.text, "petition", "strong") 
             
             if petition.user:
-                send_monitoring_mail(petition.user.user.email, petition.user.username, "petition", petition, monitoring.reason.text)
+                send_monitoring_mail(petition.user.user.email, petition.user.user.username, "petition", petition, monitoring.reason.text)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
@@ -103,13 +103,13 @@ def check_signature_variation(petition, interval):
             moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
             send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.text, "petition")
             if petition.user:
-                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.text)
+                send_moderation_mail(petition.user.user.email, petition.user.user.username, moderation.reason.text, "petition", petition)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "petition", petition)
         return True
 
     # check if the variation requires strong monitoring
@@ -122,7 +122,7 @@ def check_signature_variation(petition, interval):
             send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.text, "petition", "strong") 
 
             if petition.user:
-                send_monitoring_mail(petition.user.user.email, petition.user.username, "petition", petition, monitoring.reason.text)
+                send_monitoring_mail(petition.user.user.email, petition.user.user.username, "petition", petition, monitoring.reason.text)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
@@ -172,13 +172,13 @@ def check_unconfirmed_signatures(petition):
             send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.text, "petition") 
             
             if petition.user:
-                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.text)
+                send_moderation_mail(petition.user.user.email, petition.user.user.username, moderation.reason.text, "petition", petition)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "petition", petition)
         return True
 
     # check if the number of unconfirmed signatures requires strong monitoring
@@ -191,7 +191,7 @@ def check_unconfirmed_signatures(petition):
             send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.text, "petition", "strong") 
             
             if petition.user:
-                send_monitoring_mail(petition.user.user.email, petition.user.username,  "petition", petition, monitoring.reason.text)
+                send_monitoring_mail(petition.user.user.email, petition.user.user.username,  "petition", petition, monitoring.reason.text)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
@@ -239,13 +239,13 @@ def check_creation_signatures(petition):
             send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.text, "petition") 
             
             if petition.user:
-                send_moderation_mail(petition.user.user.email, petition.user.username, moderation.reason.text)
+                send_moderation_mail(petition.user.user.email, petition.user.user.username, moderation.reason.text, "petition", petition)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)
                     if permissions:
                         if permissions.can_modify_permissions:
-                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text)
+                            send_moderation_mail(member.user.email, member.user.username, moderation.reason.text, "petition", petition)
         return True
 
     # check if the number of signatures 24h after creation requires strong monitoring
@@ -258,7 +258,7 @@ def check_creation_signatures(petition):
             send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.text, "petition", "strong") 
             
             if petition.user:
-                send_monitoring_mail(petition.user.user.email, petition.user.username, "petition", petition, monitoring.reason.text)
+                send_monitoring_mail(petition.user.user.email, petition.user.user.username, "petition", petition, monitoring.reason.text)
             elif petition.org:
                 for member in petition.org.members.all():
                     permissions = Permission.objects.get(organization=petition.org, user=member)

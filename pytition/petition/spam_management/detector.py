@@ -22,11 +22,11 @@ def is_spam(petition, pytitionuser) -> int:
 
         moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
         send_mail_to_moderation(settings.MODERATION_EMAIL, petition, moderation.reason.text, "petition")
-        send_moderation_mail(pytitionuser.user.email, pytitionuser.username, moderation.reason.text)
+        send_moderation_mail(pytitionuser.user.email, pytitionuser.user.username, moderation.reason.text, "petition", petition)
 
     elif spam == 1:
         if not(petition.moderated):
             petition.monitor()
             monitoring = Monitoring.objects.create(petition=petition, reason=monitoring_reason, priority="strong")
             send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, petition, monitoring.reason.text, "petition", "strong") 
-            send_monitoring_mail(pytitionuser.user.email, pytitionuser.username, "petition", petition, monitoring.reason.text)
+            send_monitoring_mail(pytitionuser.user.email, pytitionuser.user.username, "petition", petition, monitoring.reason.text)

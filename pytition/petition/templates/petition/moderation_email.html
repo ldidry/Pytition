@@ -9,9 +9,14 @@
 
 <h2>{% trans "Hello" %} {{ username }}!</h2>
 
-{% blocktrans %}
-You are being moderated.
-{% endblocktrans %}
+{% if element_type == "user" %}
+    {% trans "You have been moderated for this reason: " %}
+{% elif element_type == "organization" %}
+    {% trans "Your organization has been moderated: " %} {{ element }}.
+{% elif element_type == "petition" %}
+    {% trans "Your petition has been moderated: " %} {{ element }}.
+{% endif %}
+
 {{ reason }}
 </body>
 </html>
