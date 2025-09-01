@@ -26,6 +26,8 @@ ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
 AKISMET_KEY = ""
 AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
 
+AKISMET_DOWN = gettext_lazy("Akismet is down")
+
 # Key words that trigger monitoring
 FORBIDDEN_WORDS = ["viagra", "casino"]
 

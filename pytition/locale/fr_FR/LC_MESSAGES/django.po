@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pytition\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-29 07:53-0500\n"
+"POT-Creation-Date: 2025-08-29 09:54-0500\n"
 "PO-Revision-Date: 2024-03-31 22:24+0200\n"
 "Last-Translator: Fares Sellaouti <fares@rhone.pcf.fr>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
@@ -622,7 +622,7 @@ msgstr "Déclarer comme ham"
 #: pytition/petition/admin.py:1162 pytition/petition/admin.py:1170
 #: pytition/petition/admin.py:1209
 msgid "submit petition as spam"
-msgstr "Déclarer comme spam."
+msgstr "Déclarer comme spam"
 
 #: pytition/petition/admin.py:959 pytition/petition/admin.py:1036
 #: pytition/petition/admin.py:1162 pytition/petition/admin.py:1200
@@ -2043,20 +2043,13 @@ msgstr "Paramètres du gabarit"
 #: pytition/petition/templates/petition/moderation_email.html:10
 #: pytition/petition/templates/petition/monitoring_email.html:10
 msgid "Hello"
-msgstr ""
+msgstr "Bonjour"
 
 #: pytition/petition/templates/petition/email_to_moderation.html:12
 #, python-format
 msgid ""
 "\n"
 "This %(owner_type)s has been moderated: %(username)s.\n"
-msgstr ""
-
-#: pytition/petition/templates/petition/email_to_moderation_info.html:12
-#, python-format
-msgid ""
-"\n"
-"%(info)s\n"
 msgstr ""
 
 #: pytition/petition/templates/petition/email_to_moderation_monitor.html:12
@@ -2829,8 +2822,8 @@ msgstr "Vous n'etes pas membre de l'organisation '{}'"
 
 #: pytition/petition/views.py:356 pytition/petition/views.py:598
 #: pytition/petition/views.py:651 pytition/petition/views.py:920
-#: pytition/petition/views.py:1190 pytition/petition/views.py:1494
-#: pytition/petition/views.py:1580
+#: pytition/petition/views.py:1190 pytition/petition/views.py:1480
+#: pytition/petition/views.py:1566
 #, python-brace-format
 msgid ""
 "Internal error, cannot find your permissions attached to this organization "
@@ -3027,115 +3020,115 @@ msgstr "Ce gabarit de pétition ne vous appartient pas"
 msgid "You are not allowed to edit this petition"
 msgstr "Vous n'êtes pas le propriétaire de cette pétition"
 
-#: pytition/petition/views.py:1447 pytition/petition/views.py:1459
+#: pytition/petition/views.py:1433 pytition/petition/views.py:1445
 msgid "save-the-kittens-from-bad-wolf"
 msgstr "sauver-les-chatons-du-grand-mechant-loup"
 
-#: pytition/petition/views.py:1482 pytition/petition/views.py:1568
+#: pytition/petition/views.py:1468 pytition/petition/views.py:1554
 msgid "You are not allowed to view this petition's signatures."
 msgstr "Vous n'êtes pas autorisé à voir les signatures de cette pétition."
 
-#: pytition/petition/views.py:1489 pytition/petition/views.py:1575
+#: pytition/petition/views.py:1475 pytition/petition/views.py:1561
 msgid "You are not member of the following organization: '{}'"
 msgstr "Vous n'etes pas membre de l'organisation '{}'"
 
-#: pytition/petition/views.py:1498 pytition/petition/views.py:1584
+#: pytition/petition/views.py:1484 pytition/petition/views.py:1570
 msgid "You are not allowed to view signatures in this organization"
 msgstr ""
 "Vous n'avez pas les droits de voir les signatures de cette organisation"
 
-#: pytition/petition/views.py:1521
+#: pytition/petition/views.py:1507
 msgid "You don't have permission to delete some or all of selected signatures"
 msgstr ""
 "Vous n'avez pas la permission de supprimer toutes ou partie des signatures "
 "sélectionnées"
 
-#: pytition/petition/views.py:1523
+#: pytition/petition/views.py:1509
 msgid "You successfully deleted all selected signatures"
 msgstr "Vous avez supprimé toutes les signatures sélectionnées avec succès"
 
-#: pytition/petition/views.py:1532 pytition/petition/views.py:1543
+#: pytition/petition/views.py:1518 pytition/petition/views.py:1529
 msgid "An error happened while trying to re-send confirmation emails"
 msgstr "Une erreur est survenue lors du renvoie des e-mails de confirmation"
 
-#: pytition/petition/views.py:1534
+#: pytition/petition/views.py:1520
 msgid "You successfully re-sent all selected confirmation emails"
 msgstr ""
 "Vous avez renvoyé tous les e-mail de confirmation sélectionnés avec succès"
 
-#: pytition/petition/views.py:1545
+#: pytition/petition/views.py:1531
 msgid "You successfully re-sent all confirmation emails"
 msgstr "Vous avez renvoyé avec succès tous les e-mails de confirmation"
 
-#: pytition/petition/views.py:1632
+#: pytition/petition/views.py:1618
 msgid "This petition doesn't have any signatures"
 msgstr "Cette pétition n'a aucune signature."
 
-#: pytition/petition/views.py:1665
+#: pytition/petition/views.py:1651
 msgid "This petition doesn't have any numerical signatures."
 msgstr "Cette pétition n'a pas de signature numérique."
 
-#: pytition/petition/views.py:1703
+#: pytition/petition/views.py:1689
 msgid "You successfully changed your password!"
 msgstr "Votre mot de passe a été modifié avec succès !"
 
-#: pytition/petition/views.py:1741
+#: pytition/petition/views.py:1727
 msgid "Only super users can create an organization."
 msgstr "Seuls les super utilisateurs peuvent créer une organisation."
 
-#: pytition/petition/views.py:1754
+#: pytition/petition/views.py:1740
 msgid "You successfully created organization '{}'"
 msgstr "L'organisation '{}' a été créée avec succès"
 
-#: pytition/petition/views.py:1778 pytition/petition/views.py:1785
-#: pytition/petition/views.py:1787
+#: pytition/petition/views.py:1764 pytition/petition/views.py:1771
+#: pytition/petition/views.py:1773
 msgid "Sorry, we are not able to find this petition"
 msgstr "Désolé, nous n'avons pas trouvé cette pétition"
 
-#: pytition/petition/views.py:1818 pytition/petition/views.py:1852
+#: pytition/petition/views.py:1804 pytition/petition/views.py:1838
 msgid "This petition does not exist (anymore?)."
 msgstr "Cette pétition n'existe pas (plus ?)."
 
-#: pytition/petition/views.py:1824
+#: pytition/petition/views.py:1810
 msgid "You entered an empty slug text"
 msgstr "Vous avez saisi un slug vide"
 
-#: pytition/petition/views.py:1831
+#: pytition/petition/views.py:1817
 msgid "Successful addition of the slug '{}'!"
 msgstr "Ajout du permalien '{}' avec succès !"
 
-#: pytition/petition/views.py:1833
+#: pytition/petition/views.py:1819
 msgid "The slug '{}' already exists!"
 msgstr "Le slug '{}' existe déjà !"
 
-#: pytition/petition/views.py:1838 pytition/petition/views.py:1864
+#: pytition/petition/views.py:1824 pytition/petition/views.py:1850
 msgid "You don't have the permission to modify petitions"
 msgstr "Vous n'avez pas la permission pour modifier les pétitions"
 
-#: pytition/petition/views.py:1862
+#: pytition/petition/views.py:1848
 msgid "Successful deletion of a slug"
 msgstr "Suppression du permalien avec succès"
 
-#: pytition/petition/views.py:1897
+#: pytition/petition/views.py:1883
 msgid "This petition does not exist."
 msgstr "Cette pétition n'existe pas."
 
-#: pytition/petition/views.py:1906
+#: pytition/petition/views.py:1892
 msgid ""
 "You don't have the permission to transfer a petition from Organization '{}'"
 msgstr ""
 "Vous n'avez pas la permission de transférer une pétition de cette "
 "organisation"
 
-#: pytition/petition/views.py:1910
+#: pytition/petition/views.py:1896
 msgid "You don't have the permission to transfer this petition"
 msgstr "Vous n'êtes pas autorisé à transférer cette pétition"
 
-#: pytition/petition/views.py:1929
+#: pytition/petition/views.py:1915
 msgid "Incorrect request, something went wrong."
 msgstr "Requête incorrecte, quelque chose s'est mal passé."
 
-#: pytition/petition/views.py:1938
+#: pytition/petition/views.py:1924
 msgid ""
 "Users are not allowed to transfer petitions to organizations on this "
 "instance."
@@ -3143,82 +3136,86 @@ msgstr ""
 "Les utilisateurs ne sont pas autorisés à transférer des pétitions à des "
 "organisations sur cette instance."
 
-#: pytition/petition/views.py:1946
+#: pytition/petition/views.py:1932
 msgid "You tried to transfer a petition to a non-exiting account"
 msgstr ""
 "Vous avez tenté de transférer une pétition vers un compte qui n'existe pas"
 
-#: pytition/petition/views.py:1952
+#: pytition/petition/views.py:1938
 msgid "Petition successfully transfered!"
 msgstr "Pétition transférée avec succès !"
 
-#: pytition/petition/views.py:1955
+#: pytition/petition/views.py:1941
 msgid "Something went wrong while transferring this petition."
 msgstr "Quelque chose s'est mal passé pendant le transfert de cette pétition."
 
-#: pytition/petition/views.py:1992
+#: pytition/petition/views.py:1978
 #, python-brace-format
 msgid "How much is {a} + {b}?"
 msgstr "Combien font {a} + {b} ?"
 
-#: pytition/pytition/settings/base.py:299
+#: pytition/pytition/settings/base.py:29
+msgid "Akismet is down"
+msgstr "Akismet ne fonctionne pas"
+
+#: pytition/pytition/settings/base.py:301
 msgid "This owner has created too many petitions in one day."
 msgstr "Ce propriétaire a créé trop de pétitions en un jour."
 
-#: pytition/pytition/settings/base.py:300
+#: pytition/pytition/settings/base.py:302
 msgid "This owner has too many moderated or monitored petitions."
 msgstr "Ce propriétaire a trop de pétitions modérées ou surveillées."
 
-#: pytition/pytition/settings/base.py:301
+#: pytition/pytition/settings/base.py:303
 msgid "This owner has too many signatures in their petitions."
 msgstr "Ce propriétaire a trop de signatures sur ses pétitions."
 
-#: pytition/pytition/settings/base.py:302
+#: pytition/pytition/settings/base.py:304
 msgid "This petition seems inappropriate."
 msgstr "Cette pétition paraît inappropriée."
 
-#: pytition/pytition/settings/base.py:303
+#: pytition/pytition/settings/base.py:305
 msgid "This petition is spam."
 msgstr "Cette pétition est du spam."
 
-#: pytition/pytition/settings/base.py:304
+#: pytition/pytition/settings/base.py:306
 msgid "This petition has too many signatures."
 msgstr "Cette pétition a trop de signatures."
 
-#: pytition/pytition/settings/base.py:305
+#: pytition/pytition/settings/base.py:307
 msgid "This petition has a high variation in its number of signatures."
 msgstr ""
 "Cette pétition a une trop grande variation dans son nombre de signatures."
 
-#: pytition/pytition/settings/base.py:306
+#: pytition/pytition/settings/base.py:308
 msgid "This petition has too many unconfirmed signatures in the last 6h."
 msgstr "Cette pétition a trop de signatures non confirmées ces dernières 6h."
 
-#: pytition/pytition/settings/base.py:307
+#: pytition/pytition/settings/base.py:309
 msgid "This petition has had too many signatures 24h after its creation."
 msgstr "Cette pétition a eu trop de signatures 24h après sa création."
 
-#: pytition/pytition/settings/base.py:308
+#: pytition/pytition/settings/base.py:310
 msgid "Manual moderation."
 msgstr "Modération manuelle."
 
-#: pytition/pytition/settings/base.py:312
+#: pytition/pytition/settings/base.py:314
 msgid "English"
 msgstr "Anglais"
 
-#: pytition/pytition/settings/base.py:313
+#: pytition/pytition/settings/base.py:315
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: pytition/pytition/settings/base.py:314
+#: pytition/pytition/settings/base.py:316
 msgid "French"
 msgstr "Français"
 
-#: pytition/pytition/settings/base.py:315
+#: pytition/pytition/settings/base.py:317
 msgid "Italian"
 msgstr "Italien"
 
-#: pytition/pytition/settings/base.py:316
+#: pytition/pytition/settings/base.py:318
 msgid "Occitan"
 msgstr "Occitan"
 

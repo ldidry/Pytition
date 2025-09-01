@@ -67,7 +67,7 @@ def submit_ham(modeladmin, request, queryset):
 
             except Exception as e:
                 is_spam = 0
-                send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
+                send_mail_to_moderation_info(settings.MODERATION_EMAIL, f"{settings.AKISMET_DOWN}: {e}")
         else:
             messages.error(request, "This petition doesn't have a stored ip address or user agent")
 
@@ -96,7 +96,7 @@ def submit_spam(modeladmin, request, queryset):
 
             except Exception as e:
                 is_spam = 0
-                send_mail_to_moderation_info(settings.MODERATION_EMAIL, "Akismet is down: {e}")
+                send_mail_to_moderation_info(settings.MODERATION_EMAIL, f"{settings.AKISMET_DOWN}: {e}")
 
         else:
             messages.error(request, "This petition doesn't have a stored ip address or user agent")
