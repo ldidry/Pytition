@@ -3,6 +3,7 @@ from petition.helpers import send_mail_to_moderation, send_mail_to_moderation_mo
 from django.conf import settings
 from django.db.models import Q
 from django.contrib import messages
+from django.utils.translation import gettext as _
 
 """
 Anti bot tests for users and organizations: check the number of petitions in a day, the number of monitored or moderated petitions and the total niuùber of signatures.
@@ -47,7 +48,7 @@ def check_petition_number_day(user, orga, request):
                 User = user.user
                 send_moderation_mail(User.email, User.username, moderation.reason.text, "user", user)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, User.username, moderation.reason.text, owner_type)
-                messages.error(request, "Too many petitions were created in one day")
+                messages.error(request, _("Too many petitions were created in one day"))
 
         # strong monitoring
         elif day_petition_number >= settings.DAY_PETITION_STRONG and settings.DAY_PETITION_STRONG > 0:
@@ -100,7 +101,7 @@ def check_petition_number_day(user, orga, request):
                 # We send moderation emails and an error message
                 send_moderation_mail(User.email, User.username, moderation.reason.text, "organization", orga)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, User.username, moderation.reason.text, "organization")
-                messages.error(request, "Too many petitions were created in one day")
+                messages.error(request, _("Too many petitions were created in one day"))
 
         # strong monitoring
         elif day_petition_number >= settings.DAY_PETITION_STRONG and settings.DAY_PETITION_STRONG > 0:
@@ -129,7 +130,7 @@ def check_petition_number_day(user, orga, request):
                 monitoring = Monitoring.objects.create(org=orga, reason=monitoring_reason, priority="low")
             
 # check number of monitored or moderated petitions
-def check_mon_petition_number(user, orga):
+def check_mon_petition_number(user, orga, request):
     moderation_reason, created = ModerationReason.objects.get_or_create(msg="owner_monpetition_number")
     monitoring_reason, created = MonitoringReason.objects.get_or_create(msg="owner_monpetition_number")
 
@@ -157,6 +158,7 @@ def check_mon_petition_number(user, orga):
                 moderation = Moderation.objects.create(user=user, reason=moderation_reason)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, user, moderation.reason.text, "user") 
                 send_moderation_mail(user.user.email, user.user.username, moderation.reason.text, "user", user)
+                messages.error(request, _("You have too many moderated or monitored petitions."))
         
         # strong monitoring
         elif nb_monitored_petitions >= settings.MONITORED_PETITIONS_STRONG and settings.MONITORED_PETITIONS_STRONG > 0:
@@ -208,6 +210,7 @@ def check_mon_petition_number(user, orga):
                 moderation = Moderation.objects.create(org=orga, reason=moderation_reason)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, orga, moderation.reason.text, "organization") 
                 send_moderation_mail(user.user.email, user.user.username, moderation.reason.text)
+                messages.error(request, _("This organization has too many moderated or monitored petitions."))
         
         # strong monitoring
         elif nb_monitored_petitions > settings.MONITORED_PETITIONS_STRONG and settings.MONITORED_PETITIONS_STRONG > 0:
@@ -236,7 +239,7 @@ def check_mon_petition_number(user, orga):
                 monitoring = Monitoring.objects.create(org=orga, reason=monitoring_reason, priority="low")
 
 # check the total signature number for a user or an organization
-def check_user_signature_number(user, orga):
+def check_user_signature_number(user, orga, request):
     moderation_reason, created = ModerationReason.objects.get_or_create(msg="owner_signature_number")
     monitoring_reason, created = MonitoringReason.objects.get_or_create(msg="owner_signature_number")
 
@@ -262,6 +265,7 @@ def check_user_signature_number(user, orga):
                 moderation = Moderation.objects.create(user=user, reason=moderation_reason)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, user, moderation.reason.text, "user") 
                 send_moderation_mail(user.user.email, user.user.username, moderation.reason.text, "user", user)
+                messages.error(request, _("You have too many signatures in your petitions."))
 
         # strong monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_STRONG and settings.SIGNATURES_TOTAL_STRONG > 0:
@@ -311,6 +315,7 @@ def check_user_signature_number(user, orga):
                 moderation = Moderation.objects.create(org=orga, reason=moderation_reason)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, orga, moderation.reason.text, "organization") 
                 send_moderation_mail(user.user.email, user.user.username, moderation.reason.text, "organization", orga)
+                messages.error(request, _("This organization has too many signatures in its petitions."))
 
         # strong monitoring
         elif nb_signatures > settings.SIGNATURES_TOTAL_STRONG and settings.SIGNATURES_TOTAL_STRONG > 0:

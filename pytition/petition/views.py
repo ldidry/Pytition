@@ -1109,8 +1109,8 @@ class PetitionCreationWizard(SessionWizardView):
 
                 # Anti-bot tests for the organization
                 check_petition_number_day(pytitionuser, org, self.request)
-                check_mon_petition_number(pytitionuser, org)
-                check_user_signature_number(pytitionuser, org)
+                check_mon_petition_number(pytitionuser, org, self.request)
+                check_user_signature_number(pytitionuser, org, self.request)
 
                 #FIXME I think new here is better than create
                 petition = Petition.objects.create(title=title, text=message, org=org, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
@@ -1142,8 +1142,8 @@ class PetitionCreationWizard(SessionWizardView):
 
             # Anti-bots tests for the user
             check_petition_number_day(pytitionuser, None, self.request)
-            check_mon_petition_number(pytitionuser, None)
-            check_user_signature_number(pytitionuser, None)
+            check_mon_petition_number(pytitionuser, None, self.request)
+            check_user_signature_number(pytitionuser, None, self.request)
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
 

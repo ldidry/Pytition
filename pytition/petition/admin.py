@@ -92,7 +92,7 @@ def submit_spam(modeladmin, request, queryset):
                 petition.moderate(True)
                 moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)
                 moderation = Moderation.objects.create(petition=petition, reason=moderation_reason)
-                
+
                 if petition.user:
                     send_moderation_mail(petition.user.user.email, petition.user.user.username, moderation.reason.text, "petition", petition)
                 elif petition.org:
@@ -1262,7 +1262,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             orga.num_signatures = orga.get_total_signature_number()
         
         # display the first n words of the user's petitions in the html table
-        petition_queryset = pytitionuser.petition_set.all()
+        petition_queryset = pytitionuser.petition_set.all().order_by('-creation_date')
         n = 50
 
         for petition in petition_queryset:
@@ -1338,7 +1338,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             member.num_signatures = member.get_total_signature_number()
         
         # display the first n words of the organization's petitions in the html table
-        petition_queryset = org.petition_set.all()
+        petition_queryset = org.petition_set.all().order_by('-creation_date')
         n = 50
 
         for petition in petition_queryset:
