@@ -542,7 +542,7 @@ msgstr "non spécifié"
 #: pytition/petition/admin.py:962 pytition/petition/admin.py:1044
 #: pytition/petition/admin.py:1249 pytition/petition/admin.py:1292
 msgid "demoderate user"
-msgstr "Démodérer l'utilisateur"
+msgstr "Ne plus modérer l'utilisateur"
 
 #: pytition/petition/admin.py:962 pytition/petition/admin.py:964
 #: pytition/petition/admin.py:1050 pytition/petition/admin.py:1242
@@ -554,7 +554,7 @@ msgstr "Supprimer l'utilisateur"
 #: pytition/petition/admin.py:963 pytition/petition/admin.py:1044
 #: pytition/petition/admin.py:1325 pytition/petition/admin.py:1366
 msgid "demoderate organization"
-msgstr "Démodérer l'organisation"
+msgstr "Ne plus modérer l'organisation"
 
 #: pytition/petition/admin.py:963 pytition/petition/admin.py:965
 #: pytition/petition/admin.py:1050 pytition/petition/admin.py:1318
@@ -594,7 +594,7 @@ msgstr "Ne plus surveiller la pétition"
 #: pytition/petition/admin.py:1162 pytition/petition/admin.py:1178
 #: pytition/petition/admin.py:1208
 msgid "moderate petition"
-msgstr "Pétitions modérées"
+msgstr "Modérer la pétition"
 
 #: pytition/petition/admin.py:966 pytition/petition/admin.py:967
 #: pytition/petition/admin.py:1050 pytition/petition/admin.py:1162
@@ -615,19 +615,19 @@ msgstr ""
 #: pytition/petition/admin.py:1170 pytition/petition/admin.py:1178
 #: pytition/petition/admin.py:1214
 msgid "submit petition as ham"
-msgstr "Déclarer comme ham"
+msgstr "Déclarer la pétition comme ham"
 
 #: pytition/petition/admin.py:966 pytition/petition/admin.py:967
 #: pytition/petition/admin.py:1056 pytition/petition/admin.py:1162
 #: pytition/petition/admin.py:1170 pytition/petition/admin.py:1178
 #: pytition/petition/admin.py:1217
 msgid "submit petition as spam"
-msgstr "Déclarer comme spam"
+msgstr "Déclarer la pétition comme spam"
 
 #: pytition/petition/admin.py:967 pytition/petition/admin.py:1044
 #: pytition/petition/admin.py:1170 pytition/petition/admin.py:1208
 msgid "demoderate petition"
-msgstr "Démodérer la pétition"
+msgstr "Ne plus modérer la pétition"
 
 #: pytition/petition/forms.py:38
 msgid "First name *"
@@ -937,7 +937,7 @@ msgid ""
 "                    "
 msgstr ""
 "\n"
-"                <li><strong> Démodérer l'organisation </strong></li>\n"
+"                <li><strong> Ne plus modérer l'organisation </strong></li>\n"
 "                <li><strong> Supprimer l'organisation</strong></li>\n"
 "            "
 
@@ -987,10 +987,10 @@ msgid ""
 msgstr ""
 "\n"
 "                <li><strong> Ne plus surveiller l'utilisateur</strong>: ne "
-"plus surveiller les utilisateurs sélectionnés. Ils n'apparaîtront plus sur "
+"plus surveiller les utilisateurs sélectionnés. Ils n'apparaîtront plus dans "
 "ce tableau. </li>\n"
 "                <li><strong> Modérer l'utilisateur</strong>: modérer les "
-"utilisateurs sélectionnés. Ils n'apparaîtront plus sur ce tableau. </li>\n"
+"utilisateurs sélectionnés. Ils n'apparaîtront plus dans ce tableau. </li>\n"
 "                <li><strong> Supprimer l'utilisateur</strong>: supprimer les "
 "utilisateurs sélectionnés et les pétitions associées. S'ils sont le dernier "
 "membre d'une organisation, supprimer l'organisation. </li>\n"
@@ -1146,6 +1146,13 @@ msgid ""
 "delete the organization. </li>\n"
 "            "
 msgstr ""
+"\n"
+"                <li><strong> Ne plus modérer l'utilisateur</strong>: ne plus modérer les "
+"utilisateurs sélectionnés. Ils n'apparaîtront plus dans ce tableau. </li>\n"
+"                <li><strong> Supprimer l'utilisateur</strong>: supprimer les utilisateurs sélectionnés et "
+"les pétitions associées. S'ils sont le dernier membre d'une organisation, "
+"supprimer l'organisation. </li>\n"
+"            "
 
 #: pytition/petition/templates/admin/spam_page.html:252
 #: pytition/petition/templates/admin/spam_page.html:424
@@ -1174,6 +1181,20 @@ msgid ""
 "that the selected petitions are spam. They are moderated.</li>\n"
 "            "
 msgstr ""
+"\n"
+"                <li><strong>Modérer la pétition</strong>: modérer les pétitions "
+"sélectionnées. Elles n'apparaîtront plus dans ce tableau mais dans le tableau des "
+"pétitions modérées.</li>\n"
+"                <li><strong>Supprimer la pétition</strong>: supprimer les pétitions "
+"sélectionnées.</li>\n"
+"                <li><strong>Inverser 'nombre de signatures vérifié à la création?'</strong>: "
+"alterner entre une vérification du nombre de signatures à chaque signature ou "
+"périodique.</li>\n"
+"                <li><strong>Déclarer la pétition comme ham</strong>: dire à Akismet "
+"que les pétitions sélectionnées ne sont pas du spam. Elles ne sont plus surveillées.</li>\n"
+"                <li><strong>Déclarer la pétition comme spam</strong>: dire à Akismet "
+"que les pétitions sélectionnées sont du spam. Elles sont modérées.</li>\n"
+"            "
 
 #: pytition/petition/templates/admin/spam_page.html:298
 #: pytition/petition/templates/admin/spam_page.html:384
@@ -1227,6 +1248,19 @@ msgid ""
 "that the selected petitions are spam.</li>\n"
 "            "
 msgstr ""
+"\n"
+"                <li><strong>Ne plus modérer la pétition</strong>: ne plus modérer "
+"les pétitions sélectionnées. Elles n'apparaîtront plus dans ce tableau.</li>\n"
+"                <li><strong>Supprimer la pétition</strong>: supprimer les pétitions "
+"sélectionnées.</li>\n"
+"                <li><strong>Inverser 'nombre de signatures vérifié à la création?'</strong>: "
+"alterner entre une vérification du nombre de signatures à chaque signature ou "
+"périodique.</li>\n"
+"                <li><strong>Déclarer la pétition comme ham</strong>: dire à Akismet "
+"que les pétitions sélectionnées ne sont pas du spam. Elles ne sont plus modérées.</li>\n"
+"                <li><strong>Déclarer la pétition comme spam</strong>: dire à Akismet "
+"que les pétitions sélectionnées sont du spam.</li>\n"
+"            "
 
 #: pytition/petition/templates/admin/spam_page.html:457
 msgid "Monitored organizations"
@@ -1243,6 +1277,14 @@ msgid ""
 "organizations.</li>\n"
 "            "
 msgstr ""
+"\n"
+"                <li><strong>Ne plus surveiller l'organisation</strong>: Ne plus surveiller "
+"les organisations sélectionnées. Elles n'apparaîtront plus dans ce tableau.</li>\n"
+"                <li><strong>Modérer l'organisation</strong>: modérer "
+"les organisations sélectionnées. Elles n'apparaîtront plus dans ce tableau.</li>\n"
+"                <li><strong>Supprimer l'organisation</strong>: supprimer les organisations "
+"sélectionnées.</li>\n"
+"            "
 
 #: pytition/petition/templates/admin/spam_page.html:475
 #: pytition/petition/templates/admin/spam_page.html:551
@@ -1272,6 +1314,12 @@ msgid ""
 "organizations.</li>\n"
 "            "
 msgstr ""
+"\n"
+"                <li><strong>Ne plus modérer l'organisation</strong>: ne plus modérer "
+"les organisations sélectionnées. Elles n'apparaîtront plus dans ce tableau.</li>\n"
+"                <li><strong>Supprimer l'organisation</strong>: supprimer les organisations "
+"sélectionnées.</li>\n"
+"            "
 
 #: pytition/petition/templates/admin/spam_page.html:617
 msgid "Moderation variables"
@@ -1613,7 +1661,7 @@ msgid ""
 "                    "
 msgstr ""
 "\n"
-"                <li><strong> Démodérer l'utilisateur</strong></li>\n"
+"                <li><strong> Ne plus modérer l'utilisateur</strong></li>\n"
 "                <li><strong> Supprimer l'utilisateur</strong>: supprimer "
 "l'utilisateur sélectionné et les pétitions associées. S'il est le dernier "
 "membre d'une organisation, supprimer l'organisation. </li>\n"
