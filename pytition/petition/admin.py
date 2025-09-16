@@ -186,6 +186,7 @@ def moderate_element(modeladmin, request, queryset):
                 moderation = Moderation.objects.create(user=element, reason=moderation_reason)
                 send_moderation_mail(element.user.email, element.user.username, moderation.reason.text, "user", element)
 
+# Monitor selected elements
 def monitor_element(modeladmin, request, queryset):
     for element in queryset:
         element.monitor(not(element.monitored))
@@ -202,6 +203,7 @@ def delete_element(modeladmin, request, queryset):
     if request.method == "POST":
         delete_action = request.POST.get('action')
         for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition', 'selected_mon_user', 'selected_mon_orga']:
+            # If we want to delete elements from the spam monitoring page
             if key in request.POST:
                 element_type = key
                 detail = False
@@ -212,13 +214,13 @@ def delete_element(modeladmin, request, queryset):
                     if element.moderation.last() == None:
                         element.reason = "not specified"
                     else:
-                        element.reason = element.moderation.last().reason.msg
+                        element.reason = element.moderation.last().reason.text
                 elif element.monitored:
                     element.mod = "monitored"
                     if element.monitoring.last() == None:
                         element.reason = "not specified"
                     else:
-                        element.reason = element.monitoring.last().reason.msg
+                        element.reason = element.monitoring.last().reason.text
                 
                 if isinstance(element, PytitionUser):
                     element.petitions = str(list(element.petition_set.all())).replace("[", "").replace("]", "")
@@ -246,6 +248,7 @@ def delete_element(modeladmin, request, queryset):
 
                     element.signature_num = element.get_signature_number()
 
+        # If we want to delete an element from a detail page
         if detail == True:
             for element in queryset:
                 if isinstance(element, PytitionUser):
@@ -288,10 +291,10 @@ def delete_element(modeladmin, request, queryset):
         }
     )
 
-# Switch petitions check_signatures_at_creation between True and False. If False, the number of signatures is checked periodically.
+# Switch petitions check_signatures_at_each_signature between True and False. If False, the number of signatures is checked periodically.
 def check_periodically(modeladmin, request, queryset):
     for petition in queryset:
-        petition.check_signatures_periodically(not(petition.check_signatures_at_creation))
+        petition.check_signatures_periodically(not(petition.check_signatures_at_each_signature))
 
 
 ### Descriptions of each custom action in drop-down menu ###
@@ -958,13 +961,14 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
     # defines the custom view "spam monitoring page" and the context we send
     def my_view(self, request):
+        # Define the available actions for each table depending on the type of element
         actions  = self.get_actions(request)
         actions_user = [gettext_lazy("demoderate user"), gettext_lazy("delete user")]
         actions_org = [gettext_lazy("demoderate organization"), gettext_lazy("delete organization")]
         actions_mon_user = [gettext_lazy("demonitor user"), gettext_lazy("moderate user"), gettext_lazy("delete user")]
         actions_mon_org = [gettext_lazy("demonitor organization"), gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
-        actions_mon_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
-        actions_mod_petitions = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
+        actions_mon_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
+        actions_mod_petitions = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
         
         queryset = self.model.objects.all()
         context = dict(
@@ -1056,7 +1060,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                     elif action_name == gettext_lazy("submit petition as spam"):
                         action_name = "submit_spam"
 
-                    elif action_name == gettext_lazy("switch check signatures at creation"):
+                    elif action_name == gettext_lazy("switch check signatures at each signature"):
                         action_name = "check_periodically"
 
                     # call the selected admin action on the defined queryset
@@ -1150,24 +1154,27 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         mod_reason = None
         mon_reason = None
 
+        # We get the petition associated to the right owner to avoid errors when fetching a petition
         if owner_type == "org":
             petition = Petition.objects.get(title=petition, org=owner)
         elif owner_type == "user":
             petition = Petition.objects.get(title=petition, user=owner)
         
+        # Get the clean text of the petition to display it
         soup = BeautifulSoup(petition.text, "html.parser")
         text_msg = soup.get_text(separator = " ")
         clean_text_msg = ' '.join(text_msg.split())
 
-        actions_petition = [gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
+        actions_petition = [gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
 
+        # Get the moderation/monitoring status of the petition and the associated actions to be displayed
         if petition.moderated:
             if petition.moderation.last().reason == None:
                 mod_reason = gettext_lazy("not specified")
             else:
                 mod_reason = petition.moderation.last().reason.text
 
-            actions_petition = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
+            actions_petition = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
 
         if petition.monitored:
             if petition.monitoring.last().reason == None:
@@ -1175,7 +1182,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             else:
                 mon_reason = petition.monitoring.last().reason.text
             
-            actions_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at creation"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
+            actions_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
 
         if petition.user:
             owner_type= "User"
@@ -1199,6 +1206,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             actions_petition = actions_petition,
         )
 
+        # Associate action names to the right functions
         if request.method == "POST":
             action_name = request.POST.get('action')
         
@@ -1217,7 +1225,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             elif action_name == gettext_lazy("submit petition as spam"):
                 action_name = "submit_spam"
 
-            elif action_name == gettext_lazy("switch check signatures at creation"):
+            elif action_name == gettext_lazy("switch check signatures at each signature"):
                 action_name = "check_periodically"
 
             if action_name in actions:
@@ -1236,7 +1244,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         mod_reason = None
         mon_reason = None
 
-
+        # Get the moderation/monitoring status of the user and the associated actions to be displayed
         pytitionuser = PytitionUser.objects.get(user_id=user)
 
         actions_user = [gettext_lazy("moderate user"), gettext_lazy("delete user")]
@@ -1254,14 +1262,15 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             else:
                 mon_reason = pytitionuser.monitoring.last().reason.text
             actions_user = [gettext_lazy("demonitor user"), gettext_lazy("moderate user"), gettext_lazy("delete user")]
-
+        
+        # Get the organizations that the user belongs to
         org = pytitionuser.organization_set.all()
 
         for orga in org:
             orga.num_petitions = orga.get_petition_number_org()
             orga.num_signatures = orga.get_total_signature_number()
         
-        # display the first n words of the user's petitions in the html table
+        # Display the first n words of the user's petitions in the html table
         petition_queryset = pytitionuser.petition_set.all().order_by('-creation_date')
         n = 50
 
@@ -1287,6 +1296,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             actions_user = actions_user,
         )
 
+        # Associate action names to the right functions
         if request.method == "POST":
             action_name = request.POST.get('action')
             if action_name == gettext_lazy("demoderate user") or action_name == gettext_lazy("moderate user"):
@@ -1313,6 +1323,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         mod_reason = None
         mon_reason = None
 
+        # Get the moderation/monitoring status of the organization and the associated actions to be displayed
         org = Organization.objects.get(name=orga)
 
         actions_org = [gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
@@ -1331,6 +1342,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                 mon_reason = org.monitoring.last().reason.text
             actions_org = [gettext_lazy("demonitor organization"), gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
        
+       # Get the members of the organization
         members = org.members.all()
 
         for member in members:
@@ -1360,6 +1372,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             actions_org = actions_org,
         )
 
+        # Associate action names to the right functions
         if request.method == "POST":
             action_name = request.POST.get('action')
 

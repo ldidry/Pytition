@@ -304,7 +304,7 @@ def create_signature(request, petition_id):
             return render(request, 'petition/petition_detail.html', ctx)
         else:
             # The owner chose to check the number of signatures at each signature. If the petition is moderated, redirect to index
-            if petition.check_signatures_at_creation:
+            if petition.check_signatures_at_each_signature:
                 if petition.cron_to_schedule:
                     petition.cron_to_schedule = False
                     petition.save()
@@ -358,26 +358,67 @@ def org_dashboard(request, orgslugname):
         return redirect("user_dashboard")
 
     can_create_petition = org.is_allowed_to(pytitionuser, "can_create_petitions")
-    petitions = org.petition_set.all()
+    petitions = org.petition_set.all().filter(in_bin_date__isnull=True)
+    petitions_bin = org.petition_set.all().filter(in_bin_date__isnull=False)
     other_orgs = pytitionuser.organization_set.filter(~Q(name=org.name)).all()
     return render(request, 'petition/org_dashboard.html',
             {'org': org, 'user': pytitionuser, "other_orgs": other_orgs,
-            'petitions': petitions, 'user_permissions': permissions,
+            'petitions': petitions, 'petitions_bin': petitions_bin, 'user_permissions': permissions,
              'can_create_petition': can_create_petition,
              'displaying_dashboard': True})
 
+# /org/<slug:orgslugname>/bin
+# Bin page for an organization's deleted petitions
+@login_required
+def org_bin(request, orgslugname):
+    user = get_session_user(request)
+  
+    try:
+        org = Organization.objects.get(slugname=orgslugname)
+    except Organization.DoesNotExist:
+        messages.error(request, _("This organization does not exist: '{}'".format(orgslugname)))
+        return redirect("user_dashboard")
+
+    if user not in org.members.all():
+        messages.error(request, _("You are not part of this organization: '{}'".format(org.name)))
+        return redirect("user_dashboard")
+    else:
+        petitions = org.petition_set.all().filter(in_bin_date__isnull=True)
+        petitions_bin = org.petition_set.all().filter(in_bin_date__isnull=False)
+        return render(
+            request,
+            'petition/org_bin.html',
+            {'org': org, 'petitions': petitions, 'petitions_bin': petitions_bin,
+            'displaying_dashboard': True}
+        )
 
 # /user/dashboard
 # Dashboard of the logged in user
 @login_required
 def user_dashboard(request):
     user = get_session_user(request)
-    petitions = user.petition_set.all()
+    petitions = user.petition_set.all().filter(in_bin_date__isnull=True)
+    petitions_bin = user.petition_set.all().filter(in_bin_date__isnull=False)
 
     return render(
         request,
         'petition/user_dashboard.html',
-        {'user': user, 'petitions': petitions, 'can_create_petition': True,
+        {'user': user, 'petitions': petitions, 'petitions_bin': petitions_bin, 'can_create_petition': True,
+         'displaying_dashboard': True}
+    )
+
+# /user/bin
+# Bin page for a user's deleted petitions
+@login_required
+def user_bin(request):
+    user = get_session_user(request)
+    petitions = user.petition_set.all().filter(in_bin_date__isnull=True)
+    petitions_bin = user.petition_set.all().filter(in_bin_date__isnull=False)
+
+    return render(
+        request,
+        'petition/user_bin.html',
+        {'user': user, 'petitions': petitions, 'petitions_bin': petitions_bin, 'can_create_petition': True,
          'displaying_dashboard': True}
     )
 
@@ -1202,7 +1243,7 @@ class PetitionCreationWizard(SessionWizardView):
 
 
 # /<int:petition_id>/delete
-# Delete a petition
+# Delete a petition if the user is the owner or has the right permissions in the organization
 @login_required
 def petition_delete(request, petition_id):
     petition = petition_from_id(petition_id)
@@ -1222,6 +1263,44 @@ def petition_delete(request, petition_id):
         else:
             return JsonResponse({}, status=403)
 
+# /<int:petition_id>/in_bin
+# Put a petition in the bin and unpublish it if the user is the owner or has the right permissions in the organization
+# If a petition has an in_bin_date, it is in the bin
+def petition_in_bin(request, petition_id):
+    pytitionuser = get_session_user(request)
+    petition = petition_from_id(petition_id)
+
+    if petition.owner_type == "org" and not petition.org.is_allowed_to(pytitionuser, "can_delete_petitions"):
+        return JsonResponse({}, status=403)
+    elif petition.owner_type == "user" and petition.owner != pytitionuser:
+        return JsonResponse({}, status=403)
+    else:
+        if petition.in_bin_date is None:
+            petition.in_bin_date = timezone.now()
+            petition.unpublish()
+            petition.save()
+            return JsonResponse({})
+        else:
+            return JsonResponse({}, status=403)
+
+# /<int:petition_id>/restore
+# Restore a petition from the bin if the user is the owner or has the right permissions in the organization
+def petition_restore(request, petition_id):
+    pytitionuser = get_session_user(request)
+    petition = petition_from_id(petition_id)
+
+    if petition.owner_type == "org" and not petition.org.is_allowed_to(pytitionuser, "can_create_petitions"):
+        messages.error(request, _("You don't have the permissions to restore this petition"))
+        return redirect("org_bin", petition.org.slugname)
+    elif petition.owner_type == "user" and petition.owner != pytitionuser:
+        return redirect("user_dashboard")
+    else:
+        if petition.in_bin_date:
+            petition.in_bin_date = None
+            petition.save()
+            return redirect(request.META.get("HTTP_REFERER", "/"))
+        else:
+            raise Http404(_("This petition is not in the bin"))
 
 # /<int:petition_id>/publish
 # Publish a petition

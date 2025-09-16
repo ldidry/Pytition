@@ -249,7 +249,7 @@
                     <th onclick="sortTable('userTable', 3)">{% trans "Day number of petitions" %}</th>
                     <th onclick="sortTable('userTable', 4)">{% trans "Number of moderated or monitored petitions" %}</th>
                     <th onclick="sortTable('userTable', 5)">{% trans "Total number of signatures" %}</th>
-                    <th>{% trans "Moderation reason" %}</th>
+                    <th width="50%">{% trans "Moderation reason" %}</th>
                 </tr>
             </thead>
             <tbody>
@@ -261,7 +261,7 @@
                         <td>{{user.day_num_petitions}}</td>
                         <td>{{user.num_monitored_petitions}}</td>
                         <td>{{user.signature_num}}</td>
-                        <td width="50%">{{user.mod_reason}}</td>
+                        <td>{{user.mod_reason}}</td>
                     </tr>
                         {% empty %}
                     <tr>
@@ -282,7 +282,7 @@
             {% blocktrans %}
                 <li><strong>Moderate petition</strong>: moderate selected petitions. They will not appear on this table anymore but on the Moderated Petitions table.</li>
                 <li><strong>Delete petition</strong>: delete selected petitions.</li>
-                <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
+                <li><strong>Switch check signatures at each signature</strong>: switch between checking the number of signatures at each signature or periodically.</li>
                 <li><strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demonitored.</li>
                 <li><strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam. They are moderated.</li>
             {% endblocktrans %}
@@ -334,7 +334,7 @@
                 <th onclick="sortTable('monPetitionTable', 5)">{% trans "Number of signatures today" %}</th>
                 <th onclick="sortTable('monPetitionTable', 6)">{% trans "Number of signatures yesterday" %}</th>
                 <th onclick="sortTable('monPetitionTable', 7)">{% trans "Number of unconfirmed signatures in the last 6h" %}</th>
-                <th>{% trans "Number of signatures checked at creation ? (if False, periodically)" %}</th>
+                <th>{% trans "Number of signatures checked at each signature ? (if False, periodically)" %}</th>
                 <th>{% trans "Monitoring reason" %}</th>
             </tr>
         </thead>
@@ -353,7 +353,7 @@
                 <td>{{petition.day_num_signatures}}</td>
                 <td>{{petition.yesterday_num_signatures}}</td>
                 <td>{{petition.unconfirmed_num}}</td>
-                <td>{{petition.check_signatures_at_creation}}</td>
+                <td>{{petition.check_signatures_at_each_signature}}</td>
                 <td>{{petition.mon_reason}}</td>
             </tr>
                 {% empty %}
@@ -375,7 +375,7 @@
             {% blocktrans %}
                 <li><strong>Demoderate petition</strong>: demoderate selected petitions. They will not appear on this table anymore.</li>
                 <li><strong>Delete petition</strong>: delete selected petitions.</li>
-                <li><strong>Switch check signatures at creation</strong>: switch between checking the number of signatures at each signatures or periodically.</li>
+                <li><strong>Switch check signatures at each signature</strong>: switch between checking the number of signatures at each signature or periodically.</li>
                 <li><strong>Submit petition as ham</strong>: tell Akismet that the selected petitions are not spam. They are demoderated.</li>
                 <li><strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam.</li>
             {% endblocktrans %}
@@ -420,7 +420,7 @@
                     <th onclick="sortTable('modPetitionTable', 5)">{% trans "Number of signatures today" %}</th>
                     <th onclick="sortTable('modPetitionTable', 6)">{% trans "Number of signatures yesterday" %}</th>
                     <th onclick="sortTable('modPetitionTable', 7)">{% trans "Number of unconfirmed signatures in the last 6h" %}</th>
-                    <th>{% trans "Number of signatures checked at creation ? (if False, periodically)" %}</th>
+                    <th>{% trans "Number of signatures checked at each signature? (if False, periodically)" %}</th>
                     <th>{% trans "Moderation reason" %}</th>
                 </tr>
             </thead>
@@ -439,7 +439,7 @@
                     <td>{{petition.day_num_signatures}}</td>
                     <td>{{petition.yesterday_num_signatures}}</td>
                     <td>{{petition.unconfirmed_num}}</td>
-                    <td>{{petition.check_signatures_at_creation}}</td>
+                    <td>{{petition.check_signatures_at_each_signature}}</td>
                     <td>{{petition.mod_reason}}</td>
                 </tr>
                     {% empty %}
@@ -630,7 +630,7 @@
             {% blocktrans %}
                 <p>
                     Petitions require their signatures to be checked periodically to avoid spam. 
-                    You can change this and make the verification at each signatures by using the <strong>switch check signatures at creation</strong> action in petitions tables. <br>
+                    You can change this and make the verification at each signatures by using the <strong>switch check signatures at each signature</strong> action in petitions tables. <br>
                     Permissions for organizations are also checked periodically. If a user is moderated, they lose their permissions in their organizations. 
                 </p>
             {% endblocktrans %}

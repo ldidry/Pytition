@@ -298,14 +298,20 @@ class Petition(models.Model):
     has_whatsapp_share_button = models.BooleanField(default=False)
     publication_date = models.DateTimeField(blank=True, null=True)
     show_publication_date = models.BooleanField(default=False)
-    check_signatures_at_creation = models.BooleanField(default=False) # The admin chooses to check numbers of signatures at each new signature or periodically
+
     
-    # Boolean field used for cron
-    cron_to_schedule = models.BooleanField(default=False) # If we have to call functions periodically for the petition 
+    # Boolean fields used for cron
+    # We use two fields to avoid launching functions that check the numbers of signatures on petitions that have no signatures.
+    # cron_to_schedule becomes True in the view during the first signature on the petition if check_signatures_at_each_signature is False
+    check_signatures_at_each_signature = models.BooleanField(default=False) # The admin chooses to check numbers of signatures at each new signature or periodically with cron
+    cron_to_schedule = models.BooleanField(default=False) # If we have to call anti-spam functions periodically with cron for the petition 
 
     # Connexion information used by Akismet
     ipaddr = models.CharField(max_length=None, blank=True, null=True)
     user_agent = models.CharField(max_length=None, blank=True, null=True)
+
+    # If a petition has been deleted (not permanently) and is in the bin, its in_bin_date is not None
+    in_bin_date = models.DateTimeField(blank=True, null=True)
 
     @property
     def is_moderated(self):
@@ -568,8 +574,8 @@ class Petition(models.Model):
         self.save()    
 
     # Switch petitions check_signatures_at_creation between True and False. If False, the number of signatures is checked periodically.
-    def check_signatures_periodically(self, check_at_creation=False):
-        self.check_signatures_at_creation = check_at_creation
+    def check_signatures_periodically(self, check=False):
+        self.check_signatures_at_each_signature = check
         self.save()
 
     @property
