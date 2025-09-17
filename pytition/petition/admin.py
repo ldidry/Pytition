@@ -295,7 +295,13 @@ def delete_element(modeladmin, request, queryset):
 def check_periodically(modeladmin, request, queryset):
     for petition in queryset:
         petition.check_signatures_periodically(not(petition.check_signatures_at_each_signature))
-
+        if petition.check_signatures_at_each_signature and petition.cron_to_schedule:
+            petition.cron_to_schedule = False
+            petition.save()
+        elif not(petition.check_signatures_at_each_signature) and not(petition.cron_to_schedule):
+            if petition.get_signature_number() > 0:
+                petition.cron_to_schedule = True
+                petition.save()
 
 ### Descriptions of each custom action in drop-down menu ###
 
