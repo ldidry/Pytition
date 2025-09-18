@@ -1,19 +1,21 @@
 
     {% extends "admin/base_site.html" %}
+    {% load i18n %}
+    {% load static %}
     {% block content %}
-        <h1>Are you sure you want to delete these elements ?</h1>
+        <h1>{% trans "Are you sure you want to delete these elements ?" %}</h1>
 
 
         {%if type == 'selected_user' or type == 'selected_mon_user'%}
             <table class="adminlist" id="userTable">  
                 <thead>
                     <tr>
-                        <th>Users that will be deleted</th>
-                        <th>Moderated or monitored</th>
-                        <th>Reason</th>
-                        <th>Petitions that will be deleted</th>
-                        <th>Organizations that will be deleted</th>
-                        <th>Organizations</th>
+                        <th>{% trans "Users that will be deleted" %}</th>
+                        <th>{% trans "Moderated or monitored" %}</th>
+                        <th>{% trans "Reason" %}</th>
+                        <th>{% trans "Petitions that will be deleted" %}</th>
+                        <th>{% trans "Organizations that will be deleted" %}</th>
+                        <th>{% trans "Organizations" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -33,11 +35,11 @@
             <table class="adminlist" id="userTable">  
                 <thead>
                     <tr>
-                        <th>Organizations that will be deleted</th>
-                        <th>Moderated or monitored</th>
-                        <th>Reason</th>
-                        <th>Petitions that will be deleted</th>
-                        <th>Members</th>
+                        <th>{% trans "Organizations that will be deleted" %}</th>
+                        <th>{% trans "Moderated or monitored" %}</th>
+                        <th>{% trans "Reason" %}</th>
+                        <th>{% trans "Petitions that will be deleted" %}</th>
+                        <th>{% trans "Members" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -56,12 +58,12 @@
             <table class="adminlist" id="userTable">  
                 <thead>
                     <tr>
-                        <th>Petitions that will be deleted</th>
-                        <th>Moderated or monitored</th>
-                        <th>Reason</th>
-                        <th>Owner type</th>
-                        <th>Owner</th>
-                        <th>Total number of signatures</th>
+                        <th>{% trans "Petitions that will be deleted" %}</th>
+                        <th>{% trans "Moderated or monitored" %}</th>
+                        <th>{% trans "Reason" %}</th>
+                        <th>{% trans "Owner type" %}</th>
+                        <th>{% trans "Owner" %}</th>
+                        <th>{% trans "Total number of signatures" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -93,11 +95,11 @@
             {%endif%}
 
             <button class="button" type="submit" name="confirm" value="yes">
-                Delete selected elements
+                {% trans "Delete selected elements" %}
             </button>
 
             <button class="button" type="submit" name="confirm" value="no">
-                Cancel
+                {% trans "Cancel" %}
             </button>
         </form>
             
