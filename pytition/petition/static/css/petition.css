@@ -50,6 +50,11 @@ nav.navbar {
     object-fit: scale-down
 }
 
+.presentation video {
+    max-width: 100%;
+    object-fit: scale-down
+}
+
 .formular {
     background-color: #666;
     color: #fff;

@@ -24,11 +24,16 @@ def remove_user_moderated(petitions):
 # Remove all javascripts from HTML code
 def sanitize_html(unsecure_html_content):
     cleaner = Cleaner(inline_style=False, scripts=True, javascript=True,
-                      safe_attrs=lxml.html.defs.safe_attrs | set(['style']),
+                      safe_attrs=lxml.html.defs.safe_attrs | set(['style', 'controls']),
                       frames=False, embedded=False,
                       meta=True, links=True, page_structure=True, remove_tags=['body'])
     try:
-        secure_html_content = lxml.html.tostring(cleaner.clean_html(lxml.html.fromstring(unsecure_html_content)), method="html")
+        cleaned = cleaner.clean_html(lxml.html.fromstring(unsecure_html_content))
+
+        for p in cleaned.xpath('//p[video]'):
+            p.drop_tag()
+
+        secure_html_content = lxml.html.tostring(cleaned, method="html")
     except:
         secure_html_content = b''
     return secure_html_content.decode()
