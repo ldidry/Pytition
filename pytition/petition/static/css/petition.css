@@ -28,6 +28,7 @@ nav.navbar {
     .presentation {
         flex-grow: 1;
         padding: 15px;
+        text-align:justify;
     }
 }
 

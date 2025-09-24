@@ -37,6 +37,8 @@ SPAM_DETECTORS = [
     'petition.spam_management.detectors.alt_profanity_check_detector.ProfanitySpamDetector',
 ]
 
+NUMBER_OF_DAYS_FOR_EXPIRATION = 90 # petitions are permanently deleted after 3 months in the bin
+
 # Application definition
 
 INSTALLED_APPS = [

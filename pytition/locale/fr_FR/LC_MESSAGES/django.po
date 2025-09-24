@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pytition\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-17 07:47-0500\n"
+"POT-Creation-Date: 2025-09-24 09:29-0500\n"
 "PO-Revision-Date: 2024-03-31 22:24+0200\n"
 "Last-Translator: Fares Sellaouti <fares@rhone.pcf.fr>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
@@ -678,10 +678,16 @@ msgid "Template id"
 msgstr "Nom du gabarit"
 
 #: pytition/petition/forms.py:108 pytition/petition/forms.py:118
-#, fuzzy
-#| msgid "Show the signatures"
 msgid "Allow paper signatures"
-msgstr "Afficher les signatures"
+msgstr "Activer les signatures papier"
+
+#: pytition/petition/forms.py:118
+msgid "Paper signatures will appear below after you click on save"
+msgstr "Les signatures papier apparaîtront ci-dessous après la sauvegarde"
+
+#: pytition/petition/forms.py:119
+msgid "Paper signatures"
+msgstr "Signatures papier"
 
 #: pytition/petition/forms.py:121
 msgid "Show publication date"
@@ -735,7 +741,7 @@ msgstr "Code de validation incorrect"
 msgid "This is an invalid Organization name. Please try something else."
 msgstr "Nom d'organisation invalide, essayez autre chose."
 
-#: pytition/petition/helpers.py:51 pytition/petition/views.py:432
+#: pytition/petition/helpers.py:56 pytition/petition/views.py:432
 #: pytition/petition/views.py:455 pytition/petition/views.py:460
 #: pytition/petition/views.py:483 pytition/petition/views.py:576
 #: pytition/petition/views.py:586 pytition/petition/views.py:602
@@ -743,39 +749,39 @@ msgstr "Nom d'organisation invalide, essayez autre chose."
 msgid "not found"
 msgstr "introuvable"
 
-#: pytition/petition/helpers.py:58 pytition/petition/views.py:984
+#: pytition/petition/helpers.py:63 pytition/petition/views.py:984
 msgid "You are not part of this organization"
 msgstr "Vous ne faites pas partie de cette organisation"
 
-#: pytition/petition/helpers.py:67
+#: pytition/petition/helpers.py:72
 msgid "Petition does not exist"
 msgstr "Cette pétition n'existe pas"
 
-#: pytition/petition/helpers.py:83
+#: pytition/petition/helpers.py:88
 msgid "This Petition has been moderated!"
 msgstr "Cette pétition a été modérée !"
 
-#: pytition/petition/helpers.py:85
+#: pytition/petition/helpers.py:90
 msgid "This Petition is not published yet!"
 msgstr "Cette pétition n'est pas encore publiée !"
 
-#: pytition/petition/helpers.py:106
+#: pytition/petition/helpers.py:111
 msgid "Confirm your signature to our petition"
 msgstr "Confirmez votre signature à notre pétition"
 
-#: pytition/petition/helpers.py:117
+#: pytition/petition/helpers.py:122
 msgid "Account created !"
 msgstr "Compte créé !"
 
-#: pytition/petition/helpers.py:129 pytition/petition/helpers.py:151
+#: pytition/petition/helpers.py:134 pytition/petition/helpers.py:156
 msgid "Moderation"
 msgstr "Modération"
 
-#: pytition/petition/helpers.py:140 pytition/petition/helpers.py:162
+#: pytition/petition/helpers.py:145 pytition/petition/helpers.py:167
 msgid "Strong monitoring"
 msgstr "Haute surveillance"
 
-#: pytition/petition/helpers.py:173
+#: pytition/petition/helpers.py:178
 msgid "Information"
 msgstr "Information"
 
@@ -2014,14 +2020,13 @@ msgid "Delete petition?"
 msgstr "Supprimer la pétition ?"
 
 #: pytition/petition/templates/petition/bin_list.html:99
-#, python-format
 msgid ""
 "\n"
-"            Do you really want to delete petition '%(title)s'\n"
+"            Do you really want to PERMANENTLY delete petition '%(title)s'\n"
 "          "
 msgstr ""
 "\n"
-"Voulez-vous vraiment supprimer la pétition  '%(title)s'\n"
+"Voulez-vous vraiment supprimer DÉFINITIVEMENT la pétition  '%(title)s'\n"
 "          "
 
 #: pytition/petition/templates/petition/confirmation_email.html:10
@@ -3324,64 +3329,64 @@ msgstr "Combien font {a} + {b} ?"
 msgid "Akismet is down"
 msgstr "Akismet ne fonctionne pas"
 
-#: pytition/pytition/settings/base.py:302
+#: pytition/pytition/settings/base.py:304
 msgid "This owner has created too many petitions in one day."
 msgstr "Ce propriétaire a créé trop de pétitions en un jour."
 
-#: pytition/pytition/settings/base.py:303
+#: pytition/pytition/settings/base.py:305
 msgid "This owner has too many moderated or monitored petitions."
 msgstr "Ce propriétaire a trop de pétitions modérées ou surveillées."
 
-#: pytition/pytition/settings/base.py:304
+#: pytition/pytition/settings/base.py:306
 msgid "This owner has too many signatures in their petitions."
 msgstr "Ce propriétaire a trop de signatures sur ses pétitions."
 
-#: pytition/pytition/settings/base.py:305
+#: pytition/pytition/settings/base.py:307
 msgid "This petition seems inappropriate."
 msgstr "Cette pétition paraît inappropriée."
 
-#: pytition/pytition/settings/base.py:306
+#: pytition/pytition/settings/base.py:308
 msgid "This petition is spam."
 msgstr "Cette pétition est du spam."
 
-#: pytition/pytition/settings/base.py:307
+#: pytition/pytition/settings/base.py:309
 msgid "This petition has too many signatures."
 msgstr "Cette pétition a trop de signatures."
 
-#: pytition/pytition/settings/base.py:308
+#: pytition/pytition/settings/base.py:310
 msgid "This petition has a high variation in its number of signatures."
 msgstr ""
 "Cette pétition a une trop grande variation dans son nombre de signatures."
 
-#: pytition/pytition/settings/base.py:309
+#: pytition/pytition/settings/base.py:311
 msgid "This petition has too many unconfirmed signatures in the last 6h."
 msgstr "Cette pétition a trop de signatures non confirmées ces dernières 6h."
 
-#: pytition/pytition/settings/base.py:310
+#: pytition/pytition/settings/base.py:312
 msgid "This petition has had too many signatures 24h after its creation."
 msgstr "Cette pétition a eu trop de signatures 24h après sa création."
 
-#: pytition/pytition/settings/base.py:311
+#: pytition/pytition/settings/base.py:313
 msgid "Manual moderation."
 msgstr "Modération manuelle."
 
-#: pytition/pytition/settings/base.py:315
+#: pytition/pytition/settings/base.py:317
 msgid "English"
 msgstr "Anglais"
 
-#: pytition/pytition/settings/base.py:316
+#: pytition/pytition/settings/base.py:318
 msgid "Spanish"
 msgstr "Espagnol"
 
-#: pytition/pytition/settings/base.py:317
+#: pytition/pytition/settings/base.py:319
 msgid "French"
 msgstr "Français"
 
-#: pytition/pytition/settings/base.py:318
+#: pytition/pytition/settings/base.py:320
 msgid "Italian"
 msgstr "Italien"
 
-#: pytition/pytition/settings/base.py:319
+#: pytition/pytition/settings/base.py:321
 msgid "Occitan"
 msgstr "Occitan"
 

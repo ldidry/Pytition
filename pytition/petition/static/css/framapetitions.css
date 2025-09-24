@@ -30,3 +30,7 @@ label.custom-file-label {
 #id_org_twitter_handle {
   width: 30rem;
 }
+
+.form-text.text-muted {
+    padding-left: 15px;
+}
