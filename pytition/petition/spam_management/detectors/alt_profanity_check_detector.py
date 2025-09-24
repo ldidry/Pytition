@@ -13,7 +13,7 @@ class ProfanitySpamDetector(BaseSpamDetector):
 
         content = str(petition.title) + " " + clean_text_msg
 
-        # launch the predict_prob function from the proganity_check library
+        # launch the predict_prob function from the alt_profanity_check library
         # it returns an array with a probability
         # we get that probability and return 0 1 or 2 depending on its value
         is_spam = predict_prob([content])

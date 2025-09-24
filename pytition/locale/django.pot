@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-24 09:29-0500\n"
+"POT-Creation-Date: 2025-09-24 10:43-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -422,7 +422,7 @@ msgstr ""
 #: pytition/petition/templates/admin/spam_page.html:419
 #: pytition/petition/templates/admin/spam_page.html:512
 #: pytition/petition/templates/admin/spam_page.html:589
-#: pytition/petition/templates/admin/spam_page.html:754
+#: pytition/petition/templates/admin/spam_page.html:778
 #: pytition/petition/templates/admin/spam_user.html:26
 #: pytition/petition/templates/admin/spam_user.html:51
 msgid "Total number of signatures"
@@ -705,7 +705,7 @@ msgstr ""
 #: pytition/petition/models.py:249
 #: pytition/petition/templates/admin/spam_page.html:330
 #: pytition/petition/templates/admin/spam_page.html:416
-#: pytition/petition/templates/admin/spam_petition.html:17
+#: pytition/petition/templates/admin/spam_petition.html:18
 #: pytition/petition/templates/layouts/wizard_layout.html:18
 #: pytition/petition/templates/petition/new_petition_step1.html:13
 msgid "Title"
@@ -857,7 +857,7 @@ msgid "Organization detail: "
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:16
-#: pytition/petition/templates/admin/spam_petition.html:16
+#: pytition/petition/templates/admin/spam_petition.html:17
 #: pytition/petition/templates/admin/spam_user.html:17
 msgid "Basic information"
 msgstr ""
@@ -884,19 +884,19 @@ msgid "The organization has created these petitions:"
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:75
-#: pytition/petition/templates/admin/spam_petition.html:37
+#: pytition/petition/templates/admin/spam_petition.html:38
 #: pytition/petition/templates/admin/spam_user.html:99
 msgid "Moderation and monitoring"
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:77
-#: pytition/petition/templates/admin/spam_petition.html:39
+#: pytition/petition/templates/admin/spam_petition.html:40
 #: pytition/petition/templates/admin/spam_user.html:101
 msgid "Moderated: "
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:79
-#: pytition/petition/templates/admin/spam_petition.html:41
+#: pytition/petition/templates/admin/spam_petition.html:42
 #: pytition/petition/templates/admin/spam_user.html:103
 msgid "Monitored: "
 msgstr ""
@@ -1147,7 +1147,7 @@ msgstr ""
 
 #: pytition/petition/templates/admin/spam_page.html:332
 #: pytition/petition/templates/admin/spam_page.html:418
-#: pytition/petition/templates/admin/spam_petition.html:21
+#: pytition/petition/templates/admin/spam_petition.html:22
 msgid "Owner"
 msgstr ""
 
@@ -1295,16 +1295,64 @@ msgid ""
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_page.html:651
+msgid "Tests to avoid inappropriate petitions"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:654
+msgid ""
+"In order to avoid inappropriate petitions, we use detectors defined in "
+"pytition/petition/spam_management/detectors. They are all called in pytition/"
+"petition/spam_management/detector.py."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:658
+msgid ""
+"akismet_detector: uses Akismet's is_spam() function to detect spam content. "
+"Returns 0, 1 or 2."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:659
+msgid ""
+"alt_profanity_check_detector: uses function predict_prob() from alt-"
+"profanity-check library to detect profanity in english content. Returns 0, 1 "
+"or 2."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:660
+msgid ""
+"keywords_detector: uses list of forbidden keywords defined in settings. "
+"Returns 0 or 1."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:664
+msgid ""
+"Depending on the results of these detectors, automatic moderation or "
+"monitoring actions are taken:"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:668
+msgid "0: no spam, no moderation or monitoring."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:669
+msgid "1: possible spam, strong monitoring."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:670
+msgid "2: spam, moderation."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:675
 msgid "Number of signatures from the same IP address"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:652
+#: pytition/petition/templates/admin/spam_page.html:676
 msgid ""
 "These variables are used in the class "
 "PetitionCreationWizard(SessionWizardView) in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:669
+#: pytition/petition/templates/admin/spam_page.html:693
 #, python-format
 msgid ""
 "\n"
@@ -1318,34 +1366,34 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:680
+#: pytition/petition/templates/admin/spam_page.html:704
 msgid "Monitoring variables"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:681
+#: pytition/petition/templates/admin/spam_page.html:705
 msgid ""
 "The variables defined as VARIABLE_PRIORITY trigger monitoring with said "
 "priority. Four types of monitoring are defined:"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:689
+#: pytition/petition/templates/admin/spam_page.html:713
 msgid "Monitoring of users and organizations"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:691
-#: pytition/petition/templates/admin/spam_page.html:785
+#: pytition/petition/templates/admin/spam_page.html:715
+#: pytition/petition/templates/admin/spam_page.html:809
 msgid "These variables are used in functions in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:692
+#: pytition/petition/templates/admin/spam_page.html:716
 msgid "These functions are called to monitor users and organizations in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:698
+#: pytition/petition/templates/admin/spam_page.html:722
 msgid "Number of petitions in one day"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:719
+#: pytition/petition/templates/admin/spam_page.html:743
 #, python-format
 msgid ""
 "\n"
@@ -1358,11 +1406,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:726
+#: pytition/petition/templates/admin/spam_page.html:750
 msgid "Number of monitored or moderated petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:747
+#: pytition/petition/templates/admin/spam_page.html:771
 #, python-format
 msgid ""
 "\n"
@@ -1375,7 +1423,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:775
+#: pytition/petition/templates/admin/spam_page.html:799
 #, python-format
 msgid ""
 "\n"
@@ -1389,19 +1437,19 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:783
+#: pytition/petition/templates/admin/spam_page.html:807
 msgid "Monitoring of petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:786
+#: pytition/petition/templates/admin/spam_page.html:810
 msgid "These functions are called to monitor petitions in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:790
+#: pytition/petition/templates/admin/spam_page.html:814
 msgid "Signature variation"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:811
+#: pytition/petition/templates/admin/spam_page.html:835
 #, python-format
 msgid ""
 "\n"
@@ -1415,12 +1463,12 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:818
+#: pytition/petition/templates/admin/spam_page.html:842
 #: pytition/petition/templates/admin/spam_user.html:79
 msgid "Number of signatures"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:839
+#: pytition/petition/templates/admin/spam_page.html:863
 #, python-format
 msgid ""
 "\n"
@@ -1432,11 +1480,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:846
+#: pytition/petition/templates/admin/spam_page.html:870
 msgid "Number of unconfirmed signatures"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:867
+#: pytition/petition/templates/admin/spam_page.html:891
 msgid ""
 "\n"
 "                <p>\n"
@@ -1449,11 +1497,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:874
+#: pytition/petition/templates/admin/spam_page.html:898
 msgid "Number of signatures 24h after creation"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:895
+#: pytition/petition/templates/admin/spam_page.html:919
 msgid ""
 "\n"
 "                <p>\n"
@@ -1470,7 +1518,12 @@ msgstr ""
 msgid "Petition detail: "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:19
+#: pytition/petition/templates/admin/spam_petition.html:14
+#: pytition/petition/templates/petition/petition_change_form.html:48
+msgid "Preview the petition"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_petition.html:20
 #: pytition/petition/templates/layouts/wizard_layout.html:20
 #: pytition/petition/templates/petition/edit_petition.html:71
 #: pytition/petition/templates/petition/edit_petition.html:361
@@ -1478,19 +1531,19 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:27
+#: pytition/petition/templates/admin/spam_petition.html:28
 msgid "Creation date"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:30
+#: pytition/petition/templates/admin/spam_petition.html:31
 msgid "Ip address"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:43
+#: pytition/petition/templates/admin/spam_petition.html:44
 msgid "This petition is neither moderated nor monitored."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:50
+#: pytition/petition/templates/admin/spam_petition.html:51
 msgid ""
 "\n"
 "                    <li><strong>Demoderate petition</strong></li>\n"
@@ -1505,7 +1558,7 @@ msgid ""
 "                "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:60
+#: pytition/petition/templates/admin/spam_petition.html:61
 msgid ""
 "\n"
 "                    <li><strong>Demonitor petition</strong></li>\n"
@@ -1521,17 +1574,17 @@ msgid ""
 "                "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:80
+#: pytition/petition/templates/admin/spam_petition.html:81
 #: pytition/petition/templates/petition/signature_data.html:7
 msgid "Signatures"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:82
+#: pytition/petition/templates/admin/spam_petition.html:83
 #: pytition/petition/templates/petition/petition_change_form.html:43
 msgid "Generate confirmed signatures CSV file"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:85
+#: pytition/petition/templates/admin/spam_petition.html:86
 #: pytition/petition/templates/petition/petition_change_form.html:46
 msgid "Generate ALL-signatures CSV file"
 msgstr ""
@@ -2206,10 +2259,6 @@ msgstr ""
 #: pytition/petition/templates/petition/petition_change_form.html:36
 #: pytition/petition/templates/petition/signature_change_form.html:35
 msgid "View on site"
-msgstr ""
-
-#: pytition/petition/templates/petition/petition_change_form.html:48
-msgid "Preview the petition"
 msgstr ""
 
 #: pytition/petition/templates/petition/petition_change_form.html:50

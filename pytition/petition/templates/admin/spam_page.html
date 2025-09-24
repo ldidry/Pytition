@@ -636,7 +636,7 @@
             {% endblocktrans %}
 
             <p>
-                {% trans "In order to launch these Cron jobs, you can put the following commands in crontab by using the crontab -e command at the root of the project, outside of the docker container:" %}"
+                {% trans "In order to launch these Cron jobs, you can put the following commands in crontab by using the crontab -e command at the root of the project, outside of the docker container:" %}
             </p>
 
             <p>
@@ -645,6 +645,30 @@
                 <li>{time} docker exec {docker_container_name} /venv/.venv/bin/python3.8 pytition/manage.py cron_permissions</li>
             </ul>
     </p>
+        </div>
+
+        <div id="subsection1">
+            <h2>{% trans "Tests to avoid inappropriate petitions" %}</h2>
+
+            <p>
+                {% trans "In order to avoid inappropriate petitions, we use detectors defined in pytition/petition/spam_management/detectors. They are all called in pytition/petition/spam_management/detector.py." %}
+            </p>
+
+            <ul>
+                <li>{% trans "akismet_detector: uses Akismet's is_spam() function to detect spam content. Returns 0, 1 or 2." %}</li>
+                <li>{% trans "alt_profanity_check_detector: uses function predict_prob() from alt-profanity-check library to detect profanity in english content. Returns 0, 1 or 2." %}</li>
+                <li>{% trans "keywords_detector: uses list of forbidden keywords defined in settings. Returns 0 or 1." %}</li>
+            </ul>
+
+            <p>
+                {% trans "Depending on the results of these detectors, automatic moderation or monitoring actions are taken:" %}
+            </p>
+
+            <ul>
+                <li>{% trans "0: no spam, no moderation or monitoring." %}</li>
+                <li>{% trans "1: possible spam, strong monitoring." %}</li>
+                <li>{% trans "2: spam, moderation." %}</li>
+            </ul>
         </div>
 
         <div id="subsection1">
