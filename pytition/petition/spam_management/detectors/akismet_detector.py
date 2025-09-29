@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 from django.conf import settings
 from akismet import Akismet
 from petition.helpers import send_mail_to_moderation_info
+from django.utils.translation import gettext as _
 
 class AkismetSpamDetector(BaseSpamDetector):
     def is_spam(self, petition, pytitionuser) -> int:
