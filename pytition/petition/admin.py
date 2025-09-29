@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/5.1/ref/contrib/admin/
 from django.contrib import admin
 from django.forms import ModelForm
 from django.utils.translation import gettext_lazy
+from django.utils.translation import gettext as _
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -67,7 +68,7 @@ def submit_ham(modeladmin, request, queryset):
 
             except Exception as e:
                 is_spam = 0
-                send_mail_to_moderation_info(settings.MODERATION_EMAIL, f"{settings.AKISMET_DOWN}: {e}")
+                send_mail_to_moderation_info(settings.MODERATION_EMAIL, _("Akismet is down: {e}").format(e=e))
         else:
             messages.error(request, "This petition doesn't have a stored ip address or user agent")
 
@@ -104,7 +105,7 @@ def submit_spam(modeladmin, request, queryset):
 
             except Exception as e:
                 is_spam = 0
-                send_mail_to_moderation_info(settings.MODERATION_EMAIL, f"{settings.AKISMET_DOWN}: {e}")
+                send_mail_to_moderation_info(settings.MODERATION_EMAIL, _("Akismet is down: {e}").format(e=e))
 
         else:
             messages.error(request, "This petition doesn't have a stored ip address or user agent")
@@ -210,15 +211,15 @@ def delete_element(modeladmin, request, queryset):
 
             for element in queryset:
                 if element.moderated:
-                    element.mod = "moderated"
+                    element.mod = gettext_lazy("moderated")
                     if element.moderation.last() == None:
-                        element.reason = "not specified"
+                        element.reason = gettext_lazy("not specified")
                     else:
                         element.reason = element.moderation.last().reason.text
                 elif element.monitored:
-                    element.mod = "monitored"
+                    element.mod = gettext_lazy("monitored")
                     if element.monitoring.last() == None:
-                        element.reason = "not specified"
+                        element.reason = gettext_lazy("not specified")
                     else:
                         element.reason = element.monitoring.last().reason.text
                 

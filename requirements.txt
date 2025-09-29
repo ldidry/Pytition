@@ -15,3 +15,5 @@ uwsgi
 jinja2<3.1
 psycopg
 matplotlib
+python-akismet
+alt-profanity-check

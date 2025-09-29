@@ -25,6 +25,6 @@ class AkismetSpamDetector(BaseSpamDetector):
                                     is_test = 1) # is_test to change in production
         except Exception as e:
             is_spam = 0
-            send_mail_to_moderation_info(settings.MODERATION_EMAIL, f"{settings.AKISMET_DOWN}: {e}")
+            send_mail_to_moderation_info(settings.MODERATION_EMAIL, _("Akismet is down: {e}").format(e=e))
      
         return is_spam
