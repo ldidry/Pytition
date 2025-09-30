@@ -26,6 +26,10 @@ ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
 AKISMET_KEY = ""
 AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
 
+# Disable automatic moderation if Akismet returns 2
+# Useful if the admin notices a lot of false positives
+AKISMET_MODERATION_AUTO = True # decides if Akismet results trigger automatic moderation or just monitoring
+
 # Key words that trigger monitoring
 FORBIDDEN_WORDS = ["viagra", "casino"]
 

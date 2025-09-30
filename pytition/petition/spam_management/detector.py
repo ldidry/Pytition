@@ -12,8 +12,17 @@ def is_spam(petition, pytitionuser) -> int:
     spam = 0
 
     for detector in get_spam_detectors():
-        if detector.is_spam(petition, pytitionuser) > spam:
-            spam = detector.is_spam(petition, pytitionuser)
+        if detector.__class__.__name__== 'AkismetSpamDetector':
+            if not(settings.AKISMET_MODERATION_AUTO):
+                if detector.is_spam(petition, pytitionuser) == 2:
+                    spam = 1
+                else:
+                    spam = detector.is_spam(petition, pytitionuser)
+            else:
+                spam = detector.is_spam(petition, pytitionuser)
+        else:
+            if detector.is_spam(petition, pytitionuser) > spam:
+                spam = detector.is_spam(petition, pytitionuser)
     
     if spam == 2:
         if not(petition.moderated):
