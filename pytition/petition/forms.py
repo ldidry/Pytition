@@ -105,6 +105,8 @@ class ContentFormGeneric(forms.Form):
     ### Content of a Petition ###
     text = forms.CharField(widget=TinyMCE(attrs={'rows': 25}), required=False)
     target = forms.IntegerField(required=False)
+    paper_signatures_enabled = SwitchField(required=False, label=_("Allow paper signatures"))
+    paper_signatures = forms.IntegerField(required=False)
     side_text = forms.CharField(widget=TinyMCE, required=False)
     footer_text = forms.CharField(widget=TinyMCE, required=False)
     footer_links = forms.CharField(widget=TinyMCE, required=False)
@@ -113,9 +115,12 @@ class ContentFormGeneric(forms.Form):
 
 class ContentFormPetition(ContentFormGeneric):
     title = forms.CharField(max_length=200)
+    paper_signatures_enabled = SwitchField(required=False, label=_("Allow paper signatures"))
+    paper_signatures = forms.IntegerField(required=False)
     publication_date = forms.DateField(required=False)
     show_publication_date = SwitchField(required=False, label=_("Show publication date"))
-    field_order = ('title', 'target', 'publication_date', 'show_publication_date')
+
+    field_order = ('title', 'target', 'publication_date', 'show_publication_date', 'paper_signatures', 'paper_signatures_enabled')
 
 
 class ContentFormTemplate(ContentFormGeneric):

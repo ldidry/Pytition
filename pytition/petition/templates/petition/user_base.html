@@ -12,6 +12,11 @@
         <a class="btn btn-outline-primary btn-sm" href="{% url "user_petition_wizard" %}" data-toggle="tooltip" title="{% trans "Create a new petition" %}">{% trans "New petition" %}</a>
       </div>
     </div>
+    <div class="dashboard-nav-item py-3">
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <h4><span class="oi oi-trash"></span> <a href="{% url 'user_bin' %}">{% trans 'Petitions bin' %}</a>{% if petitions_bin %}&nbsp;({{ petitions_bin.count }}){% endif %}</h4>
+      </div>
+    </div>
     {% include "petition/user_org_list.html" with user=user %}
     {% include "petition/user_invitations.html" with user=user %}
     <div class="dashboard-nav-item py-3">

@@ -22,6 +22,19 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 
 ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
 
+# Akismet variables
+AKISMET_KEY = ""
+AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
+
+# Key words that trigger monitoring
+FORBIDDEN_WORDS = ["viagra", "casino"]
+
+SPAM_DETECTORS = [
+    'petition.spam_management.detectors.keywords_detector.KeywordSpamDetector',
+    'petition.spam_management.detectors.akismet_detector.AkismetSpamDetector',
+    'petition.spam_management.detectors.alt_profanity_check_detector.ProfanitySpamDetector',
+]
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -236,6 +249,65 @@ PAGINATOR_COUNT = 12
 # Anti bot feature
 SIGNATURE_THROTTLE = 5 # 5 signatures from same IP allowed
 SIGNATURE_THROTTLE_TIMING = 60*60*24 # in a 1 day time frame
+
+### Temporary values ###
+# Set variable to 0 if you want to disable a test
+# Signature variation from one day to the next (temporary values)
+SIGNATURE_VARIATION_CRITICAL = 10000 # if there is 10000 times more signatures today than a fixed period of time, we moderate the petition automatically
+SIGNATURE_VARIATION_STRONG = 1000 # if there is 1000 times more signatures today than a fixed period of time, we monitor the petition with a strong priority
+SIGNATURE_VARIATION_AVERAGE = 100 # if there is 100 times more signatures today than a fixed period of time, we monitor the petition with an average priority
+SIGNATURE_VARIATION_LOW = 10 # if there is 10 times more signatures today than a fixed period of time, we monitor the petition with a low priority
+
+# Total signature numbers according to monitoring priorities (temporary values)
+SIGNATURE_NUMBER_CRITICAL = 1000000 # if there are more than 1000000 signatures in a petition, we moderate it automatically
+SIGNATURE_NUMBER_STRONG = 100000 # if there are more than 100000 signatures in a petition, we monitor it with a strong priority
+SIGNATURE_NUMBER_AVERAGE = 10000 # if there are more than 10000 signatures in a petition, we monitor it with an average priority
+SIGNATURE_NUMBER_LOW = 1000 # if there are more than 1000 signatures in a petition, we monitor it with a low priority
+
+# Number of unconfirmed signatures in the last 6h according to monitoring priorities (temporary values)
+UNCONFIRMED_NUMBER_CRITICAL = 500 #if there are more than 500 unconfirmed signatures in 6h, we moderate the petition automatically
+UNCONFIRMED_NUMBER_STRONG = 300 #if there are more than 300 unconfirmed signatures in 6h, we monitor the petition with a strong priority
+UNCONFIRMED_NUMBER_AVERAGE = 200 #if there are more than 200 unconfirmed signatures in 6h, we monitor the petition with an average priority
+UNCONFIRMED_NUMBER_LOW = 100 #if there are more than 100 unconfirmed signatures in 6h, we monitor the petition with a low priority
+
+# Number of signatures in 24h after the creation of the petition according to monitoring priorities (temporary values)
+CREATION_NUMBER_CRITICAL = 1000000 #if there are more than 1000000 signatures 24h after the creation of a petition, we moderate it automatically
+CREATION_NUMBER_STRONG = 100000 #if there are more than 100000 signatures 24h after the creation of a petition, we monitor it with a strong priority
+CREATION_NUMBER_AVERAGE = 10000 #if there are more than 10000 signatures 24h after the creation of a petition, we monitor it with an average priority
+CREATION_NUMBER_LOW = 1000 #if there are more than 1000 signatures 24h after the creation of a petition, we monitor it with a low priority
+
+# Maximum numbers of petitions created in one day by a user or an organization
+DAY_PETITION_CRITICAL = 10 # More than 10 petitions from the same user or orga in one day trigger automatic moderation
+DAY_PETITION_STRONG = 7 # More than 7 petitions from the same user or orga in one day trigger strong monitoring
+DAY_PETITION_AVERAGE = 6 # More than 6 petitions from the same user or orga in one day trigger average monitoring
+DAY_PETITION_LOW = 5 # More than 5 petitions from the same user or orga in one day trigger low monitoring
+
+# Maximum numbers of monitored or moderated petitions for a user or an organization. Checked at the creation of a petition in views.py
+MONITORED_PETITIONS_CRITICAL = 10 # if a user or an organization has more than 10 moderated or monitored petitions, it is automatically moderated.
+MONITORED_PETITIONS_STRONG = 7 # if a user or an organization has more than 7 moderated or monitored petitions, it is monitored with a strong priority.
+MONITORED_PETITIONS_AVERAGE = 5 # if a user or an organization has more than 5 moderated or monitored petitions, it is monitored with an average priority.
+MONITORED_PETITIONS_LOW = 3 # if a user or an organization has more than 3 moderated or monitored petitions, it is monitored with a low priority.
+
+# Maximum total numbers of signatures for a user's or an organization's petitions.
+SIGNATURES_TOTAL_CRITICAL = 1000000 # if a user or an organization has more than 1000000 signatures in all their petitions, they are automatically moderated.
+SIGNATURES_TOTAL_STRONG = 100000 # if a user or an organization has more than 100000 signatures in all their petitions, they are monitored with a strong priority.
+SIGNATURES_TOTAL_AVERAGE = 10000 # if a user or an organization has more than 10000 signatures in all their petitions, they are monitored with an average priority.
+SIGNATURES_TOTAL_LOW = 1000 # if a user or an organization has more than 1000 signatures in all their petitions, they are monitored with a low priority.
+
+MODERATION_EMAIL = "admin@test.fr" # moderation email
+
+REASONS = {
+    "owner_petition_number": gettext_lazy("This owner has created too many petitions in one day."),
+    "owner_monpetition_number": gettext_lazy("This owner has too many moderated or monitored petitions."),
+    "owner_signature_number": gettext_lazy("This owner has too many signatures in their petitions."),
+    "petition_inappropriate": gettext_lazy("This petition seems inappropriate."),
+    "petition_spam": gettext_lazy("This petition is spam."),
+    "signature_number": gettext_lazy("This petition has too many signatures."),
+    "signature_variation": gettext_lazy("This petition has a high variation in its number of signatures."),
+    "signature_unconfirmed": gettext_lazy("This petition has too many unconfirmed signatures in the last 6h."),
+    "signature_creation": gettext_lazy("This petition has had too many signatures 24h after its creation."),
+    "manual_moderation": gettext_lazy("Manual moderation."),
+}
 
 LANGUAGES = [
     ('en', gettext_lazy('English')),

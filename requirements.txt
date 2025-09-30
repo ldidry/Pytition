@@ -14,3 +14,6 @@ lxml_html_clean
 uwsgi
 jinja2<3.1
 psycopg
+matplotlib
+python-akismet
+alt-profanity-check

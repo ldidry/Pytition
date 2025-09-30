@@ -121,6 +121,61 @@ def send_welcome_mail(user_infos):
         msg.send(fail_silently=False)
 
 
+# Send moderation mail to user
+def send_moderation_mail(email, username, reason, element_type, element):
+    html_message = render_to_string("admin/emails/moderation_email.html", {'username': username, 'reason': reason, 'element_type': element_type, 'element': element})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Moderation"),
+                                     message, to=[email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)
+
+# Send monitoring mail to user
+def send_monitoring_mail(email, username, element_type, element, reason):
+    html_message = render_to_string("admin/emails/monitoring_email.html", {'username': username, 'reason': reason, 'element_type': element_type, 'element': element,})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Strong monitoring"),
+                                     message, to=[email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)        
+
+# Send mail to moderation about moderation
+def send_mail_to_moderation(moderation_email, username, reason, owner_type):
+    html_message = render_to_string("admin/emails/email_to_moderation.html", {'username': username, 'reason': reason, 'owner_type': owner_type})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Moderation"),
+                                     message, to=[moderation_email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)
+
+# Send mail to moderation about monitoring
+def send_mail_to_moderation_monitor(moderation_email, username, reason, owner_type, priority):
+    html_message = render_to_string("admin/emails/email_to_moderation_monitor.html", {'username': username, 'reason': reason, 'owner_type': owner_type})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Strong monitoring"),
+                                     message, to=[moderation_email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)        
+
+# Send mail to moderation with information eg Akismet is down
+def send_mail_to_moderation_info(moderation_email, info):
+    html_message = render_to_string("admin/emails/email_to_moderation_info.html", {'info': info})
+    message = strip_tags(html_message)
+    with get_connection() as connection:
+        msg = EmailMultiAlternatives(_("Information"),
+                                     message, to=[moderation_email], connection=connection,
+                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+        msg.attach_alternative(html_message, "text/html")
+        msg.send(fail_silently=False)
+
 
 # Generate a meta url for the HTML meta property
 def petition_detail_meta(request, petition_id):
