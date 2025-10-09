@@ -42,6 +42,11 @@
         filter = input.value.toUpperCase();
         table = document.getElementById("monPetitionTable");
         tr = table.getElementsByTagName("tr");
+    } else if (type == "rep_petition"){
+        input = document.getElementById("searchRepPetition");
+        filter = input.value.toUpperCase();
+        table = document.getElementById("repPetitionTable");
+        tr = table.getElementsByTagName("tr");
     }
 
     // Loop through all table rows, and hide those who don't match the search query
@@ -452,6 +457,84 @@
         </form>
 </div>
 
+<div id="section" name="reportedPetitions">
+    <table>
+        <h2 id="title">{% trans "Reported petitions" %}</h2>
+
+        <h2>{%trans "Available actions" %}</h2>
+        <ul>
+            {% blocktrans %}
+                <li><strong>Moderate petition</strong>: moderate selected petitions.</li>
+                <li><strong>Delete petition</strong>: delete selected petitions.</li>
+                <li><strong>Submit petition as spam</strong>: tell Akismet that the selected petitions are spam.</li>
+            {% endblocktrans %}
+        </ul>
+
+        <input type="text" id="searchRepPetition" onkeyup="searchBar('rep_petition')" placeholder="{% trans 'Search for petitions..' %}">
+
+        <form method="post">
+            {% csrf_token %}
+            <select name="limit_rep">
+                <option value="{{ 50 }}">{% trans "display 50" %}</option>
+                <option value="{{ 200 }}">{% trans "display 200" %}</option>
+                <option value="{{ 500 }}">{% trans "display 500" %}</option>
+                <option value="None">{% trans "display all" %}</option>
+            </select>
+            <input type="submit" value="{% trans 'Send' %}">
+        </form>
+
+        <form method="post" id="action_rep_petition">
+            {% csrf_token %}
+            <select name="action">
+                {% for action_name in actions_rep_petitions %}
+                    <option value="{{ action_name }}">{{ action_name }}</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="{% trans 'Send' %}">
+
+            <p>
+                <input type="checkbox" onclick="toggle(this, 'selected_rep_petition');" /> {%trans "Select All" %}<br />
+            </p>
+
+    </table>
+
+        <table class="adminlist" id="repPetitionTable" width="100%">  
+            <thead>
+                <tr>
+                    <th>{% trans "Selection" %}</th>
+                    <th>{% trans "Title" %}</th>
+                    <th>{% trans "Owner type" %}</th>
+                    <th>{% trans "Owner" %}</th>
+                    <th>{% trans "Beginning of content" %}</th>
+                    <th>{% trans "Number of reports" %}</th>
+                    <th>{% trans "Last reporting reason" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for petition in rep_petitions %}
+                <tr id="{{petition.pk}}">
+                    <td><input type="checkbox" name="selected_rep_petition" value= "{{petition.pk}}" form="action_rep_petition"></td>
+                    <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type%}">{{petition.title}}</a></td>
+                    <td>{{petition.owner_type}}</td>
+                    {%if petition.owner_type == 'user'%}
+                        <td><a href="{% url 'admin:custom_user_detail' petition.owner.id %}">{{petition.owner}}</a></td>
+                    {%elif petition.owner_type == 'org'%}
+                        <td><a href="{% url 'admin:custom_org_detail' petition.owner %}">{{petition.owner}}</a></td>
+                    {%endif%}
+                    <td>{{petition.cut_text_str}}</td>
+                    <td>{{petition.num_rep}}</td>
+                    <td>{{petition.rep_reason}}</td>
+                </tr>
+                    {% empty %}
+                <tr>
+                    <td colspan="10" id="no_element">{% trans "No reported petitions." %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </form>
+</div>
+
 <div id="section" name="monitoredOrgas">
     <table>
         <h2 id="title">{% trans "Monitored organizations" %}</h2>
@@ -669,6 +752,10 @@
                 <li>{% trans "1: possible spam, strong monitoring." %}</li>
                 <li>{% trans "2: spam, moderation." %}</li>
             </ul>
+
+            <p>
+                {% trans "If there are too many false positives with Akismet, you can disable automatic moderation by putting AKISMET_MODERATION_AUTO at False (pytition/pytition/settings/base.py). That way, Akismet results will only trigger monitoring." %}
+            </p>
         </div>
 
         <div id="subsection1">

@@ -163,7 +163,6 @@ def moderate_element(modeladmin, request, queryset):
         if element.moderated:
             element.monitor(False)
 
-        if element.moderated:
             if isinstance(element, Petition):
                 moderation = Moderation.objects.create(petition=element, reason=moderation_reason)
                 if element.user:
@@ -186,6 +185,10 @@ def moderate_element(modeladmin, request, queryset):
             elif isinstance(element, PytitionUser):
                 moderation = Moderation.objects.create(user=element, reason=moderation_reason)
                 send_moderation_mail(element.user.email, element.user.username, moderation.reason.text, "user", element)
+        else:
+            moderations = element.moderation.all()
+            for moderation in moderations:
+                moderation.delete()
 
 # Monitor selected elements
 def monitor_element(modeladmin, request, queryset):
@@ -916,6 +919,26 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
 
         return petitions_queryset
 
+    def annotate_reported_petitions_with_status(self, reported_petitions_list):
+        reported_petitions = []
+        for petition in reported_petitions_list:
+            p = Petition.objects.get(pk=petition['petition'])
+            reported_petitions.append(p)
+
+            # Get the clean text of the petition to display it
+            n = 50
+            soup = BeautifulSoup(p.text, "html.parser")
+            text_msg = soup.get_text(separator = " ")
+            clean_text_msg = ' '.join(text_msg.split())
+            cut_text_list = clean_text_msg.split()[:n]
+            p.cut_text_str = " ".join(cut_text_list)
+            if p.moderation.last().reason:
+                p.rep_reason = p.moderation.last().reason.text
+            else:
+                p.rep_reason = gettext_lazy("not specified")
+            p.num_rep = p.moderation.count()
+        return reported_petitions
+
     # returns the moderated users with an initial limit of 50
     def get_moderated_users(self, request, limit=50):
         moderated_users = PytitionUser.objects.filter(moderated=True)[:limit]
@@ -952,6 +975,12 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         monitored_petitions = self.annotate_petitions_with_status(monitored_petitions)
         return monitored_petitions
 
+    # returns the reported petitions with an initial limit of 50
+    def get_reported_petitions(self, request, limit=50):
+        reported_petitions = Moderation.objects.values('petition').annotate(count=Count('petition')).filter(petition__moderated=False).order_by('-count')[:limit]
+        reported_petitions = self.annotate_reported_petitions_with_status(reported_petitions)
+        return reported_petitions
+
     # redirects to html template admin/spam_page.html
     def changelist_view(self, request, extra_context=None):
         url = reverse('admin:moderatedelement_my_view')
@@ -976,7 +1005,8 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         actions_mon_org = [gettext_lazy("demonitor organization"), gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
         actions_mon_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
         actions_mod_petitions = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
-        
+        actions_rep_petitions = [gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("submit petition as spam")]
+
         queryset = self.model.objects.all()
         context = dict(
             # Include useful variables for rendering the admin template.
@@ -987,6 +1017,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             mon_organizations = self.get_monitored_organizations(request),
             mod_petitions = self.get_moderated_petitions(request),
             mon_petitions = self.get_monitored_petitions(request),
+            rep_petitions = self.get_reported_petitions(request),
             queryset = queryset,
             actions = actions,
             actions_user = actions_user,
@@ -995,6 +1026,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             actions_mon_org = actions_mon_org,
             actions_mon_petition = actions_mon_petition,
             actions_mod_petitions = actions_mod_petitions,
+            actions_rep_petitions = actions_rep_petitions,
             signature_throttle = settings.SIGNATURE_THROTTLE,
             signature_throttle_timing = settings.SIGNATURE_THROTTLE_TIMING,
             signature_variation_critical = settings.SIGNATURE_VARIATION_CRITICAL,
@@ -1032,6 +1064,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             # get the number of petitions (moderated or monitored) to display in the table from the frontend
             limit_mod_value = request.POST.get('limit_mod')
             limit_mon_value = request.POST.get('limit_mon')
+            limit_rep_value = request.POST.get('limit_rep')
             limit_users_value = request.POST.get('limit_users')
             limit_mon_users_value = request.POST.get('limit_mon_users')
             limit_orgas_value = request.POST.get('limit_orgas')
@@ -1039,7 +1072,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
             action_name = request.POST.get('action')
 
             ### Admin actions ###
-            for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition', 'selected_mon_user', 'selected_mon_orga']:
+            for key in ['selected_user', 'selected_orga', 'selected_petition', 'selected_mon_petition', 'selected_rep_petition', 'selected_mon_user', 'selected_mon_orga']:
                 # get the queryset with the selected ids depending on the type of element
                 if key in request.POST:
                     selected_ids = request.POST.getlist(key)
@@ -1100,6 +1133,18 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                    
                 context.update(
                         mon_petitions = self.get_monitored_petitions(request, limit_mon_value),
+                    )
+
+            # update the context with the limit of reported petitions to be displayed
+            if limit_rep_value:
+                # to display all reported petitions
+                if limit_rep_value == "None":
+                    limit_rep_value = None
+                else:
+                    limit_rep_value = int(limit_rep_value)
+                   
+                context.update(
+                        rep_petitions = self.get_reported_petitions(request, limit_rep_value),
                     )
 
             # update the context with the limit of moderated users to be displayed
