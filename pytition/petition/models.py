@@ -307,8 +307,8 @@ class Petition(models.Model):
     cron_to_schedule = models.BooleanField(default=False) # If we have to call anti-spam functions periodically with cron for the petition 
 
     # Connexion information used by Akismet
-    ipaddr = models.CharField(max_length=None, blank=True, null=True)
-    user_agent = models.CharField(max_length=None, blank=True, null=True)
+    ipaddr = models.CharField(max_length=45, blank=True, null=True)
+    user_agent = models.CharField(max_length=512, blank=True, null=True)
 
     # If a petition has been deleted (not permanently) and is in the bin, its in_bin_date is not None
     in_bin_date = models.DateTimeField(blank=True, null=True)
