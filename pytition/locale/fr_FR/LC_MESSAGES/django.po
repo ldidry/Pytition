@@ -627,7 +627,7 @@ msgstr "Supprimer la pétition"
 #: pytition/petition/admin.py:1229 pytition/petition/admin.py:1237
 #: pytition/petition/admin.py:1280
 msgid "switch check signatures at each signature"
-msgstr ""
+msgstr "Inverser nombre de signatures vérifié à chaque signature"
 
 #: pytition/petition/admin.py:1006 pytition/petition/admin.py:1007
 #: pytition/petition/admin.py:1097 pytition/petition/admin.py:1220
