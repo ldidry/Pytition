@@ -28,6 +28,7 @@ nav.navbar {
     .presentation {
         flex-grow: 1;
         padding: 15px;
+        text-align:justify;
     }
 }
 
@@ -46,6 +47,11 @@ nav.navbar {
     margin-bottom: 2em;
 }
 .presentation img {
+    max-width: 100%;
+    object-fit: scale-down
+}
+
+.presentation video {
     max-width: 100%;
     object-fit: scale-down
 }

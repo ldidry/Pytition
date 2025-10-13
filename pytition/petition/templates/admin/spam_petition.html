@@ -11,7 +11,8 @@
     {% csrf_token %}
     {% block content %}
         <h1>{% trans "Petition detail: " %} {{petition}}</h1>
-
+        <h2><a href="{{ petition.url }}">{% trans "Preview the petition" %}</a></h2>
+        
     <div id="section">
         <h2 id="title">{% trans "Basic information" %}</h2>
         <h2>{% trans "Title" %}</h2>

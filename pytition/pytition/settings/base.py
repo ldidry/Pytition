@@ -26,6 +26,10 @@ ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
 AKISMET_KEY = ""
 AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
 
+# Disable automatic moderation if Akismet returns 2
+# Useful if the admin notices a lot of false positives
+AKISMET_MODERATION_AUTO = True # decides if Akismet results trigger automatic moderation or just monitoring
+
 # Key words that trigger monitoring
 FORBIDDEN_WORDS = ["viagra", "casino"]
 
@@ -34,6 +38,8 @@ SPAM_DETECTORS = [
     'petition.spam_management.detectors.akismet_detector.AkismetSpamDetector',
     'petition.spam_management.detectors.alt_profanity_check_detector.ProfanitySpamDetector',
 ]
+
+NUMBER_OF_DAYS_FOR_EXPIRATION = 90 # petitions are permanently deleted after 3 months in the bin
 
 # Application definition
 

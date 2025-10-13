@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-18 09:40-0500\n"
+"POT-Creation-Date: 2025-10-09 12:20-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,105 +28,106 @@ msgstr ""
 msgid "Error: {}"
 msgstr ""
 
-#: pytition/petition/admin.py:214
+#: pytition/petition/admin.py:217
 msgid "moderated"
 msgstr ""
 
-#: pytition/petition/admin.py:216 pytition/petition/admin.py:222
-#: pytition/petition/admin.py:818 pytition/petition/admin.py:823
-#: pytition/petition/admin.py:860 pytition/petition/admin.py:865
-#: pytition/petition/admin.py:898 pytition/petition/admin.py:904
-#: pytition/petition/admin.py:1180 pytition/petition/admin.py:1188
-#: pytition/petition/admin.py:1261 pytition/petition/admin.py:1268
-#: pytition/petition/admin.py:1340 pytition/petition/admin.py:1347
+#: pytition/petition/admin.py:219 pytition/petition/admin.py:225
+#: pytition/petition/admin.py:821 pytition/petition/admin.py:826
+#: pytition/petition/admin.py:863 pytition/petition/admin.py:868
+#: pytition/petition/admin.py:901 pytition/petition/admin.py:907
+#: pytition/petition/admin.py:938 pytition/petition/admin.py:1225
+#: pytition/petition/admin.py:1233 pytition/petition/admin.py:1306
+#: pytition/petition/admin.py:1313 pytition/petition/admin.py:1385
+#: pytition/petition/admin.py:1392
 msgid "not specified"
 msgstr ""
 
-#: pytition/petition/admin.py:220
+#: pytition/petition/admin.py:223
 msgid "monitored"
 msgstr ""
 
-#: pytition/petition/admin.py:310
+#: pytition/petition/admin.py:313
 msgid "Confirm selected signatures"
 msgstr ""
 
-#: pytition/petition/admin.py:311
+#: pytition/petition/admin.py:314
 msgid "Resend confirmation email"
 msgstr ""
 
-#: pytition/petition/admin.py:312
+#: pytition/petition/admin.py:315
 msgid "Publish selected petitions"
 msgstr ""
 
-#: pytition/petition/admin.py:313
+#: pytition/petition/admin.py:316
 msgid "Moderate selected petitions"
 msgstr ""
 
-#: pytition/petition/admin.py:314
+#: pytition/petition/admin.py:317
 msgid "Unpublish selected petitions"
 msgstr ""
 
-#: pytition/petition/admin.py:315
+#: pytition/petition/admin.py:318
 #: pytition/petition/templates/admin/delete.html:98
 msgid "Delete selected elements"
 msgstr ""
 
-#: pytition/petition/admin.py:316
+#: pytition/petition/admin.py:319
 msgid "Switch between bot testing periodically and at each signature"
 msgstr ""
 
-#: pytition/petition/admin.py:317
+#: pytition/petition/admin.py:320
 msgid "Moderate selected elements"
 msgstr ""
 
-#: pytition/petition/admin.py:318
+#: pytition/petition/admin.py:321
 msgid "Submit spam"
 msgstr ""
 
-#: pytition/petition/admin.py:319
+#: pytition/petition/admin.py:322
 msgid "Submit ham"
 msgstr ""
 
-#: pytition/petition/admin.py:335 pytition/petition/models.py:121
+#: pytition/petition/admin.py:338 pytition/petition/models.py:121
 #: pytition/petition/models.py:656
-#: pytition/petition/templates/admin/spam_page.html:506
-#: pytition/petition/templates/admin/spam_page.html:583
+#: pytition/petition/templates/admin/spam_page.html:589
+#: pytition/petition/templates/admin/spam_page.html:666
 msgid "Name"
 msgstr ""
 
-#: pytition/petition/admin.py:351 pytition/petition/admin.py:407
+#: pytition/petition/admin.py:354 pytition/petition/admin.py:410
 #: pytition/petition/templates/admin/spam_user.html:25
 #: pytition/petition/templates/admin/spam_user.html:50
 msgid "Number of petitions"
 msgstr ""
 
-#: pytition/petition/admin.py:356
+#: pytition/petition/admin.py:359
 msgid "Number of petitions in 24h"
 msgstr ""
 
-#: pytition/petition/admin.py:408
+#: pytition/petition/admin.py:411
 msgid "Number of members"
 msgstr ""
 
-#: pytition/petition/admin.py:441 pytition/petition/admin.py:678
+#: pytition/petition/admin.py:444 pytition/petition/admin.py:681
 msgid ""
 "This is a gradient color. If selected, the background color will be a "
 "gradient color. If not, the background color will be a monochrome background "
 "color."
 msgstr ""
 
-#: pytition/petition/admin.py:442 pytition/petition/admin.py:443
-#: pytition/petition/admin.py:679 pytition/petition/admin.py:680
+#: pytition/petition/admin.py:445 pytition/petition/admin.py:446
+#: pytition/petition/admin.py:682 pytition/petition/admin.py:683
 msgid "Only used if gradient is selected"
 msgstr ""
 
-#: pytition/petition/admin.py:444 pytition/petition/admin.py:681
+#: pytition/petition/admin.py:447 pytition/petition/admin.py:684
 msgid ""
 "Put a bullet point list of links, it will appear horizontally in the page "
 "footer"
 msgstr ""
 
-#: pytition/petition/admin.py:445 pytition/petition/admin.py:682
+#: pytition/petition/admin.py:448 pytition/petition/admin.py:685
 msgid ""
 "This is the description of the petition, it will be displayed in Twitter/"
 "Facebook cards when the link is posted to social networks. To be tested via "
@@ -134,19 +135,19 @@ msgid ""
 "tools/debug/"
 msgstr ""
 
-#: pytition/petition/admin.py:446 pytition/petition/admin.py:683
+#: pytition/petition/admin.py:449 pytition/petition/admin.py:686
 msgid ""
 "Picture displayed in Twitter/Facebook cards when the link is posted to "
 "social networks. To be tested via https://cards-dev.twitter.com/validator "
 "and https://developers.facebook.com/tools/debug/"
 msgstr ""
 
-#: pytition/petition/admin.py:447 pytition/petition/admin.py:684
+#: pytition/petition/admin.py:450 pytition/petition/admin.py:687
 msgid ""
 "Allow to chose whether the newsletter subscription checkbox is shown or not"
 msgstr ""
 
-#: pytition/petition/admin.py:448 pytition/petition/admin.py:685
+#: pytition/petition/admin.py:451 pytition/petition/admin.py:688
 msgid ""
 "Only in case subscription to the newsletter via HTTP POST or GET methods. "
 "Put here data to be sent, using Python dictionary syntax. e.g.: <br>\n"
@@ -159,20 +160,20 @@ msgid ""
 "                    }"
 msgstr ""
 
-#: pytition/petition/admin.py:456 pytition/petition/admin.py:693
+#: pytition/petition/admin.py:459 pytition/petition/admin.py:696
 msgid ""
 "Only when HTTP POST or GET subscription method is used. Name of the field to "
 "send via GET or POST, containing the email address to subscribe. Following "
 "the example of preceding form field, that would be 'your-email'"
 msgstr ""
 
-#: pytition/petition/admin.py:457 pytition/petition/admin.py:694
+#: pytition/petition/admin.py:460 pytition/petition/admin.py:697
 msgid ""
 "Only when HTTP POST or GET subscription method is used. Adresse HTTP à "
 "requêter via GET ou POST pour enregistrer quelqu'un sur la newsletter"
 msgstr ""
 
-#: pytition/petition/admin.py:458 pytition/petition/admin.py:695
+#: pytition/petition/admin.py:461 pytition/petition/admin.py:698
 msgid ""
 "Only when EMAIL subscription method is used. Inscrire ici la syntaxe de "
 "sujet du mail qui permet d'inscrire quelqu'un à la newsletter. Indiquez {} à "
@@ -180,37 +181,37 @@ msgid ""
 "NOM_SIGNATAIRE'"
 msgstr ""
 
-#: pytition/petition/admin.py:459 pytition/petition/admin.py:696
+#: pytition/petition/admin.py:462 pytition/petition/admin.py:699
 msgid ""
 "Only when EMAIL subscription method is used. L'expéditeur du mail qui permet "
 "d'enregistrer quelqu'un à la newsletter. Il s'agit généralement d'une "
 "adresse qui est administratrice de la liste SYMPA ou MAILMAN"
 msgstr ""
 
-#: pytition/petition/admin.py:460 pytition/petition/admin.py:697
+#: pytition/petition/admin.py:463 pytition/petition/admin.py:700
 msgid ""
 "Only when EMAIL subscription method is used. Adresse email d'administration "
 "de la liste, ex : sympa@NOM_LISTE.listes.vox.coop"
 msgstr ""
 
-#: pytition/petition/admin.py:461 pytition/petition/admin.py:698
+#: pytition/petition/admin.py:464 pytition/petition/admin.py:701
 msgid ""
 "This selects the newsletter subscription method. It is either HTTP GET or "
 "POST or via sending EMAIL to the newsletter admin address"
 msgstr ""
 
-#: pytition/petition/admin.py:462 pytition/petition/admin.py:699
+#: pytition/petition/admin.py:465 pytition/petition/admin.py:702
 msgid ""
 "If checked, the petition is published and accessible on the website by "
 "everybody. If not checked, the petition is only accessible by logged in "
 "users, others will get a 404 error."
 msgstr ""
 
-#: pytition/petition/admin.py:463 pytition/petition/admin.py:700
+#: pytition/petition/admin.py:466 pytition/petition/admin.py:703
 msgid "E.g.: I want to receive updates or informations from this organization."
 msgstr ""
 
-#: pytition/petition/admin.py:464 pytition/petition/admin.py:701
+#: pytition/petition/admin.py:467 pytition/petition/admin.py:704
 msgid ""
 "E.g.: Your data will stay strictly confidential and will not be sold, given "
 "away or exchanged with third parties. Informations about this campaign as "
@@ -218,7 +219,7 @@ msgid ""
 "checked the checkbox. You can unsubscribe at any moment."
 msgstr ""
 
-#: pytition/petition/admin.py:465 pytition/petition/admin.py:702
+#: pytition/petition/admin.py:468 pytition/petition/admin.py:705
 msgid ""
 "The twitter account handle of the organization, starting with the '@' "
 "symbol. E.g.: @RAP_Asso. This is necessary in order to attribute the "
@@ -226,347 +227,347 @@ msgid ""
 "docs/tweets/optimize-with-cards/overview/summary"
 msgstr ""
 
-#: pytition/petition/admin.py:466 pytition/petition/admin.py:703
+#: pytition/petition/admin.py:469 pytition/petition/admin.py:706
 msgid "Check if you want to use your own E-Mail SMTP account."
 msgstr ""
 
-#: pytition/petition/admin.py:467 pytition/petition/admin.py:704
+#: pytition/petition/admin.py:470 pytition/petition/admin.py:707
 msgid "e.g.: petition@mydomain.tld"
 msgstr ""
 
-#: pytition/petition/admin.py:468 pytition/petition/admin.py:705
+#: pytition/petition/admin.py:471 pytition/petition/admin.py:708
 msgid "If you don't have a real email account, leave 'localhost'."
 msgstr ""
 
-#: pytition/petition/admin.py:469 pytition/petition/admin.py:706
+#: pytition/petition/admin.py:472 pytition/petition/admin.py:709
 msgid ""
 "25 for cleartext connection, 587 for STARTTLS, 465 for TLS. Prefer TLS if "
 "the email server supports it."
 msgstr ""
 
-#: pytition/petition/admin.py:470 pytition/petition/admin.py:471
-#: pytition/petition/admin.py:707 pytition/petition/admin.py:708
+#: pytition/petition/admin.py:473 pytition/petition/admin.py:474
+#: pytition/petition/admin.py:710 pytition/petition/admin.py:711
 msgid "Leave empty if you don't use any account autentication."
 msgstr ""
 
-#: pytition/petition/admin.py:472 pytition/petition/admin.py:709
+#: pytition/petition/admin.py:475 pytition/petition/admin.py:712
 msgid ""
 "SMTP connection encrypted via TLS, prefer this rather than STARTTLS if "
 "possible. Don't check both. The 2 settings are mutually exclusive."
 msgstr ""
 
-#: pytition/petition/admin.py:473 pytition/petition/admin.py:710
+#: pytition/petition/admin.py:476 pytition/petition/admin.py:713
 msgid ""
 "Connexion SMTP chiffrée via STARTTLS, préférez TLS à ce réglage. Ne pas "
 "cocher les 2. Les 2 réglages sont mutuellement exclusifs."
 msgstr ""
 
-#: pytition/petition/admin.py:476
+#: pytition/petition/admin.py:479
 msgid "Petition title"
 msgstr ""
 
-#: pytition/petition/admin.py:477 pytition/petition/admin.py:714
+#: pytition/petition/admin.py:480 pytition/petition/admin.py:717
 msgid "Petition text"
 msgstr ""
 
-#: pytition/petition/admin.py:478 pytition/petition/admin.py:715
+#: pytition/petition/admin.py:481 pytition/petition/admin.py:718
 msgid "Side text, on top of form"
 msgstr ""
 
-#: pytition/petition/admin.py:479 pytition/petition/admin.py:716
+#: pytition/petition/admin.py:482 pytition/petition/admin.py:719
 msgid "Signature target number"
 msgstr ""
 
-#: pytition/petition/admin.py:480
+#: pytition/petition/admin.py:483
 msgid "Number of paper (or other external medium) signatures"
 msgstr ""
 
-#: pytition/petition/admin.py:481
+#: pytition/petition/admin.py:484
 msgid "Enable paper signatures accounting"
 msgstr ""
 
-#: pytition/petition/admin.py:482 pytition/petition/admin.py:717
+#: pytition/petition/admin.py:485 pytition/petition/admin.py:720
 msgid "Direction of linear gradient for background color"
 msgstr ""
 
-#: pytition/petition/admin.py:483 pytition/petition/admin.py:718
+#: pytition/petition/admin.py:486 pytition/petition/admin.py:721
 msgid "Source color for linear gradient"
 msgstr ""
 
-#: pytition/petition/admin.py:484 pytition/petition/admin.py:719
+#: pytition/petition/admin.py:487 pytition/petition/admin.py:722
 msgid "Destinatoin color for linear gradient"
 msgstr ""
 
-#: pytition/petition/admin.py:485 pytition/petition/admin.py:720
+#: pytition/petition/admin.py:488 pytition/petition/admin.py:723
 msgid "Color for monochrome background color"
 msgstr ""
 
-#: pytition/petition/admin.py:486 pytition/petition/admin.py:721
+#: pytition/petition/admin.py:489 pytition/petition/admin.py:724
 msgid "Footer text"
 msgstr ""
 
-#: pytition/petition/admin.py:487 pytition/petition/admin.py:722
+#: pytition/petition/admin.py:490 pytition/petition/admin.py:725
 msgid "Footer links"
 msgstr ""
 
-#: pytition/petition/admin.py:488 pytition/petition/admin.py:723
+#: pytition/petition/admin.py:491 pytition/petition/admin.py:726
 msgid "Description for Twitter/Facebook cards"
 msgstr ""
 
-#: pytition/petition/admin.py:489 pytition/petition/admin.py:724
+#: pytition/petition/admin.py:492 pytition/petition/admin.py:727
 msgid "Picture for Twitter/Facebook cards"
 msgstr ""
 
-#: pytition/petition/admin.py:490 pytition/petition/admin.py:725
+#: pytition/petition/admin.py:493 pytition/petition/admin.py:728
 msgid "Is the petition associated with a newsletter?"
 msgstr ""
 
-#: pytition/petition/admin.py:491 pytition/petition/admin.py:726
+#: pytition/petition/admin.py:494 pytition/petition/admin.py:729
 msgid ""
 "Data structure to be sent in order to subscribe someone to the newsletter in "
 "case of HTTP method"
 msgstr ""
 
-#: pytition/petition/admin.py:492 pytition/petition/admin.py:727
+#: pytition/petition/admin.py:495 pytition/petition/admin.py:730
 msgid ""
 "Name of the field which should contain the email value in the PHP data "
 "structure"
 msgstr ""
 
-#: pytition/petition/admin.py:493 pytition/petition/admin.py:728
+#: pytition/petition/admin.py:496 pytition/petition/admin.py:731
 msgid "HTTP URL for newsletter subscription"
 msgstr ""
 
-#: pytition/petition/admin.py:494 pytition/petition/admin.py:729
+#: pytition/petition/admin.py:497 pytition/petition/admin.py:732
 msgid "Email subject for newsletter subscription command"
 msgstr ""
 
-#: pytition/petition/admin.py:495 pytition/petition/admin.py:730
+#: pytition/petition/admin.py:498 pytition/petition/admin.py:733
 msgid "FROM field for newsletter subscription command"
 msgstr ""
 
-#: pytition/petition/admin.py:496 pytition/petition/admin.py:731
+#: pytition/petition/admin.py:499 pytition/petition/admin.py:734
 msgid "TO field for newsletter subscription command"
 msgstr ""
 
-#: pytition/petition/admin.py:497 pytition/petition/admin.py:732
+#: pytition/petition/admin.py:500 pytition/petition/admin.py:735
 msgid "Newsletter subscription method"
 msgstr ""
 
-#: pytition/petition/admin.py:498 pytition/petition/admin.py:733
+#: pytition/petition/admin.py:501 pytition/petition/admin.py:736
 #: pytition/petition/templates/petition/bin_list.html:50
 #: pytition/petition/templates/petition/edit_petition.html:53
 #: pytition/petition/templates/petition/petition_list.html:58
 msgid "Published"
 msgstr ""
 
-#: pytition/petition/admin.py:499 pytition/petition/admin.py:734
+#: pytition/petition/admin.py:502 pytition/petition/admin.py:737
 msgid "Form label text of newsletter subscription checkbox"
 msgstr ""
 
-#: pytition/petition/admin.py:500 pytition/petition/admin.py:735
+#: pytition/petition/admin.py:503 pytition/petition/admin.py:738
 msgid "Sign form footer text"
 msgstr ""
 
-#: pytition/petition/admin.py:501 pytition/petition/admin.py:736
+#: pytition/petition/admin.py:504 pytition/petition/admin.py:739
 msgid "Organization Twitter handle"
 msgstr ""
 
-#: pytition/petition/admin.py:502 pytition/petition/admin.py:737
+#: pytition/petition/admin.py:505 pytition/petition/admin.py:740
 msgid "Use custom e-mail settings?"
 msgstr ""
 
-#: pytition/petition/admin.py:503 pytition/petition/admin.py:738
+#: pytition/petition/admin.py:506 pytition/petition/admin.py:741
 msgid "Confirmation email Reply-to address"
 msgstr ""
 
-#: pytition/petition/admin.py:504 pytition/petition/admin.py:739
+#: pytition/petition/admin.py:507 pytition/petition/admin.py:742
 msgid "SMTP server hostname"
 msgstr ""
 
-#: pytition/petition/admin.py:505 pytition/petition/admin.py:740
+#: pytition/petition/admin.py:508 pytition/petition/admin.py:743
 msgid "SMTP port"
 msgstr ""
 
-#: pytition/petition/admin.py:506 pytition/petition/admin.py:741
+#: pytition/petition/admin.py:509 pytition/petition/admin.py:744
 msgid "SMTP username"
 msgstr ""
 
-#: pytition/petition/admin.py:507 pytition/petition/admin.py:742
+#: pytition/petition/admin.py:510 pytition/petition/admin.py:745
 msgid "SMTP password"
 msgstr ""
 
-#: pytition/petition/admin.py:508 pytition/petition/admin.py:743
+#: pytition/petition/admin.py:511 pytition/petition/admin.py:746
 msgid "SMTP via TLS?"
 msgstr ""
 
-#: pytition/petition/admin.py:509 pytition/petition/admin.py:744
+#: pytition/petition/admin.py:512 pytition/petition/admin.py:747
 msgid "SMTP via STARTTLS?"
 msgstr ""
 
-#: pytition/petition/admin.py:566
+#: pytition/petition/admin.py:569
 msgid "To whom is this petition?"
 msgstr ""
 
-#: pytition/petition/admin.py:571 pytition/petition/admin.py:758
+#: pytition/petition/admin.py:574 pytition/petition/admin.py:761
 msgid "Content of the petition"
 msgstr ""
 
-#: pytition/petition/admin.py:577 pytition/petition/admin.py:763
+#: pytition/petition/admin.py:580 pytition/petition/admin.py:766
 msgid "Background color"
 msgstr ""
 
-#: pytition/petition/admin.py:582 pytition/petition/admin.py:768
+#: pytition/petition/admin.py:585 pytition/petition/admin.py:771
 msgid "Setup of the newsletter associated to the petition"
 msgstr ""
 
-#: pytition/petition/admin.py:593 pytition/petition/admin.py:779
+#: pytition/petition/admin.py:596 pytition/petition/admin.py:782
 msgid "Confirmation email setup"
 msgstr ""
 
-#: pytition/petition/admin.py:598 pytition/petition/admin.py:784
+#: pytition/petition/admin.py:601 pytition/petition/admin.py:787
 msgid "Petition meta-data for social networks"
 msgstr ""
 
-#: pytition/petition/admin.py:602
+#: pytition/petition/admin.py:605
 msgid "Publish the petition"
 msgstr ""
 
-#: pytition/petition/admin.py:622
+#: pytition/petition/admin.py:625
 msgid "Status"
 msgstr ""
 
-#: pytition/petition/admin.py:632
+#: pytition/petition/admin.py:635
 msgid "Publication date"
 msgstr ""
 
-#: pytition/petition/admin.py:639
+#: pytition/petition/admin.py:642
 #: pytition/petition/templates/admin/delete.html:66
-#: pytition/petition/templates/admin/spam_page.html:178
-#: pytition/petition/templates/admin/spam_page.html:251
-#: pytition/petition/templates/admin/spam_page.html:333
-#: pytition/petition/templates/admin/spam_page.html:419
-#: pytition/petition/templates/admin/spam_page.html:512
-#: pytition/petition/templates/admin/spam_page.html:589
-#: pytition/petition/templates/admin/spam_page.html:754
+#: pytition/petition/templates/admin/spam_page.html:183
+#: pytition/petition/templates/admin/spam_page.html:256
+#: pytition/petition/templates/admin/spam_page.html:338
+#: pytition/petition/templates/admin/spam_page.html:424
+#: pytition/petition/templates/admin/spam_page.html:595
+#: pytition/petition/templates/admin/spam_page.html:672
+#: pytition/petition/templates/admin/spam_page.html:865
 #: pytition/petition/templates/admin/spam_user.html:26
 #: pytition/petition/templates/admin/spam_user.html:51
 msgid "Total number of signatures"
 msgstr ""
 
-#: pytition/petition/admin.py:646
+#: pytition/petition/admin.py:649
 msgid "Number of signatures since one day"
 msgstr ""
 
-#: pytition/petition/admin.py:651
-#: pytition/petition/templates/admin/spam_page.html:335
-#: pytition/petition/templates/admin/spam_page.html:421
+#: pytition/petition/admin.py:654
+#: pytition/petition/templates/admin/spam_page.html:340
+#: pytition/petition/templates/admin/spam_page.html:426
 msgid "Number of signatures yesterday"
 msgstr ""
 
-#: pytition/petition/admin.py:657
+#: pytition/petition/admin.py:660
 msgid "Number of signatures since one week"
 msgstr ""
 
-#: pytition/petition/admin.py:664
+#: pytition/petition/admin.py:667
 msgid "Number of signatures since one month"
 msgstr ""
 
-#: pytition/petition/admin.py:713
+#: pytition/petition/admin.py:716
 msgid "Petition template name"
 msgstr ""
 
-#: pytition/petition/admin.py:753
+#: pytition/petition/admin.py:756
 msgid "To whom is this petition template?"
 msgstr ""
 
-#: pytition/petition/admin.py:973 pytition/petition/admin.py:1055
-#: pytition/petition/admin.py:1264 pytition/petition/admin.py:1309
+#: pytition/petition/admin.py:1002 pytition/petition/admin.py:1088
+#: pytition/petition/admin.py:1309 pytition/petition/admin.py:1354
 msgid "demoderate user"
 msgstr ""
 
-#: pytition/petition/admin.py:973 pytition/petition/admin.py:975
-#: pytition/petition/admin.py:1061 pytition/petition/admin.py:1257
-#: pytition/petition/admin.py:1264 pytition/petition/admin.py:1271
-#: pytition/petition/admin.py:1312
+#: pytition/petition/admin.py:1002 pytition/petition/admin.py:1004
+#: pytition/petition/admin.py:1094 pytition/petition/admin.py:1302
+#: pytition/petition/admin.py:1309 pytition/petition/admin.py:1316
+#: pytition/petition/admin.py:1357
 msgid "delete user"
 msgstr ""
 
-#: pytition/petition/admin.py:974 pytition/petition/admin.py:1055
-#: pytition/petition/admin.py:1343 pytition/petition/admin.py:1386
+#: pytition/petition/admin.py:1003 pytition/petition/admin.py:1088
+#: pytition/petition/admin.py:1388 pytition/petition/admin.py:1431
 msgid "demoderate organization"
 msgstr ""
 
-#: pytition/petition/admin.py:974 pytition/petition/admin.py:976
-#: pytition/petition/admin.py:1061 pytition/petition/admin.py:1336
-#: pytition/petition/admin.py:1343 pytition/petition/admin.py:1350
-#: pytition/petition/admin.py:1389
+#: pytition/petition/admin.py:1003 pytition/petition/admin.py:1005
+#: pytition/petition/admin.py:1094 pytition/petition/admin.py:1381
+#: pytition/petition/admin.py:1388 pytition/petition/admin.py:1395
+#: pytition/petition/admin.py:1434
 msgid "delete organization"
 msgstr ""
 
-#: pytition/petition/admin.py:975 pytition/petition/admin.py:1058
-#: pytition/petition/admin.py:1271 pytition/petition/admin.py:1315
+#: pytition/petition/admin.py:1004 pytition/petition/admin.py:1091
+#: pytition/petition/admin.py:1316 pytition/petition/admin.py:1360
 msgid "demonitor user"
 msgstr ""
 
-#: pytition/petition/admin.py:975 pytition/petition/admin.py:1055
-#: pytition/petition/admin.py:1257 pytition/petition/admin.py:1271
-#: pytition/petition/admin.py:1309
+#: pytition/petition/admin.py:1004 pytition/petition/admin.py:1088
+#: pytition/petition/admin.py:1302 pytition/petition/admin.py:1316
+#: pytition/petition/admin.py:1354
 msgid "moderate user"
 msgstr ""
 
-#: pytition/petition/admin.py:976 pytition/petition/admin.py:1058
-#: pytition/petition/admin.py:1350 pytition/petition/admin.py:1392
+#: pytition/petition/admin.py:1005 pytition/petition/admin.py:1091
+#: pytition/petition/admin.py:1395 pytition/petition/admin.py:1437
 msgid "demonitor organization"
 msgstr ""
 
-#: pytition/petition/admin.py:976 pytition/petition/admin.py:1055
-#: pytition/petition/admin.py:1336 pytition/petition/admin.py:1350
-#: pytition/petition/admin.py:1386
+#: pytition/petition/admin.py:1005 pytition/petition/admin.py:1088
+#: pytition/petition/admin.py:1381 pytition/petition/admin.py:1395
+#: pytition/petition/admin.py:1431
 msgid "moderate organization"
 msgstr ""
 
-#: pytition/petition/admin.py:977 pytition/petition/admin.py:1058
-#: pytition/petition/admin.py:1192 pytition/petition/admin.py:1220
+#: pytition/petition/admin.py:1006 pytition/petition/admin.py:1091
+#: pytition/petition/admin.py:1237 pytition/petition/admin.py:1265
 msgid "demonitor petition"
 msgstr ""
 
-#: pytition/petition/admin.py:977 pytition/petition/admin.py:1055
-#: pytition/petition/admin.py:1175 pytition/petition/admin.py:1192
-#: pytition/petition/admin.py:1223
+#: pytition/petition/admin.py:1006 pytition/petition/admin.py:1008
+#: pytition/petition/admin.py:1088 pytition/petition/admin.py:1220
+#: pytition/petition/admin.py:1237 pytition/petition/admin.py:1268
 msgid "moderate petition"
 msgstr ""
 
-#: pytition/petition/admin.py:977 pytition/petition/admin.py:978
-#: pytition/petition/admin.py:1061 pytition/petition/admin.py:1175
-#: pytition/petition/admin.py:1184 pytition/petition/admin.py:1192
-#: pytition/petition/admin.py:1226
+#: pytition/petition/admin.py:1006 pytition/petition/admin.py:1007
+#: pytition/petition/admin.py:1008 pytition/petition/admin.py:1094
+#: pytition/petition/admin.py:1220 pytition/petition/admin.py:1229
+#: pytition/petition/admin.py:1237 pytition/petition/admin.py:1271
 msgid "delete petition"
 msgstr ""
 
-#: pytition/petition/admin.py:977 pytition/petition/admin.py:978
-#: pytition/petition/admin.py:1070 pytition/petition/admin.py:1175
-#: pytition/petition/admin.py:1184 pytition/petition/admin.py:1192
-#: pytition/petition/admin.py:1235
+#: pytition/petition/admin.py:1006 pytition/petition/admin.py:1007
+#: pytition/petition/admin.py:1103 pytition/petition/admin.py:1220
+#: pytition/petition/admin.py:1229 pytition/petition/admin.py:1237
+#: pytition/petition/admin.py:1280
 msgid "switch check signatures at each signature"
 msgstr ""
 
-#: pytition/petition/admin.py:977 pytition/petition/admin.py:978
-#: pytition/petition/admin.py:1064 pytition/petition/admin.py:1175
-#: pytition/petition/admin.py:1184 pytition/petition/admin.py:1192
-#: pytition/petition/admin.py:1229
+#: pytition/petition/admin.py:1006 pytition/petition/admin.py:1007
+#: pytition/petition/admin.py:1097 pytition/petition/admin.py:1220
+#: pytition/petition/admin.py:1229 pytition/petition/admin.py:1237
+#: pytition/petition/admin.py:1274
 msgid "submit petition as ham"
 msgstr ""
 
-#: pytition/petition/admin.py:977 pytition/petition/admin.py:978
-#: pytition/petition/admin.py:1067 pytition/petition/admin.py:1175
-#: pytition/petition/admin.py:1184 pytition/petition/admin.py:1192
-#: pytition/petition/admin.py:1232
+#: pytition/petition/admin.py:1006 pytition/petition/admin.py:1007
+#: pytition/petition/admin.py:1008 pytition/petition/admin.py:1100
+#: pytition/petition/admin.py:1220 pytition/petition/admin.py:1229
+#: pytition/petition/admin.py:1237 pytition/petition/admin.py:1277
 msgid "submit petition as spam"
 msgstr ""
 
-#: pytition/petition/admin.py:978 pytition/petition/admin.py:1055
-#: pytition/petition/admin.py:1184 pytition/petition/admin.py:1223
+#: pytition/petition/admin.py:1007 pytition/petition/admin.py:1088
+#: pytition/petition/admin.py:1229 pytition/petition/admin.py:1268
 msgid "demoderate petition"
 msgstr ""
 
@@ -613,6 +614,14 @@ msgstr ""
 
 #: pytition/petition/forms.py:108 pytition/petition/forms.py:118
 msgid "Allow paper signatures"
+msgstr ""
+
+#: pytition/petition/forms.py:118
+msgid "Paper signatures will appear below after you click on save"
+msgstr ""
+
+#: pytition/petition/forms.py:119
+msgid "Paper signatures"
 msgstr ""
 
 #: pytition/petition/forms.py:121
@@ -663,7 +672,7 @@ msgstr ""
 msgid "This is an invalid Organization name. Please try something else."
 msgstr ""
 
-#: pytition/petition/helpers.py:51 pytition/petition/views.py:432
+#: pytition/petition/helpers.py:56 pytition/petition/views.py:432
 #: pytition/petition/views.py:455 pytition/petition/views.py:460
 #: pytition/petition/views.py:483 pytition/petition/views.py:576
 #: pytition/petition/views.py:586 pytition/petition/views.py:602
@@ -671,39 +680,39 @@ msgstr ""
 msgid "not found"
 msgstr ""
 
-#: pytition/petition/helpers.py:58 pytition/petition/views.py:984
+#: pytition/petition/helpers.py:63 pytition/petition/views.py:984
 msgid "You are not part of this organization"
 msgstr ""
 
-#: pytition/petition/helpers.py:67
+#: pytition/petition/helpers.py:72
 msgid "Petition does not exist"
 msgstr ""
 
-#: pytition/petition/helpers.py:83
+#: pytition/petition/helpers.py:88
 msgid "This Petition has been moderated!"
 msgstr ""
 
-#: pytition/petition/helpers.py:85
+#: pytition/petition/helpers.py:90
 msgid "This Petition is not published yet!"
 msgstr ""
 
-#: pytition/petition/helpers.py:106
+#: pytition/petition/helpers.py:111
 msgid "Confirm your signature to our petition"
 msgstr ""
 
-#: pytition/petition/helpers.py:117
+#: pytition/petition/helpers.py:122
 msgid "Account created !"
 msgstr ""
 
-#: pytition/petition/helpers.py:129 pytition/petition/helpers.py:151
+#: pytition/petition/helpers.py:134 pytition/petition/helpers.py:156
 msgid "Moderation"
 msgstr ""
 
-#: pytition/petition/helpers.py:140 pytition/petition/helpers.py:162
+#: pytition/petition/helpers.py:145 pytition/petition/helpers.py:167
 msgid "Strong monitoring"
 msgstr ""
 
-#: pytition/petition/helpers.py:173
+#: pytition/petition/helpers.py:178
 msgid "Information"
 msgstr ""
 
@@ -712,9 +721,10 @@ msgid "Default petition template"
 msgstr ""
 
 #: pytition/petition/models.py:249
-#: pytition/petition/templates/admin/spam_page.html:330
-#: pytition/petition/templates/admin/spam_page.html:416
-#: pytition/petition/templates/admin/spam_petition.html:17
+#: pytition/petition/templates/admin/spam_page.html:335
+#: pytition/petition/templates/admin/spam_page.html:421
+#: pytition/petition/templates/admin/spam_page.html:505
+#: pytition/petition/templates/admin/spam_petition.html:18
 #: pytition/petition/templates/layouts/wizard_layout.html:18
 #: pytition/petition/templates/petition/new_petition_step1.html:13
 msgid "Title"
@@ -849,15 +859,17 @@ msgid "Members"
 msgstr ""
 
 #: pytition/petition/templates/admin/delete.html:64
-#: pytition/petition/templates/admin/spam_page.html:331
-#: pytition/petition/templates/admin/spam_page.html:417
+#: pytition/petition/templates/admin/spam_page.html:336
+#: pytition/petition/templates/admin/spam_page.html:422
+#: pytition/petition/templates/admin/spam_page.html:506
 msgid "Owner type"
 msgstr ""
 
 #: pytition/petition/templates/admin/delete.html:65
-#: pytition/petition/templates/admin/spam_page.html:332
-#: pytition/petition/templates/admin/spam_page.html:418
-#: pytition/petition/templates/admin/spam_petition.html:21
+#: pytition/petition/templates/admin/spam_page.html:337
+#: pytition/petition/templates/admin/spam_page.html:423
+#: pytition/petition/templates/admin/spam_page.html:507
+#: pytition/petition/templates/admin/spam_petition.html:22
 msgid "Owner"
 msgstr ""
 
@@ -930,7 +942,7 @@ msgid "Organization detail: "
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:16
-#: pytition/petition/templates/admin/spam_petition.html:16
+#: pytition/petition/templates/admin/spam_petition.html:17
 #: pytition/petition/templates/admin/spam_user.html:17
 msgid "Basic information"
 msgstr ""
@@ -957,19 +969,19 @@ msgid "The organization has created these petitions:"
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:75
-#: pytition/petition/templates/admin/spam_petition.html:37
+#: pytition/petition/templates/admin/spam_petition.html:38
 #: pytition/petition/templates/admin/spam_user.html:99
 msgid "Moderation and monitoring"
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:77
-#: pytition/petition/templates/admin/spam_petition.html:39
+#: pytition/petition/templates/admin/spam_petition.html:40
 #: pytition/petition/templates/admin/spam_user.html:101
 msgid "Moderated: "
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_org.html:79
-#: pytition/petition/templates/admin/spam_petition.html:41
+#: pytition/petition/templates/admin/spam_petition.html:42
 #: pytition/petition/templates/admin/spam_user.html:103
 msgid "Monitored: "
 msgstr ""
@@ -995,24 +1007,25 @@ msgid ""
 "                    "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:120
+#: pytition/petition/templates/admin/spam_page.html:125
 msgid "Spam monitoring page"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:124
+#: pytition/petition/templates/admin/spam_page.html:129
 msgid "Monitored users"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:126
-#: pytition/petition/templates/admin/spam_page.html:207
-#: pytition/petition/templates/admin/spam_page.html:280
-#: pytition/petition/templates/admin/spam_page.html:373
-#: pytition/petition/templates/admin/spam_page.html:459
-#: pytition/petition/templates/admin/spam_page.html:543
+#: pytition/petition/templates/admin/spam_page.html:131
+#: pytition/petition/templates/admin/spam_page.html:212
+#: pytition/petition/templates/admin/spam_page.html:285
+#: pytition/petition/templates/admin/spam_page.html:378
+#: pytition/petition/templates/admin/spam_page.html:464
+#: pytition/petition/templates/admin/spam_page.html:542
+#: pytition/petition/templates/admin/spam_page.html:626
 msgid "Available actions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:128
+#: pytition/petition/templates/admin/spam_page.html:133
 msgid ""
 "\n"
 "                <li><strong> Demonitor user</strong>: demonitor selected "
@@ -1025,147 +1038,155 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:135
-#: pytition/petition/templates/admin/spam_page.html:291
-#: pytition/petition/templates/admin/spam_page.html:468
+#: pytition/petition/templates/admin/spam_page.html:140
+#: pytition/petition/templates/admin/spam_page.html:296
+#: pytition/petition/templates/admin/spam_page.html:551
 msgid "Monitoring priority"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:137
-#: pytition/petition/templates/admin/spam_page.html:293
-#: pytition/petition/templates/admin/spam_page.html:470
+#: pytition/petition/templates/admin/spam_page.html:142
+#: pytition/petition/templates/admin/spam_page.html:298
+#: pytition/petition/templates/admin/spam_page.html:553
 msgid "Strong"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:138
-#: pytition/petition/templates/admin/spam_page.html:294
-#: pytition/petition/templates/admin/spam_page.html:471
+#: pytition/petition/templates/admin/spam_page.html:143
+#: pytition/petition/templates/admin/spam_page.html:299
+#: pytition/petition/templates/admin/spam_page.html:554
 msgid "Average"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:139
-#: pytition/petition/templates/admin/spam_page.html:295
-#: pytition/petition/templates/admin/spam_page.html:472
+#: pytition/petition/templates/admin/spam_page.html:144
+#: pytition/petition/templates/admin/spam_page.html:300
+#: pytition/petition/templates/admin/spam_page.html:555
 msgid "Low"
-msgstr ""
-
-#: pytition/petition/templates/admin/spam_page.html:142
-#: pytition/petition/templates/admin/spam_page.html:215
-msgid "Search for users.."
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_page.html:147
 #: pytition/petition/templates/admin/spam_page.html:220
-#: pytition/petition/templates/admin/spam_page.html:303
-#: pytition/petition/templates/admin/spam_page.html:389
-#: pytition/petition/templates/admin/spam_page.html:480
-#: pytition/petition/templates/admin/spam_page.html:556
-msgid "display 50"
-msgstr ""
-
-#: pytition/petition/templates/admin/spam_page.html:148
-#: pytition/petition/templates/admin/spam_page.html:221
-#: pytition/petition/templates/admin/spam_page.html:304
-#: pytition/petition/templates/admin/spam_page.html:390
-#: pytition/petition/templates/admin/spam_page.html:481
-#: pytition/petition/templates/admin/spam_page.html:557
-msgid "display 200"
-msgstr ""
-
-#: pytition/petition/templates/admin/spam_page.html:149
-#: pytition/petition/templates/admin/spam_page.html:222
-#: pytition/petition/templates/admin/spam_page.html:305
-#: pytition/petition/templates/admin/spam_page.html:391
-#: pytition/petition/templates/admin/spam_page.html:482
-#: pytition/petition/templates/admin/spam_page.html:558
-msgid "display 500"
-msgstr ""
-
-#: pytition/petition/templates/admin/spam_page.html:150
-#: pytition/petition/templates/admin/spam_page.html:223
-#: pytition/petition/templates/admin/spam_page.html:306
-#: pytition/petition/templates/admin/spam_page.html:392
-#: pytition/petition/templates/admin/spam_page.html:483
-#: pytition/petition/templates/admin/spam_page.html:559
-msgid "display all"
+msgid "Search for users.."
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_page.html:152
-#: pytition/petition/templates/admin/spam_page.html:163
 #: pytition/petition/templates/admin/spam_page.html:225
-#: pytition/petition/templates/admin/spam_page.html:236
 #: pytition/petition/templates/admin/spam_page.html:308
-#: pytition/petition/templates/admin/spam_page.html:318
 #: pytition/petition/templates/admin/spam_page.html:394
-#: pytition/petition/templates/admin/spam_page.html:404
-#: pytition/petition/templates/admin/spam_page.html:485
-#: pytition/petition/templates/admin/spam_page.html:495
-#: pytition/petition/templates/admin/spam_page.html:561
-#: pytition/petition/templates/admin/spam_page.html:571
+#: pytition/petition/templates/admin/spam_page.html:478
+#: pytition/petition/templates/admin/spam_page.html:563
+#: pytition/petition/templates/admin/spam_page.html:639
+msgid "display 50"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:153
+#: pytition/petition/templates/admin/spam_page.html:226
+#: pytition/petition/templates/admin/spam_page.html:309
+#: pytition/petition/templates/admin/spam_page.html:395
+#: pytition/petition/templates/admin/spam_page.html:479
+#: pytition/petition/templates/admin/spam_page.html:564
+#: pytition/petition/templates/admin/spam_page.html:640
+msgid "display 200"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:154
+#: pytition/petition/templates/admin/spam_page.html:227
+#: pytition/petition/templates/admin/spam_page.html:310
+#: pytition/petition/templates/admin/spam_page.html:396
+#: pytition/petition/templates/admin/spam_page.html:480
+#: pytition/petition/templates/admin/spam_page.html:565
+#: pytition/petition/templates/admin/spam_page.html:641
+msgid "display 500"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:155
+#: pytition/petition/templates/admin/spam_page.html:228
+#: pytition/petition/templates/admin/spam_page.html:311
+#: pytition/petition/templates/admin/spam_page.html:397
+#: pytition/petition/templates/admin/spam_page.html:481
+#: pytition/petition/templates/admin/spam_page.html:566
+#: pytition/petition/templates/admin/spam_page.html:642
+msgid "display all"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:157
+#: pytition/petition/templates/admin/spam_page.html:168
+#: pytition/petition/templates/admin/spam_page.html:230
+#: pytition/petition/templates/admin/spam_page.html:241
+#: pytition/petition/templates/admin/spam_page.html:313
+#: pytition/petition/templates/admin/spam_page.html:323
+#: pytition/petition/templates/admin/spam_page.html:399
+#: pytition/petition/templates/admin/spam_page.html:409
+#: pytition/petition/templates/admin/spam_page.html:483
+#: pytition/petition/templates/admin/spam_page.html:493
+#: pytition/petition/templates/admin/spam_page.html:568
+#: pytition/petition/templates/admin/spam_page.html:578
+#: pytition/petition/templates/admin/spam_page.html:644
+#: pytition/petition/templates/admin/spam_page.html:654
 msgid "Send"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:166
-#: pytition/petition/templates/admin/spam_page.html:239
-#: pytition/petition/templates/admin/spam_page.html:321
-#: pytition/petition/templates/admin/spam_page.html:407
-#: pytition/petition/templates/admin/spam_page.html:498
-#: pytition/petition/templates/admin/spam_page.html:574
+#: pytition/petition/templates/admin/spam_page.html:171
+#: pytition/petition/templates/admin/spam_page.html:244
+#: pytition/petition/templates/admin/spam_page.html:326
+#: pytition/petition/templates/admin/spam_page.html:412
+#: pytition/petition/templates/admin/spam_page.html:496
+#: pytition/petition/templates/admin/spam_page.html:581
+#: pytition/petition/templates/admin/spam_page.html:657
 msgid "Select All"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:173
-#: pytition/petition/templates/admin/spam_page.html:246
-#: pytition/petition/templates/admin/spam_page.html:329
-#: pytition/petition/templates/admin/spam_page.html:415
-#: pytition/petition/templates/admin/spam_page.html:505
-#: pytition/petition/templates/admin/spam_page.html:582
+#: pytition/petition/templates/admin/spam_page.html:178
+#: pytition/petition/templates/admin/spam_page.html:251
+#: pytition/petition/templates/admin/spam_page.html:334
+#: pytition/petition/templates/admin/spam_page.html:420
+#: pytition/petition/templates/admin/spam_page.html:504
+#: pytition/petition/templates/admin/spam_page.html:588
+#: pytition/petition/templates/admin/spam_page.html:665
 msgid "Selection"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:174
-#: pytition/petition/templates/admin/spam_page.html:247
+#: pytition/petition/templates/admin/spam_page.html:179
+#: pytition/petition/templates/admin/spam_page.html:252
 #: pytition/petition/templates/admin/spam_user.html:22
 #: pytition/petition/templates/petition/org_invite_user.html:10
 msgid "Username"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:175
-#: pytition/petition/templates/admin/spam_page.html:248
-#: pytition/petition/templates/admin/spam_page.html:507
-#: pytition/petition/templates/admin/spam_page.html:584
+#: pytition/petition/templates/admin/spam_page.html:180
+#: pytition/petition/templates/admin/spam_page.html:253
+#: pytition/petition/templates/admin/spam_page.html:590
+#: pytition/petition/templates/admin/spam_page.html:667
 msgid "Total number of petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:176
-#: pytition/petition/templates/admin/spam_page.html:249
-#: pytition/petition/templates/admin/spam_page.html:508
-#: pytition/petition/templates/admin/spam_page.html:585
+#: pytition/petition/templates/admin/spam_page.html:181
+#: pytition/petition/templates/admin/spam_page.html:254
+#: pytition/petition/templates/admin/spam_page.html:591
+#: pytition/petition/templates/admin/spam_page.html:668
 msgid "Day number of petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:177
-#: pytition/petition/templates/admin/spam_page.html:250
-#: pytition/petition/templates/admin/spam_page.html:511
-#: pytition/petition/templates/admin/spam_page.html:588
+#: pytition/petition/templates/admin/spam_page.html:182
+#: pytition/petition/templates/admin/spam_page.html:255
+#: pytition/petition/templates/admin/spam_page.html:594
+#: pytition/petition/templates/admin/spam_page.html:671
 msgid "Number of moderated or monitored petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:179
-#: pytition/petition/templates/admin/spam_page.html:338
-#: pytition/petition/templates/admin/spam_page.html:513
+#: pytition/petition/templates/admin/spam_page.html:184
+#: pytition/petition/templates/admin/spam_page.html:343
+#: pytition/petition/templates/admin/spam_page.html:596
 msgid "Monitoring reason"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:195
+#: pytition/petition/templates/admin/spam_page.html:200
 msgid "No monitored users."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:205
+#: pytition/petition/templates/admin/spam_page.html:210
 msgid "Moderated users"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:209
+#: pytition/petition/templates/admin/spam_page.html:214
 msgid ""
 "\n"
 "                <li><strong> Demoderate user</strong>: demoderate selected "
@@ -1176,21 +1197,21 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:252
-#: pytition/petition/templates/admin/spam_page.html:424
-#: pytition/petition/templates/admin/spam_page.html:590
+#: pytition/petition/templates/admin/spam_page.html:257
+#: pytition/petition/templates/admin/spam_page.html:429
+#: pytition/petition/templates/admin/spam_page.html:673
 msgid "Moderation reason"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:268
+#: pytition/petition/templates/admin/spam_page.html:273
 msgid "No moderated users."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:278
+#: pytition/petition/templates/admin/spam_page.html:283
 msgid "Monitored petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:282
+#: pytition/petition/templates/admin/spam_page.html:287
 msgid ""
 "\n"
 "                <li><strong>Moderate petition</strong>: moderate selected "
@@ -1208,35 +1229,36 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:298
-#: pytition/petition/templates/admin/spam_page.html:384
+#: pytition/petition/templates/admin/spam_page.html:303
+#: pytition/petition/templates/admin/spam_page.html:389
+#: pytition/petition/templates/admin/spam_page.html:473
 msgid "Search for petitions.."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:334
-#: pytition/petition/templates/admin/spam_page.html:420
+#: pytition/petition/templates/admin/spam_page.html:339
+#: pytition/petition/templates/admin/spam_page.html:425
 msgid "Number of signatures today"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:336
-#: pytition/petition/templates/admin/spam_page.html:422
+#: pytition/petition/templates/admin/spam_page.html:341
+#: pytition/petition/templates/admin/spam_page.html:427
 msgid "Number of unconfirmed signatures in the last 6h"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:337
+#: pytition/petition/templates/admin/spam_page.html:342
 msgid ""
 "Number of signatures checked at each signature ? (if False, periodically)"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:361
+#: pytition/petition/templates/admin/spam_page.html:366
 msgid "No monitored petitions."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:371
+#: pytition/petition/templates/admin/spam_page.html:376
 msgid "Moderated petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:375
+#: pytition/petition/templates/admin/spam_page.html:380
 msgid ""
 "\n"
 "                <li><strong>Demoderate petition</strong>: demoderate "
@@ -1253,20 +1275,52 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:423
+#: pytition/petition/templates/admin/spam_page.html:428
 msgid ""
 "Number of signatures checked at each signature? (if False, periodically)"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:447
+#: pytition/petition/templates/admin/spam_page.html:452
 msgid "No moderated petitions."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:457
+#: pytition/petition/templates/admin/spam_page.html:462
+msgid "Reported petitions"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:466
+msgid ""
+"\n"
+"                <li><strong>Moderate petition</strong>: moderate selected "
+"petitions.</li>\n"
+"                <li><strong>Delete petition</strong>: delete selected "
+"petitions.</li>\n"
+"                <li><strong>Submit petition as spam</strong>: tell Akismet "
+"that the selected petitions are spam.</li>\n"
+"            "
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:508
+msgid "Beginning of content"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:509
+msgid "Number of reports"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:510
+msgid "Last reporting reason"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:530
+msgid "No reported petitions."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:540
 msgid "Monitored organizations"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:461
+#: pytition/petition/templates/admin/spam_page.html:544
 msgid ""
 "\n"
 "                <li><strong>Demonitor organization</strong>: demonitor "
@@ -1278,30 +1332,30 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:475
-#: pytition/petition/templates/admin/spam_page.html:551
+#: pytition/petition/templates/admin/spam_page.html:558
+#: pytition/petition/templates/admin/spam_page.html:634
 msgid "Search for organizations.."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:509
-#: pytition/petition/templates/admin/spam_page.html:586
+#: pytition/petition/templates/admin/spam_page.html:592
+#: pytition/petition/templates/admin/spam_page.html:669
 msgid "Total number of members"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:510
-#: pytition/petition/templates/admin/spam_page.html:587
+#: pytition/petition/templates/admin/spam_page.html:593
+#: pytition/petition/templates/admin/spam_page.html:670
 msgid "Number of moderated members"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:531
+#: pytition/petition/templates/admin/spam_page.html:614
 msgid "No monitored organizations."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:541
+#: pytition/petition/templates/admin/spam_page.html:624
 msgid "Moderated organizations"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:545
+#: pytition/petition/templates/admin/spam_page.html:628
 msgid ""
 "\n"
 "                <li><strong>Demoderate organization</strong>: demoderate "
@@ -1311,29 +1365,29 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:608
+#: pytition/petition/templates/admin/spam_page.html:691
 msgid "No moderated organizations."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:617
+#: pytition/petition/templates/admin/spam_page.html:700
 msgid "Moderation variables"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:620
+#: pytition/petition/templates/admin/spam_page.html:703
 msgid ""
 "These variables are used to test for bots and spam in petitions and their "
 "associated signatures. You can find and modify their values in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:623
+#: pytition/petition/templates/admin/spam_page.html:706
 msgid "Hide moderation variables"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:628
+#: pytition/petition/templates/admin/spam_page.html:711
 msgid "Cron commands"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:630
+#: pytition/petition/templates/admin/spam_page.html:713
 msgid ""
 "\n"
 "                <p>\n"
@@ -1349,24 +1403,80 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:639
+#: pytition/petition/templates/admin/spam_page.html:722
 msgid ""
 "In order to launch these Cron jobs, you can put the following commands in "
 "crontab by using the crontab -e command at the root of the project, outside "
 "of the docker container:"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:651
+#: pytition/petition/templates/admin/spam_page.html:734
+msgid "Tests to avoid inappropriate petitions"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:737
+msgid ""
+"In order to avoid inappropriate petitions, we use detectors defined in "
+"pytition/petition/spam_management/detectors. They are all called in pytition/"
+"petition/spam_management/detector.py."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:741
+msgid ""
+"akismet_detector: uses Akismet's is_spam() function to detect spam content. "
+"Returns 0, 1 or 2."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:742
+msgid ""
+"alt_profanity_check_detector: uses function predict_prob() from alt-"
+"profanity-check library to detect profanity in english content. Returns 0, 1 "
+"or 2."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:743
+msgid ""
+"keywords_detector: uses list of forbidden keywords defined in settings. "
+"Returns 0 or 1."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:747
+msgid ""
+"Depending on the results of these detectors, automatic moderation or "
+"monitoring actions are taken:"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:751
+msgid "0: no spam, no moderation or monitoring."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:752
+msgid "1: possible spam, strong monitoring."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:753
+msgid "2: spam, moderation."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:757
+msgid ""
+"If there are too many false positives with Akismet, you can disable "
+"automatic moderation by putting AKISMET_MODERATION_AUTO at False (pytition/"
+"pytition/settings/base.py). That way, Akismet results will only trigger "
+"monitoring."
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_page.html:762
 msgid "Number of signatures from the same IP address"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:652
+#: pytition/petition/templates/admin/spam_page.html:763
 msgid ""
 "These variables are used in the class "
 "PetitionCreationWizard(SessionWizardView) in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:669
+#: pytition/petition/templates/admin/spam_page.html:780
 #, python-format
 msgid ""
 "\n"
@@ -1380,34 +1490,34 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:680
+#: pytition/petition/templates/admin/spam_page.html:791
 msgid "Monitoring variables"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:681
+#: pytition/petition/templates/admin/spam_page.html:792
 msgid ""
 "The variables defined as VARIABLE_PRIORITY trigger monitoring with said "
 "priority. Four types of monitoring are defined:"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:689
+#: pytition/petition/templates/admin/spam_page.html:800
 msgid "Monitoring of users and organizations"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:691
-#: pytition/petition/templates/admin/spam_page.html:785
+#: pytition/petition/templates/admin/spam_page.html:802
+#: pytition/petition/templates/admin/spam_page.html:896
 msgid "These variables are used in functions in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:692
+#: pytition/petition/templates/admin/spam_page.html:803
 msgid "These functions are called to monitor users and organizations in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:698
+#: pytition/petition/templates/admin/spam_page.html:809
 msgid "Number of petitions in one day"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:719
+#: pytition/petition/templates/admin/spam_page.html:830
 #, python-format
 msgid ""
 "\n"
@@ -1420,11 +1530,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:726
+#: pytition/petition/templates/admin/spam_page.html:837
 msgid "Number of monitored or moderated petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:747
+#: pytition/petition/templates/admin/spam_page.html:858
 #, python-format
 msgid ""
 "\n"
@@ -1437,7 +1547,7 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:775
+#: pytition/petition/templates/admin/spam_page.html:886
 #, python-format
 msgid ""
 "\n"
@@ -1451,19 +1561,19 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:783
+#: pytition/petition/templates/admin/spam_page.html:894
 msgid "Monitoring of petitions"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:786
+#: pytition/petition/templates/admin/spam_page.html:897
 msgid "These functions are called to monitor petitions in "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:790
+#: pytition/petition/templates/admin/spam_page.html:901
 msgid "Signature variation"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:811
+#: pytition/petition/templates/admin/spam_page.html:922
 #, python-format
 msgid ""
 "\n"
@@ -1477,12 +1587,12 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:818
+#: pytition/petition/templates/admin/spam_page.html:929
 #: pytition/petition/templates/admin/spam_user.html:79
 msgid "Number of signatures"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:839
+#: pytition/petition/templates/admin/spam_page.html:950
 #, python-format
 msgid ""
 "\n"
@@ -1494,11 +1604,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:846
+#: pytition/petition/templates/admin/spam_page.html:957
 msgid "Number of unconfirmed signatures"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:867
+#: pytition/petition/templates/admin/spam_page.html:978
 msgid ""
 "\n"
 "                <p>\n"
@@ -1511,11 +1621,11 @@ msgid ""
 "            "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:874
+#: pytition/petition/templates/admin/spam_page.html:985
 msgid "Number of signatures 24h after creation"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_page.html:895
+#: pytition/petition/templates/admin/spam_page.html:1006
 msgid ""
 "\n"
 "                <p>\n"
@@ -1532,7 +1642,12 @@ msgstr ""
 msgid "Petition detail: "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:19
+#: pytition/petition/templates/admin/spam_petition.html:14
+#: pytition/petition/templates/petition/petition_change_form.html:48
+msgid "Preview the petition"
+msgstr ""
+
+#: pytition/petition/templates/admin/spam_petition.html:20
 #: pytition/petition/templates/layouts/wizard_layout.html:20
 #: pytition/petition/templates/petition/edit_petition.html:71
 #: pytition/petition/templates/petition/edit_petition.html:361
@@ -1540,19 +1655,19 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:27
+#: pytition/petition/templates/admin/spam_petition.html:28
 msgid "Creation date"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:30
+#: pytition/petition/templates/admin/spam_petition.html:31
 msgid "Ip address"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:43
+#: pytition/petition/templates/admin/spam_petition.html:44
 msgid "This petition is neither moderated nor monitored."
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:50
+#: pytition/petition/templates/admin/spam_petition.html:51
 msgid ""
 "\n"
 "                    <li><strong>Demoderate petition</strong></li>\n"
@@ -1567,7 +1682,7 @@ msgid ""
 "                "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:60
+#: pytition/petition/templates/admin/spam_petition.html:61
 msgid ""
 "\n"
 "                    <li><strong>Demonitor petition</strong></li>\n"
@@ -1583,17 +1698,17 @@ msgid ""
 "                "
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:80
+#: pytition/petition/templates/admin/spam_petition.html:81
 #: pytition/petition/templates/petition/signature_data.html:7
 msgid "Signatures"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:82
+#: pytition/petition/templates/admin/spam_petition.html:83
 #: pytition/petition/templates/petition/petition_change_form.html:43
 msgid "Generate confirmed signatures CSV file"
 msgstr ""
 
-#: pytition/petition/templates/admin/spam_petition.html:85
+#: pytition/petition/templates/admin/spam_petition.html:86
 #: pytition/petition/templates/petition/petition_change_form.html:46
 msgid "Generate ALL-signatures CSV file"
 msgstr ""
@@ -1882,7 +1997,7 @@ msgstr ""
 #, python-format
 msgid ""
 "\n"
-"            Do you really want to delete petition '%(title)s'\n"
+"            Do you really want to PERMANENTLY delete petition '%(title)s'\n"
 "          "
 msgstr ""
 
@@ -2251,10 +2366,6 @@ msgstr ""
 #: pytition/petition/templates/petition/petition_change_form.html:36
 #: pytition/petition/templates/petition/signature_change_form.html:35
 msgid "View on site"
-msgstr ""
-
-#: pytition/petition/templates/petition/petition_change_form.html:48
-msgid "Preview the petition"
 msgstr ""
 
 #: pytition/petition/templates/petition/petition_change_form.html:50
@@ -3035,62 +3146,62 @@ msgstr ""
 msgid "How much is {a} + {b}?"
 msgstr ""
 
-#: pytition/pytition/settings/base.py:300
+#: pytition/pytition/settings/base.py:306
 msgid "This owner has created too many petitions in one day."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:301
+#: pytition/pytition/settings/base.py:307
 msgid "This owner has too many moderated or monitored petitions."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:302
+#: pytition/pytition/settings/base.py:308
 msgid "This owner has too many signatures in their petitions."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:303
+#: pytition/pytition/settings/base.py:309
 msgid "This petition seems inappropriate."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:304
+#: pytition/pytition/settings/base.py:310
 msgid "This petition is spam."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:305
+#: pytition/pytition/settings/base.py:311
 msgid "This petition has too many signatures."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:306
+#: pytition/pytition/settings/base.py:312
 msgid "This petition has a high variation in its number of signatures."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:307
+#: pytition/pytition/settings/base.py:313
 msgid "This petition has too many unconfirmed signatures in the last 6h."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:308
+#: pytition/pytition/settings/base.py:314
 msgid "This petition has had too many signatures 24h after its creation."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:309
+#: pytition/pytition/settings/base.py:315
 msgid "Manual moderation."
 msgstr ""
 
-#: pytition/pytition/settings/base.py:313
+#: pytition/pytition/settings/base.py:319
 msgid "English"
 msgstr ""
 
-#: pytition/pytition/settings/base.py:314
+#: pytition/pytition/settings/base.py:320
 msgid "Spanish"
 msgstr ""
 
-#: pytition/pytition/settings/base.py:315
+#: pytition/pytition/settings/base.py:321
 msgid "French"
 msgstr ""
 
-#: pytition/pytition/settings/base.py:316
+#: pytition/pytition/settings/base.py:322
 msgid "Italian"
 msgstr ""
 
-#: pytition/pytition/settings/base.py:317
+#: pytition/pytition/settings/base.py:323
 msgid "Occitan"
 msgstr ""
