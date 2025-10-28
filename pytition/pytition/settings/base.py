@@ -346,7 +346,6 @@ DISABLE_USER_PETITION = False
 DISABLE_NEWSLETTER = False
 
 #:| If set to True, regular users won't be able to create new organizations.
-#:| Only superusers will be allowed to
 RESTRICT_ORG_CREATION = False
 
 #:| Default address for 'Reply to' field in mail sent on account creation
