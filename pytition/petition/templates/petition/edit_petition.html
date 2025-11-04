@@ -98,11 +98,18 @@
     <div class="tab-pane fade" id="social_network_form" role="tabpanel"
          aria-labelledby="list-social-network-form-list">
      <form method="POST" id="form_sn" enctype="multipart/form-data">
-         {% csrf_token %}
+        {% if social_network_form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">
+                {% for error in social_network_form.non_field_errors %}
+                {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% csrf_token %}
 
         <!-- Select petition image group -->
         <div class="form-group row">
-            <div class="input-group">
+            <div class="input-group {% if social_network_form.errors.twitter_image %}is-invalid{% endif %}">
             <input type="checkbox" name="remove_twitter_image" id="remove_twitter_image" hidden>
 
             <!-- the variable 'twitter_image' handles the image of the petition -->
@@ -111,7 +118,7 @@
                     <a class="input-group-text" id="inputGroupFileAddon01">{% trans "Upload" %}</a>
                 </div>
                 <div class="custom-file">
-                    <input type="file" class="custom-file-input" id="id_twitter_image"
+                    <input type="file" class="custom-file-input {% if social_network_form.errors.twitter_image %}is-invalid{% endif %}" id="id_twitter_image"
                       aria-describedby="inputGroupFileAddon01" name="twitter_image" accept="image/*">
                     <label class="custom-file-label" for="id_twitter_image">{% trans "Choose file" %}</label>
                 </div>
@@ -119,6 +126,13 @@
             <small class="form-text text-muted">
                 {% blocktranslate with accepted_image_extensions_list=accepted_image_extensions_list|join:", " %}Accepted file extensions: {{ accepted_image_extensions_list }}{% endblocktranslate %}
             </small>
+            {% if social_network_form.errors.twitter_image %}
+                {% for error in social_network_form.errors.twitter_image %}
+                    <div class="invalid-feedback">
+                    {{ error }}
+                    </div>
+                {% endfor %}
+            {% endif %}
         </div>
 
         <!-- Preview petition image group -->
