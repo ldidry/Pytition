@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pytition\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-09 12:20-0500\n"
-"PO-Revision-Date: 2024-03-31 22:24+0200\n"
+"POT-Creation-Date: 2025-11-04 05:17-0600\n"
+"PO-Revision-Date: 2025-11-04 12:19+0100\n"
 "Last-Translator: Fares Sellaouti <fares@rhone.pcf.fr>\n"
 "Language-Team: French (France) <https://weblate.framasoft.org/projects/"
 "pytition/pytitions/fr_FR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Poedit 3.0.1\n"
+"X-Generator: Poedit 3.8\n"
 
 #: pytition/petition/admin.py:71 pytition/petition/admin.py:108
 #: pytition/petition/spam_management/detectors/akismet_detector.py:29
@@ -2720,11 +2720,21 @@ msgstr ""
 "Cette pétition est modérée. Vous la voyez uniquement car vous êtes son "
 "créateur ou sa créatrice."
 
-#: pytition/petition/templates/petition/petition_detail.html:271
+#: pytition/petition/templates/petition/petition_detail.html:257
 msgid ""
-"The content of this petition is neither approved nor endorsed by Framasoft"
+"Your contact information will be accessible to the petition creators. Be "
+"sure to only provide it to petitions you trust."
 msgstr ""
-"Le contenu de cette pétition n'est ni validé, ni cautionné par Framasoft"
+"Vos coordonnées seront accessibles aux auteurs de la pétition. Veillez à ne "
+"les fournir qu'aux pétitions auxquelles vous faites confiance."
+
+#: pytition/petition/templates/petition/petition_detail.html:258
+msgid ""
+"The content of this petition is neither approved nor endorsed by the "
+"Framasoft association."
+msgstr ""
+"Le contenu de cette pétition n'est ni validé, ni cautionné par l'association "
+"Framasoft."
 
 #: pytition/petition/templates/petition/petition_detail.html:281
 #: pytition/petition/templates/petition/petition_detail.html:314
