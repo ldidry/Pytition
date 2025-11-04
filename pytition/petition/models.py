@@ -696,6 +696,7 @@ class PetitionTemplate(models.Model):
     has_twitter_share_button = models.BooleanField(default=False)
     has_mastodon_share_button = models.BooleanField(default=False)
     has_whatsapp_share_button = models.BooleanField(default=False)
+    paper_signatures = models.IntegerField(default=0)
     paper_signatures_enabled = models.BooleanField(default=False)
 
     def __str__(self):
