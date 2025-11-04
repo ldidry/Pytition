@@ -38,8 +38,10 @@ nav.navbar {
     white-space: nowrap;
   }
 
-  #navbarResponsive ul.navbar-nav a#navbarDropdown.nav-link {
-    color: unset;
+  #navbarResponsive ul.navbar-nav {
+    .nav-link {
+      color: unset;
+    }
   }
 
   .navbar-toggler {
