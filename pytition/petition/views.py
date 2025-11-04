@@ -1502,6 +1502,7 @@ def edit_petition(request, petition_id):
         'social_network_form': social_network_form,
         'newsletter_form': newsletter_form,
         'petition': petition,
+        'accepted_image_extensions_list': settings.ALLOWED_IMAGE_EXTENSIONS,
         'is_template': False}
     url_prefix = request.scheme + "://" + request.get_host()
 

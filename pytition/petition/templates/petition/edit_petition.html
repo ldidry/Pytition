@@ -116,6 +116,9 @@
                     <label class="custom-file-label" for="id_twitter_image">{% trans "Choose file" %}</label>
                 </div>
             </div>
+            <small class="form-text text-muted">
+                {% blocktranslate with accepted_image_extensions_list=accepted_image_extensions_list|join:", " %}Accepted file extensions: {{ accepted_image_extensions_list }}{% endblocktranslate %}
+            </small>
         </div>
 
         <!-- Preview petition image group -->

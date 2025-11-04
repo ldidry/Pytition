@@ -2319,6 +2319,11 @@ msgstr "Envoi"
 msgid "Choose file"
 msgstr "Choisir le fichier"
 
+#: pytition/petition/templates/petition/edit_petition.html:120
+#, python-format
+msgid "Accepted file extensions: %(accepted_image_extensions_list)s"
+msgstr "Extensions de fichier acceptées : %(accepted_image_extensions_list)s"
+
 #: pytition/petition/templates/petition/edit_petition.html:126
 msgid "Image"
 msgstr "Image"
