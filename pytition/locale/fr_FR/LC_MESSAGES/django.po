@@ -2342,52 +2342,38 @@ msgstr "Nom d'utilisateur Twitter de l'organisation"
 
 #: pytition/petition/templates/petition/edit_petition.html:159
 #: pytition/petition/templates/petition/edit_petition.html:164
-#, fuzzy
-#| msgid "Enable share buttons?"
 msgid "Enable email share button?"
-msgstr "Activer les boutons de partage ?"
+msgstr "Activer le bouton de partage par e-mail ?"
 
 #: pytition/petition/templates/petition/edit_petition.html:169
 #: pytition/petition/templates/petition/edit_petition.html:174
-#, fuzzy
-#| msgid "Enable share buttons?"
 msgid "Enable Facebook share button?"
-msgstr "Activer les boutons de partage ?"
+msgstr "Activer le bouton de partage sur Facebook ?"
 
 #: pytition/petition/templates/petition/edit_petition.html:179
 #: pytition/petition/templates/petition/edit_petition.html:184
-#, fuzzy
-#| msgid "Enable share buttons?"
 msgid "Enable Tumblr share button?"
-msgstr "Activer les boutons de partage ?"
+msgstr "Activer le bouton de partage sur Tumblr ?"
 
 #: pytition/petition/templates/petition/edit_petition.html:189
 #: pytition/petition/templates/petition/edit_petition.html:194
-#, fuzzy
-#| msgid "Enable share buttons?"
 msgid "Enable LinkedIn share button?"
-msgstr "Activer les boutons de partage ?"
+msgstr "Activer le bouton de partage sur LinkedIn ?"
 
 #: pytition/petition/templates/petition/edit_petition.html:199
 #: pytition/petition/templates/petition/edit_petition.html:204
-#, fuzzy
-#| msgid "Enable share buttons?"
 msgid "Enable Twitter share button?"
-msgstr "Activer les boutons de partage ?"
+msgstr "Activer le bouton de partage sur Twitter ?"
 
 #: pytition/petition/templates/petition/edit_petition.html:209
 #: pytition/petition/templates/petition/edit_petition.html:214
-#, fuzzy
-#| msgid "Enable share buttons?"
 msgid "Enable Mastodon share button?"
-msgstr "Activer les boutons de partage ?"
+msgstr "Activer le bouton de partage sur Mastodon ?"
 
 #: pytition/petition/templates/petition/edit_petition.html:219
 #: pytition/petition/templates/petition/edit_petition.html:224
-#, fuzzy
-#| msgid "Enable share buttons?"
 msgid "Enable Whatsapp share button?"
-msgstr "Activer les boutons de partage ?"
+msgstr "Activer le bouton de partage sur Whatsapp ?"
 
 #: pytition/petition/templates/petition/edit_petition.html:235
 msgid ""
