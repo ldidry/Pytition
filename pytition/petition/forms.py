@@ -14,6 +14,7 @@ from django.contrib.auth.forms import UserCreationForm, UsernameField
 from django.contrib.auth import get_user_model
 from django.utils.text import slugify
 from django.utils.html import mark_safe, strip_tags
+from django.core.validators import FileExtensionValidator
 
 from .models import Signature, PetitionTemplate, Petition, Organization, PytitionUser, SlugModel
 from .widgets import SwitchField
@@ -22,6 +23,8 @@ from .helpers import send_welcome_mail
 import html
 from tinymce.widgets import TinyMCE
 from colorfield.fields import ColorWidget
+
+from django.conf import settings
 
 
 class SignatureForm(ModelForm):
@@ -140,7 +143,7 @@ class EmailForm(forms.Form):
 class SocialNetworkForm(forms.Form):
     ### Social Network settings of Petition ###
     twitter_description = forms.CharField(max_length=200, required=False)
-    twitter_image = forms.FileField(max_length=500, required=False)
+    twitter_image = forms.FileField(max_length=500, required=False, validators=[FileExtensionValidator(allowed_extensions=settings.ALLOWED_IMAGE_EXTENSIONS)])
     org_twitter_handle = forms.CharField(max_length=20, required=False)
     remove_twitter_image = forms.BooleanField(required=False, initial=False)
     has_email_share_button = forms.BooleanField(required=False)

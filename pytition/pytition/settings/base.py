@@ -361,3 +361,5 @@ MAINTENANCE_MODE_STATE_FILE_PATH = os.path.join(BASE_DIR, 'maintenance_mode_stat
 # The +33 prefix for France is therefore optional, but it might be mandatory to add a prefix for 
 # other countries. This does not change anything for translations.
 PHONENUMBER_DEFAULT_REGION = "FR"
+
+ALLOWED_IMAGE_EXTENSIONS = ['jpeg', 'jpg', 'png']
