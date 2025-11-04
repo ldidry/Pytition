@@ -176,7 +176,8 @@ LOGIN_URL = '/petition/login/'
 
 TINYMCE_DEFAULT_CONFIG = {
     'promotion': False,
-    'plugins': 'print preview fullpage searchreplace autolink directionality visualblocks visualchars fullscreen image link media template codesample table charmap hr pagebreak nonbreaking anchor toc insertdatetime advlist lists textcolor wordcount imagetools contextmenu colorpicker textpattern help',
+    'license_key': 'gpl',
+    'plugins': 'preview searchreplace autolink directionality visualblocks visualchars fullscreen link codesample charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help',
     'cleanup_on_startup': True,
     'custom_undo_redo_levels': 10,
     'toolbar1': 'formatselect | bold italic strikethrough forecolor backcolor | link | alignleft aligncenter alignright alignjustify  | numlist bullist outdent indent  | removeformat | fontselect | fontsizeselect',
