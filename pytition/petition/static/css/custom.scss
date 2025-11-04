@@ -14,7 +14,7 @@ a {
 }
 
 nav.navbar {
-  background: #fff;
+  background: #fff !important;
   margin-bottom: 0;
   border-bottom: 1px solid #e2e7f0;
 
@@ -26,8 +26,28 @@ nav.navbar {
     margin-right: 3rem;
   }
 
+  .navbar-brand {
+    color: unset;
+
+    &:hover {
+      color: unset;
+    }
+  }
+
   button[data-target="#report_modal"] {
     white-space: nowrap;
+  }
+
+  #navbarResponsive ul.navbar-nav a#navbarDropdown.nav-link {
+    color: unset;
+  }
+
+  .navbar-toggler {
+    color: unset;
+
+    & > span.navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
   }
 }
 
@@ -36,7 +56,7 @@ nav.navbar {
 }
 
 .text-primary {
-  color: #725794 !important;
+  color: #e1d0f7 !important;
 }
 
 .btn-primary {
