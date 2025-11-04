@@ -3582,47 +3582,35 @@ msgstr "Italien"
 msgid "Occitan"
 msgstr "Occitan"
 
-#, fuzzy
-#~| msgid "This petition is moderated"
-#~ msgid "This user moderated: "
-#~ msgstr "Cette pétition est modérée"
+msgid "Unconfirmed signatures"
+msgstr "Signatures non confirmées"
 
-#~ msgid ""
-#~ "\n"
-#~ "You are being moderated.\n"
-#~ msgstr ""
-#~ "\n"
-#~ "Vous êtes modérés. \n"
+msgid "Confirmed signatures"
+msgstr "Signatures confirmées"
 
-#~ msgid "Unconfirmed signatures"
-#~ msgstr "Signatures non confirmées"
+msgid "Sign!"
+msgstr "Signez !"
 
-#~ msgid "Confirmed signatures"
-#~ msgstr "Signatures confirmées"
+msgid "Welcome to Pytition"
+msgstr "Bienvenue sur Pytition"
 
-#~ msgid "Sign!"
-#~ msgstr "Signez !"
+msgid "Make things change!"
+msgstr "Faites bouger les choses !"
 
-#~ msgid "Welcome to Pytition"
-#~ msgstr "Bienvenue sur Pytition"
+msgid "View latest petitions"
+msgstr "Voir les dernières pétitions"
 
-#~ msgid "Make things change!"
-#~ msgstr "Faites bouger les choses !"
+msgid "Text"
+msgstr "Contenu de la pétition"
 
-#~ msgid "View latest petitions"
-#~ msgstr "Voir les dernières pétitions"
+msgid "Target"
+msgstr "Nombre de signatures visé"
 
-#~ msgid "Text"
-#~ msgstr "Contenu de la pétition"
+msgid "Side text"
+msgstr "Texte latéral (résumé de la pétition)"
 
-#~ msgid "Target"
-#~ msgstr "Nombre de signatures visé"
+msgid "Sign form footer"
+msgstr "Pied de formulaire de signature (sous le bouton 'Signer')"
 
-#~ msgid "Side text"
-#~ msgstr "Texte latéral (résumé de la pétition)"
-
-#~ msgid "Sign form footer"
-#~ msgstr "Pied de formulaire de signature (sous le bouton 'Signer')"
-
-#~ msgid "View all petitions"
-#~ msgstr "Voir toutes les pétitions"
+msgid "View all petitions"
+msgstr "Voir toutes les pétitions"
