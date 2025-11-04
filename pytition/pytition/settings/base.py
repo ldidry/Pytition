@@ -175,6 +175,7 @@ STATIC_ROOT = os.environ.get('STATIC_ROOT')
 LOGIN_URL = '/petition/login/'
 
 TINYMCE_DEFAULT_CONFIG = {
+    'promotion': False,
     'plugins': 'print preview fullpage searchreplace autolink directionality visualblocks visualchars fullscreen image link media template codesample table charmap hr pagebreak nonbreaking anchor toc insertdatetime advlist lists textcolor wordcount imagetools contextmenu colorpicker textpattern help',
     'cleanup_on_startup': True,
     'custom_undo_redo_levels': 10,
@@ -359,5 +360,3 @@ MAINTENANCE_MODE_STATE_FILE_PATH = os.path.join(BASE_DIR, 'maintenance_mode_stat
 # The +33 prefix for France is therefore optional, but it might be mandatory to add a prefix for 
 # other countries. This does not change anything for translations.
 PHONENUMBER_DEFAULT_REGION = "FR"
-
-TINYMCE_DEFAULT_CONFIG = { "promotion": False }
