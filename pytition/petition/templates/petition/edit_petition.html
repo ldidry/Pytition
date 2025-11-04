@@ -160,11 +160,9 @@
   <div class="form-group row">
     <label for="id_twitter_description" class="col-sm-12 col-md-3 col-lg-2 col-form-label">{% trans "Twitter description" %}</label>
         <div class="col-sm-12 col-md-9 col-lg-10">
-            <textarea type="text" name="twitter_description" maxlength="200" class="is-valid form-control" id="id_twitter_description"
-             {% if petition.twitter_description %}value="{{ petition.twitter_description }}"{% endif %}>
-            </textarea>
+            <textarea type="text" name="twitter_description" maxlength="200" class="is-valid form-control" id="id_twitter_description">{% if petition.twitter_description|trim %}{{ petition.twitter_description|trim }}{% endif %}</textarea>
         </div>
-  </div>
+    </div>
   <div class="form-group row">
     <label for="id_org_twitter_handle" class="col-sm-12 col-md-3 col-lg-2 col-form-label">{% trans "Org twitter handle" %}</label>
         <div class="col-sm-12 col-md-9 col-lg-10">
