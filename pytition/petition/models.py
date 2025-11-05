@@ -553,6 +553,9 @@ class Petition(models.Model):
                 # This is a BUG!
                 raise ValueError(_("This petition is buggy. Sorry about that!"))
 
+    def get_absolute_url(self):
+        return self.url
+
     def save(self, *args, **kwargs):
         if (self.org is None and self.user is None):
             raise Exception("You need to provide a user or org as owner")
