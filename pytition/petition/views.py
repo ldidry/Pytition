@@ -56,7 +56,7 @@ from .helpers import sanitize_html
 from .helpers import remove_user_moderated
 from .spam_management.anti_bot_tests.check_signature_number import check_signature_number, check_signature_variation, check_unconfirmed_signatures, check_creation_signatures
 from .spam_management.anti_bot_tests.check_petition_number import check_petition_number_day, check_mon_petition_number, check_user_signature_number
-from .spam_management.detector import is_spam
+from .spam_management.detector import check_for_spam
 
 #------------------------------------ Views -----------------------------------
 
@@ -1156,9 +1156,9 @@ class PetitionCreationWizard(SessionWizardView):
                 #FIXME I think new here is better than create
                 petition = Petition.objects.create(title=title, text=message, org=org, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
                 
-                # is_spam function from detector launches all the other detectors to detect if a petition is spam
+                # check_for_spam function from detector launches all the other detectors to detect if a petition is spam
                 # it does moderation actions
-                is_spam(petition, pytitionuser)
+                check_for_spam(petition, pytitionuser)
                 
                 if use_template:
                     template = PetitionTemplate.objects.get(pk=template_id)
@@ -1188,9 +1188,9 @@ class PetitionCreationWizard(SessionWizardView):
             
             petition = Petition.objects.create(title=title, text=message, user=pytitionuser, ipaddr=get_client_ip(self.request), user_agent=self.request.META['HTTP_USER_AGENT'])
 
-            # is_spam function from detector launches all the other detectors to detect if a petition is spam
+            # check_for_spam function from detector launches all the other detectors to detect if a petition is spam
             # it does moderation actions
-            is_spam(petition, pytitionuser)
+            check_for_spam(petition, pytitionuser)
            
             if use_template:
                 template = PetitionTemplate.objects.get(pk=template_id)
@@ -1392,9 +1392,9 @@ def edit_petition(request, petition_id):
                 petition.sign_form_footer = content_form.cleaned_data['sign_form_footer']
                 petition.save()
 
-                # is_spam function from detector launches all the other detectors to detect if a petition is spam
+                # check_for_spam function from detector launches all the other detectors to detect if a petition is spam
                 # it does moderation actions
-                is_spam(petition, pytitionuser)
+                check_for_spam(petition, pytitionuser)
 
         else:
             content_form = ContentFormPetition({f: getattr(petition, f) for f in ContentFormPetition.base_fields})
