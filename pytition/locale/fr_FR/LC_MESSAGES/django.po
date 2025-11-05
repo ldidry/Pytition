@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Pytition\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-04 05:17-0600\n"
+"POT-Creation-Date: 2025-11-05 11:58-0600\n"
 "PO-Revision-Date: 2025-11-04 16:23+0100\n"
 "Last-Translator: Fares Sellaouti <fares@rhone.pcf.fr>\n"
-"Language-Team: French (France) <https://weblate.framasoft.org/projects/pytition/"
-"pytitions/fr_FR/>\n"
+"Language-Team: French (France) <https://weblate.framasoft.org/projects/"
+"pytition/pytitions/fr_FR/>\n"
 "Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -996,17 +996,70 @@ msgstr "Cette organisation est surveillée avec une haute priorité: "
 msgid "This petition has been monitored with a strong priority: "
 msgstr "Cette pétition est surveillée avec une haute priorité: "
 
-#: pytition/petition/templates/admin/emails/moderation_email.html:13
-msgid "You have been moderated for this reason: "
-msgstr "Vous êtes modérés pour cette raison: "
+#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:10
+msgid "Hi,"
+msgstr "Salut,"
 
-#: pytition/petition/templates/admin/emails/moderation_email.html:15
-msgid "Your organization has been moderated: "
-msgstr "Votre organisation a été modérée: "
+#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:13
+#, python-format
+msgid ""
+"The petition from user <b>%(user)s</b> has been reported: <a "
+"href=\"%(petition_url)s\">%(petition_title)s</a>."
+msgstr ""
+"La pétition de l'utilisateur <b>%(user)s</b> a été signalée : <a "
+"href=\"%(petition_url)s\">%(petition_title)s</a>."
 
-#: pytition/petition/templates/admin/emails/moderation_email.html:17
-msgid "Your petition has been moderated: "
-msgstr "Votre pétition est modérée: "
+#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:18
+#, python-format
+msgid "The reason of the report is: <b>« %(reason)s »</b>."
+msgstr "La raison du signalement est : <b>« %(reason)s »</b>"
+
+#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:23
+#, python-format
+msgid ""
+"<a href=\"%(admin_moderation_url)s\">Access the admin moderation panel</a>."
+msgstr ""
+"<a href=\"%(admin_moderation_url)s\">Accéder au panneau de modération administrateur</a>."
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:11
+#, python-format
+msgid "Hello %(username)s,"
+msgstr "Bonjour %(username)s,"
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:16
+#, python-format
+msgid ""
+"Your account <b>%(username)s</b> has been moderated for the following "
+"reason: %(reason)s"
+msgstr ""
+"Votre compte <b>%(username)s</b> a été modéré pour la raison "
+"suivante: %(reason)s"
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:20
+#, python-format
+msgid ""
+"Your organization <b>%(element)s</b> has been moderated for the following "
+"reason: %(reason)s"
+msgstr ""
+"Votre organisation <b>%(element)s</b> a été modérée pour la raison "
+"suivante: %(reason)s"
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:24
+#, python-format
+msgid ""
+"Your petition <b>%(element)s</b> has been moderated for the following "
+"reason: %(reason)s"
+msgstr ""
+"Votre pétition <b>%(element)s</b> a été modérée pour la raison "
+"suivante: %(reason)s"
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:25
+msgid "It is no longer publicly available."
+msgstr "Elle n'est plus disponible publiquement."
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:26
+msgid "The moderation team has been notified and will act in due time."
+msgstr "L'équipe de modération a été notifiée et agira en temps voulu."
 
 #: pytition/petition/templates/admin/emails/monitoring_email.html:13
 msgid "You have been monitored with a strong priority for this reason: "
