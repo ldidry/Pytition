@@ -302,7 +302,7 @@ SIGNATURES_TOTAL_STRONG = 100000 # if a user or an organization has more than 10
 SIGNATURES_TOTAL_AVERAGE = 10000 # if a user or an organization has more than 10000 signatures in all their petitions, they are monitored with an average priority.
 SIGNATURES_TOTAL_LOW = 1000 # if a user or an organization has more than 1000 signatures in all their petitions, they are monitored with a low priority.
 
-MODERATION_EMAIL = "admin@test.fr" # moderation email
+MODERATION_EMAIL = os.getenv("ADMIN_MODERATION_EMAIL", "admin@test.fr") # moderation email
 
 REASONS = {
     "owner_petition_number": gettext_lazy("This owner has created too many petitions in one day."),
