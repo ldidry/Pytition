@@ -189,6 +189,13 @@ def moderate_element(modeladmin, request, queryset):
             for moderation in moderations:
                 moderation.delete()
 
+# Remove a report for a petition
+def ignore_report(modeladmin, request, queryset):
+    for element in queryset:
+        moderations = element.moderation.all()
+        for moderation in moderations:
+            moderation.delete()
+
 # Monitor selected elements
 def monitor_element(modeladmin, request, queryset):
     for element in queryset:
@@ -319,6 +326,7 @@ check_periodically.short_description = gettext_lazy("Switch between bot testing 
 moderate_element.short_description = gettext_lazy("Moderate selected elements")
 submit_spam.short_description = gettext_lazy("Submit spam")
 submit_ham.short_description = gettext_lazy("Submit ham")
+ignore_report.short_description = gettext_lazy("Ignore selected petition report")
 
 ### ModelAdmin classes ###
 
@@ -798,7 +806,7 @@ class PermissionAdmin(admin.ModelAdmin):
 @admin.register(ModeratedElement)
 class SpamMonitoringAdmin(admin.ModelAdmin):
 
-    actions = [unpublish_petition, publish_petition, moderate_element, delete_element, check_periodically, submit_ham, submit_spam, monitor_element]
+    actions = [unpublish_petition, publish_petition, ignore_report, moderate_element, delete_element, check_periodically, submit_ham, submit_spam, monitor_element]
     
     # annotate the queryset to get data from the users for the html page
     def annotate_users_with_status(self, users_queryset):
@@ -858,12 +866,12 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         for org in orgs_queryset:
             org.signature_num = org.get_total_signature_number()
             if org.moderated:
-                if org.moderation.last().reason == None:
+                if org.moderation.last() == None or org.moderation.last().reason == None:
                     org.mod_reason = gettext_lazy("not specified")
                 else:
                     org.mod_reason = org.moderation.last().reason.text
             elif org.monitored:
-                if org.monitoring.last().reason == None:
+                if org.monitoring.last() == None or org.monitoring.last().reason == None:
                     org.mon_reason = gettext_lazy("not specified")
                     org.priority = "not specified"
                 else:
@@ -1004,7 +1012,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         actions_mon_org = [gettext_lazy("demonitor organization"), gettext_lazy("moderate organization"), gettext_lazy("delete organization")]
         actions_mon_petition = [gettext_lazy("demonitor petition"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
         actions_mod_petitions = [gettext_lazy("demoderate petition"), gettext_lazy("delete petition"), gettext_lazy("switch check signatures at each signature"), gettext_lazy("submit petition as ham"), gettext_lazy("submit petition as spam")]
-        actions_rep_petitions = [gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("submit petition as spam")]
+        actions_rep_petitions = [gettext_lazy("ignore report"), gettext_lazy("moderate petition"), gettext_lazy("delete petition"), gettext_lazy("submit petition as spam")]
 
         queryset = self.model.objects.all()
         context = dict(
@@ -1091,7 +1099,10 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                         action_name = "monitor_element"
 
                     elif action_name == gettext_lazy("delete user") or action_name == gettext_lazy("delete organization") or action_name == gettext_lazy("delete petition"):
-                        action_name = "delete_element"  
+                        action_name = "delete_element"
+
+                    elif action_name == gettext_lazy("ignore report"):
+                        action_name = "ignore_report"
 
                     elif action_name == gettext_lazy("submit petition as ham"):
                         action_name = "submit_ham"
