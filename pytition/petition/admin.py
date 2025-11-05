@@ -29,21 +29,14 @@ from django.conf import settings
 from django.db.models import Q
 from django.contrib import messages
 
-from tinymce.widgets import TinyMCE
-
-from akismet import Akismet
+import akismet
 from bs4 import BeautifulSoup
 
 from .models import Signature, Petition, Organization, PytitionUser, PetitionTemplate, Permission, SlugModel, ModeratedElement, ModerationReason, Moderation
 from .views import send_confirmation_email
-from .helpers import send_moderation_mail, send_mail_to_moderation, send_mail_to_moderation_info
-
-### Akismet ###
-akismet = Akismet(settings.AKISMET_KEY, blog=settings.AKISMET_URL)
-
+from .helpers import send_moderation_mail, send_mail_to_moderation_info
 
 ### Admin actions ###
-
 
 # Submit a petition as HAM with Akismet if it is not down
 def submit_ham(modeladmin, request, queryset):
@@ -54,12 +47,15 @@ def submit_ham(modeladmin, request, queryset):
                 text_msg = soup.get_text(separator = " ")
                 clean_text_msg = ' '.join(text_msg.split())
 
-                akismet.submit_ham(petition.ipaddr, petition.user_agent, 
-                                    comment_type = "blog-post",
-                                    comment_author = petition.user.username,
-                                    comment_author_email = petition.user.user.email,
-                                    comment_content = petition.title + " " + clean_text_msg,
-                                    is_test = 1) #is_test to change in production
+                config = akismet.Config(key=settings.AKISMET_KEY, url=settings.AKISMET_URL)
+                with akismet.SyncClient(config=config) as akismet_client:
+                    akismet_client.submit_ham(petition.ipaddr,
+                                        user_agent = petition.user_agent,
+                                        comment_type = "blog-post",
+                                        comment_author = petition.user.username,
+                                        comment_author_email = petition.user.user.email,
+                                        comment_content = petition.title + " " + clean_text_msg,
+                                        is_test = 1 if settings.DEBUG else 0) #is_test to change in production
 
                 if petition.moderated:
                     petition.moderate(False)
@@ -83,12 +79,15 @@ def submit_spam(modeladmin, request, queryset):
                 text_msg = soup.get_text(separator = " ")
                 clean_text_msg = ' '.join(text_msg.split())
                 
-                akismet.submit_spam(petition.ipaddr, petition.user_agent, 
-                                    comment_type = "blog-post",
-                                    comment_author = petition.user.username,
-                                    comment_author_email = petition.user.user.email,
-                                    comment_content = petition.title + " " + clean_text_msg,
-                                    is_test = 1) #is_test to change in production
+                config = akismet.Config(key=settings.AKISMET_KEY, url=settings.AKISMET_URL)
+                with akismet.SyncClient(config=config) as akismet_client:
+                    akismet_client.submit_spam(petition.ipaddr,
+                                        user_agent = petition.user_agent,
+                                        comment_type = "blog-post",
+                                        comment_author = petition.user.username,
+                                        comment_author_email = petition.user.user.email,
+                                        comment_content = petition.title + " " + clean_text_msg,
+                                        is_test = 1 if settings.DEBUG else 0) #is_test to change in production
 
                 petition.moderate(True)
                 moderation_reason = ModerationReason.objects.create(msg="This petition is inappropriate.", visible=True)

@@ -23,8 +23,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 ALLOWED_HOSTS = ['0.0.0.0', '127.0.0.1', 'localhost', '[::1]']
 
 # Akismet variables
-AKISMET_KEY = ""
-AKISMET_URL = "http://0.0.0.0:8000/petition/" # to change in production
+AKISMET_KEY = os.getenv("AKISMET_API_KEY", "")
+AKISMET_URL = os.getenv("AKISMET_SITE_URL", "")
 
 # Disable automatic moderation if Akismet returns 2
 # Useful if the admin notices a lot of false positives
