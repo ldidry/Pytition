@@ -684,16 +684,12 @@ msgid "Save & Configure"
 msgstr "Sauvegarder et configurer"
 
 #: pytition/petition/forms.py:100
-#, fuzzy
-#| msgid "New template"
 msgid "Use template"
-msgstr "Nouveau gabarit de pétition"
+msgstr "Utiliser un gabarit"
 
 #: pytition/petition/forms.py:101
-#, fuzzy
-#| msgid "Template name"
 msgid "Template id"
-msgstr "Nom du gabarit"
+msgstr "ID du gabarit"
 
 #: pytition/petition/forms.py:108 pytition/petition/forms.py:118
 msgid "Allow paper signatures"
@@ -1433,10 +1429,8 @@ msgid "No moderated petitions."
 msgstr "Aucune pétition modérée."
 
 #: pytition/petition/templates/admin/spam_page.html:462
-#, fuzzy
-#| msgid "Restore petition"
 msgid "Reported petitions"
-msgstr "Restaurer la pétition"
+msgstr "Pétitions signalées"
 
 #: pytition/petition/templates/admin/spam_page.html:466
 msgid ""
@@ -1459,28 +1453,20 @@ msgstr ""
 "            "
 
 #: pytition/petition/templates/admin/spam_page.html:508
-#, fuzzy
-#| msgid "Beginning of the petition content"
 msgid "Beginning of content"
-msgstr "Début du contenu de la pétition"
+msgstr "Début du contenu"
 
 #: pytition/petition/templates/admin/spam_page.html:509
-#, fuzzy
-#| msgid "Number of members"
 msgid "Number of reports"
-msgstr "Nombre de membres"
+msgstr "Nombre de signalements"
 
 #: pytition/petition/templates/admin/spam_page.html:510
-#, fuzzy
-#| msgid "Monitoring reason"
 msgid "Last reporting reason"
-msgstr "Raison de la surveillance"
+msgstr "Dernière raison de la surveillance"
 
 #: pytition/petition/templates/admin/spam_page.html:530
-#, fuzzy
-#| msgid "No moderated petitions."
 msgid "No reported petitions."
-msgstr "Aucune pétition modérée."
+msgstr "Aucune pétition signalée."
 
 #: pytition/petition/templates/admin/spam_page.html:540
 msgid "Monitored organizations"
@@ -1632,22 +1618,16 @@ msgid ""
 msgstr ""
 
 #: pytition/petition/templates/admin/spam_page.html:751
-#, fuzzy
-#| msgid "Moderation and monitoring"
 msgid "0: no spam, no moderation or monitoring."
-msgstr "Modération et surveillance"
+msgstr "0 : pas de spam, pas de modération ou de surveillance"
 
 #: pytition/petition/templates/admin/spam_page.html:752
-#, fuzzy
-#| msgid "Strong monitoring"
 msgid "1: possible spam, strong monitoring."
-msgstr "Haute surveillance"
+msgstr "1 : spam possible, haute surveillance."
 
 #: pytition/petition/templates/admin/spam_page.html:753
-#, fuzzy
-#| msgid "Manual moderation."
 msgid "2: spam, moderation."
-msgstr "Modération manuelle."
+msgstr "2 : spam, modération."
 
 #: pytition/petition/templates/admin/spam_page.html:757
 msgid ""
