@@ -57,7 +57,7 @@ nav.navbar {
   padding-right: 2rem;
 }
 
-.text-primary {
+.text-primary, .petition-details > div > h1 {
   color: rgb(114, 87, 148) !important;
 }
 
@@ -447,7 +447,7 @@ a.navbar-brand {
         font-size: 1.75rem;
       }
 
-      #counter .counter-stats {
+      .counter-stats {
         display: flex;
         justify-content: space-between;
         margin-bottom: 2rem;
@@ -578,4 +578,12 @@ a.navbar-brand {
       }
     }
   }
+}
+
+.violet {
+  color: #725794;
+}
+
+.orange {
+  color: #cc4e13;
 }
