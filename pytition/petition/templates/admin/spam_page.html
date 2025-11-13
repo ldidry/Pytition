@@ -347,7 +347,7 @@
             {% for petition in mon_petitions %}
             <tr {%if petition.color%}style="background-color: {{petition.color}};"{%endif%}>
                 <td><input type="checkbox" name="selected_mon_petition" value= "{{petition.pk}}" form="action_mon_petition"></td>
-                <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type %}">{{petition}}</a></td>
+                <td><a href="{% url 'admin:custom_petition_detail' petition.id petition.owner.id petition.owner_type %}">{{petition}}</a></td>
                 <td>{{petition.owner_type}}</td>
                 {%if petition.owner_type == 'user'%}
                     <td><a href="{% url 'admin:custom_user_detail' petition.owner.id %}">{{petition.owner}}</a></td>
@@ -433,7 +433,7 @@
                 {% for petition in mod_petitions %}
                 <tr id="{{petition.pk}}">
                     <td><input type="checkbox" name="selected_petition" value= "{{petition.pk}}" form="action_mod_petition"></td>
-                    <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type%}">{{petition}}</a></td>
+                    <td><a href="{% url 'admin:custom_petition_detail' petition.id petition.owner.id petition.owner_type%}">{{petition}}</a></td>
                     <td>{{petition.owner_type}}</td>
                     {%if petition.owner_type == 'user'%}
                         <td><a href="{% url 'admin:custom_user_detail' petition.owner.id %}">{{petition.owner}}</a></td>
@@ -514,7 +514,7 @@
                 {% for petition in rep_petitions %}
                 <tr id="{{petition.pk}}">
                     <td><input type="checkbox" name="selected_rep_petition" value= "{{petition.pk}}" form="action_rep_petition"></td>
-                    <td><a href="{% url 'admin:custom_petition_detail' petition petition.owner.id petition.owner_type%}">{{petition.title}}</a></td>
+                    <td><a href="{% url 'admin:custom_petition_detail' petition.id petition.owner.id petition.owner_type%}">{{petition.title}}</a></td>
                     <td>{{petition.owner_type}}</td>
                     {%if petition.owner_type == 'user'%}
                         <td><a href="{% url 'admin:custom_user_detail' petition.owner.id %}">{{petition.owner}}</a></td>

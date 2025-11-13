@@ -997,7 +997,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
     def get_urls(self):
         urls = super().get_urls()
         my_urls = [path("my_view/", self.admin_site.admin_view(self.my_view), name = 'moderatedelement_my_view'),
-                   path('custom-petition/<str:petition>/<owner>/<str:owner_type>/', self.admin_site.admin_view(self.custom_petition_detail), name='custom_petition_detail'),
+                   path('custom-petition/<int:petition_id>/<owner>/<str:owner_type>/', self.admin_site.admin_view(self.custom_petition_detail), name='custom_petition_detail'),
                    path('custom-user/<str:user>/', self.admin_site.admin_view(self.custom_user_detail), name='custom_user_detail'),
                    path('custom-org/<str:orga>/', self.admin_site.admin_view(self.custom_org_detail), name='custom_org_detail'),]
         return my_urls + urls
@@ -1211,16 +1211,16 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
         return TemplateResponse(request, "admin/spam_page.html", context)
 
     # custom view to display petition detail when clicking on a petition in the spam monitoring page
-    def custom_petition_detail(self, request, petition, owner, owner_type):
+    def custom_petition_detail(self, request, petition_id, owner, owner_type):
         actions  = self.get_actions(request)
         mod_reason = None
         mon_reason = None
 
         # We get the petition associated to the right owner to avoid errors when fetching a petition
         if owner_type == "org":
-            petition = Petition.objects.get(title=petition, org=owner)
+            petition = Petition.objects.get(id=petition_id, org=owner)
         elif owner_type == "user":
-            petition = Petition.objects.get(title=petition, user=owner)
+            petition = Petition.objects.get(id=petition_id, user=owner)
         
         # Get the clean text of the petition to display it
         soup = BeautifulSoup(petition.text, "html.parser")
