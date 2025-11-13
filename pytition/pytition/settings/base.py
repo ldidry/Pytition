@@ -347,6 +347,9 @@ DISABLE_USER_PETITION = False
 #:| If set to True, users won't be able to set a newsletter on their petitions
 DISABLE_NEWSLETTER = False
 
+#:| If set to True, users won't be able to set paper signatures on their petitions
+DISABLE_PAPER_SIGNATURES = os.getenv("DISABLE_PAPER_SIGNATURES", False) == "True"
+
 #:| If set to True, regular users won't be able to create new organizations.
 RESTRICT_ORG_CREATION = False
 

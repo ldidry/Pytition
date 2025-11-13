@@ -715,7 +715,8 @@ def edit_template(request, template_id):
             submitted_ctx['content_form_submitted'] = True
             if content_form.is_valid():
                 template.target = content_form.cleaned_data['target']
-                template.paper_signatures = content_form.cleaned_data['paper_signatures']
+                if not settings.DISABLE_PAPER_SIGNATURES:
+                    template.paper_signatures = content_form.cleaned_data['paper_signatures']
                 template.name = content_form.cleaned_data['name']
                 template.text = content_form.cleaned_data['text']
                 template.side_text = content_form.cleaned_data['side_text']
@@ -1383,8 +1384,9 @@ def edit_petition(request, petition_id):
                 petition.show_publication_date = content_form.cleaned_data['show_publication_date']
                 petition.title = content_form.cleaned_data['title']
                 petition.target = content_form.cleaned_data['target']
-                petition.paper_signatures_enabled = content_form.cleaned_data['paper_signatures_enabled']
-                petition.paper_signatures = content_form.cleaned_data['paper_signatures']
+                if not settings.DISABLE_PAPER_SIGNATURES:
+                    petition.paper_signatures_enabled = content_form.cleaned_data['paper_signatures_enabled']
+                    petition.paper_signatures = content_form.cleaned_data['paper_signatures']
                 petition.text = content_form.cleaned_data['text']
                 petition.side_text = content_form.cleaned_data['side_text']
                 petition.footer_text = content_form.cleaned_data['footer_text']
