@@ -124,7 +124,7 @@ class ContentFormPetition(ContentFormGeneric):
         paper_signatures_enabled = SwitchField(required=False, label=_("Allow paper signatures"), help_text=_("Paper signatures will appear below after you click on save"))
         paper_signatures = forms.IntegerField(required=False, label=_("Paper signatures"))
 
-    publication_date = forms.DateField(required=False)
+    publication_date = forms.DateField(required=False, widget=forms.DateInput(attrs={'type': 'date'}))
     show_publication_date = SwitchField(required=False, label=_("Show publication date"))
 
     field_order = ('title', 'target', 'publication_date', 'show_publication_date', 'paper_signatures_enabled', 'paper_signatures')
