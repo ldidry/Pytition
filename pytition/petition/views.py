@@ -50,7 +50,7 @@ from .forms import StyleForm, PetitionCreationStep1, PetitionCreationStep2, Peti
 from .forms import DeleteAccountForm, OrgCreationForm
 from .helpers import get_client_ip, get_session_user, petition_from_id
 from .helpers import check_petition_is_accessible
-from .helpers import send_confirmation_email, subscribe_to_newsletter, send_welcome_mail, send_moderation_mail, send_mail_to_moderation, send_mail_to_moderation_monitor, send_monitoring_mail, send_mail_to_moderation_info, send_mail_to_moderation_report
+from .helpers import send_confirmation_email, subscribe_to_newsletter, send_mail_to_moderation, send_mail_to_moderation_report
 from .helpers import get_update_form, petition_detail_meta
 from .helpers import sanitize_html
 from .helpers import remove_user_moderated

@@ -17,8 +17,8 @@ Four types of monitoring are defined:
 
 # Check number of petitions in 24h
 def check_petition_number_day(user, orga, request):
-    moderation_reason, created = ModerationReason.objects.get_or_create(msg="owner_petition_number")
-    monitoring_reason, created = MonitoringReason.objects.get_or_create(msg="owner_petition_number")
+    moderation_reason, _ = ModerationReason.objects.get_or_create(msg="owner_petition_number")
+    monitoring_reason, _ = MonitoringReason.objects.get_or_create(msg="owner_petition_number")
 
     # if tests are done on a user
     if orga == None:
@@ -57,7 +57,7 @@ def check_petition_number_day(user, orga, request):
             else:
                 user.monitor()
                 monitoring = Monitoring.objects.create(user=user, reason=monitoring_reason, priority="strong")
-                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, user.username, monitoring.reason.text, "user", "strong") 
+                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, user, monitoring.reason.text, "user", "strong") 
                 send_monitoring_mail(user.user.email, user.user.username, "user", user, monitoring.reason.text)
 
         # average monitoring
@@ -110,7 +110,7 @@ def check_petition_number_day(user, orga, request):
             else:
                 orga.monitor()
                 monitoring = Monitoring.objects.create(org=orga, reason=monitoring_reason, priority="strong")
-                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, user.user.username, monitoring.reason.text, "organization", "strong") 
+                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, user, monitoring.reason.text, "organization", "strong") 
                 send_monitoring_mail(user.user.email, user.user.username, "organization", orga, monitoring.reason.text)
 
         # average monitoring
@@ -209,7 +209,7 @@ def check_mon_petition_number(user, orga, request):
                     
                 moderation = Moderation.objects.create(org=orga, reason=moderation_reason)
                 send_mail_to_moderation(settings.MODERATION_EMAIL, orga, moderation.reason.text, "organization") 
-                send_moderation_mail(user.user.email, user.user.username, moderation.reason.text)
+                send_moderation_mail(user.user.email, user.user.username, moderation.reason.text,  "organization", orga)
                 messages.error(request, _("This organization has too many moderated or monitored petitions."))
         
         # strong monitoring
@@ -219,7 +219,7 @@ def check_mon_petition_number(user, orga, request):
             else:
                 orga.monitor()
                 monitoring = Monitoring.objects.create(org=orga, reason=monitoring_reason, priority="strong")
-                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, orga.name, monitoring.reason.text, "organization", "strong") 
+                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, orga, monitoring.reason.text, "organization", "strong")
                 send_monitoring_mail(user.user.email, user.user.username, "organization", orga, monitoring.reason.text)
 
         # average monitoring
@@ -274,7 +274,7 @@ def check_user_signature_number(user, orga, request):
             else:
                 user.monitor()
                 monitoring = Monitoring.objects.create(user=user, reason=monitoring_reason, priority="strong")
-                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, user, monitoring.reason.text, "user", "strong") 
+                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, user, monitoring.reason.text, "user", "strong")
                 send_monitoring_mail(user.user.email, user.user.username, "user", user, monitoring.reason.text)
 
         # average monitoring
@@ -324,7 +324,7 @@ def check_user_signature_number(user, orga, request):
             else:
                 orga.monitor()
                 monitoring = Monitoring.objects.create(org=orga, reason=monitoring_reason, priority="strong")
-                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, orga.name, monitoring.reason.text, "organization", "strong") 
+                send_mail_to_moderation_monitor(settings.MODERATION_EMAIL, orga, monitoring.reason.text, "organization", "strong")
                 send_monitoring_mail(user.user.email, user.user.username, "organization", orga, monitoring.reason.text)
 
         # average monitoring
