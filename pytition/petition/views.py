@@ -204,7 +204,13 @@ def detail(request, petition_id):
         response["Access-Control-Allow-Methods"] = "GET, OPTIONS"
         return response
     else:
-        return render(request, 'petition/petition_detail.html', ctx)
+        if petition.is_moderated and pytitionuser and pytitionuser.user.id == petition.user.user.id:
+            messages.error(request, _("This petition is moderated. You only see it because you are its creator"))
+            return render(request, 'petition/petition_detail.html', ctx)
+        elif not petition.is_moderated:
+            return render(request, 'petition/petition_detail.html', ctx)
+        else:
+            raise Http404(_("not found"))
 
 
 # /<int:petition_id>/confirm/<confirmation_hash>
@@ -651,8 +657,12 @@ def new_template(request, orgslugname=None):
         template_name = request.POST.get('template_name', '')
         if template_name != '':
             if orgslugname:
+                if orgslugname.moderated:
+                    return HttpResponseForbidden(_("This organisation is moderated, it cannot create new templates"))
                 template = PetitionTemplate(name=template_name, org=org)
             else:
+                if pytitionuser.moderated:
+                    return HttpResponseForbidden(_("You are moderated, you cannot create new templates"))
                 template = PetitionTemplate(name=template_name, user=pytitionuser)
             template.save()
             return redirect("edit_template", template.id)
@@ -1142,12 +1152,18 @@ class PetitionCreationWizard(SessionWizardView):
                 return redirect("user_dashboard")
                 #raise Http404(_("Organization does not exist"))
 
+            if org.moderated:
+                return HttpResponseForbidden(_("This organisation is moderated, it cannot create new petitions"))
+
             try:
                 permissions = Permission.objects.get(organization=org, user=pytitionuser)
             except Permission.DoesNotExist:
                 return redirect("org_dashboard", orgslugname)
 
             if pytitionuser in org.members.all() and permissions.can_create_petitions:
+
+                if pytitionuser.moderated:
+                    return HttpResponseForbidden(_("Your account is moderated, it cannot create new petitions"))
 
                 # Anti-bot tests for the organization
                 check_petition_number_day(pytitionuser, org, self.request)
@@ -1181,6 +1197,8 @@ class PetitionCreationWizard(SessionWizardView):
 
         # If a user creates the petition
         else:
+            if pytitionuser.moderated:
+                return HttpResponseForbidden(_("Your account is moderated, it cannot create new petitions"))
 
             # Anti-bots tests for the user
             check_petition_number_day(pytitionuser, None, self.request)
@@ -1813,6 +1831,8 @@ def org_create(request):
     ctx = {'user': user}
 
     if request.method == "POST":
+        if user.moderated:
+            return HttpResponseForbidden(_("Your account is moderated, it cannot create new organisations"))
         form = OrgCreationForm(request.POST)
         if form.is_valid():
             org = form.save()
@@ -1872,7 +1892,12 @@ def slug_show_petition(request, orgslugname=None, username=None, petitionname=No
         response["Access-Control-Allow-Methods"] = "GET, OPTIONS"
         return response
     else:
-        return render(request, "petition/petition_detail.html", ctx)
+        if petition.is_moderated and pytitionuser and pytitionuser.user.id == petition.user.user.id:
+            return render(request, 'petition/petition_detail.html', ctx)
+        elif not petition.is_moderated:
+            return render(request, 'petition/petition_detail.html', ctx)
+        else:
+            raise Http404(_("not found"))
 
 
 # /<int:petition_id>/add_new_slug

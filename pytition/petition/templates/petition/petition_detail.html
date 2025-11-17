@@ -166,7 +166,9 @@ dataLayer = [];
   <div>
     <h1>{{ petition.title|html_sanitize|striptags|safe }}</h1>
     {% if petition.is_moderated %}
-    <h2 class="text-danger">{% trans "This petition is moderated. You only see it because you are its creator" %}</h2>
+    <div class="alert alert-danger">
+      <p>{% trans "This petition is moderated. You only see it because you are its creator" %}</p>
+    </div>
     {% endif %}
   </div>
   <div class="row petition-wrapper">
