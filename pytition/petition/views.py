@@ -145,19 +145,14 @@ def show_sympa_subscribe_bloc(request, petition_id):
 # /search?q=QUERY
 # Show results of a search query
 def search(request):
-    q = request.GET.get('q', '')
+    q = request.GET.get('q', '').strip()
     if q != "":
         petitions = Petition.objects.filter(Q(title__icontains=q) | Q(text__icontains=q)).filter(published=True,
                                                                                                  moderated=False)[:15]
         petitions = remove_user_moderated(petitions)
         orgs = Organization.objects.filter(name__icontains=q)
     else:
-        petitions = Petition.objects.filter(published=True, moderated=False).order_by('-id')
-        petitions = remove_user_moderated(petitions)
-        paginator = Paginator(petitions, settings.PAGINATOR_COUNT)
-        page = request.GET.get('page')
-        petitions = paginator.get_page(page)
-        orgs = []
+        return redirect('/')
     return render(
         request, 'petition/search.html',
         {

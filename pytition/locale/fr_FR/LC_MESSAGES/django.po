@@ -790,16 +790,20 @@ msgstr "Confirmez votre signature à notre pétition"
 #: pytition/petition/helpers.py:122
 #, python-format
 msgid "Account created on %(site_name)s!"
-msgstr "Compte créé sur %(site_name)s"
+msgstr "Compte créé sur %(site_name)s !"
 
-#: pytition/petition/helpers.py:134 pytition/petition/helpers.py:156
-msgid "Moderation"
-msgstr "Modération"
+#: pytition/petition/helpers.py:134
+msgid "%(site_name)s: your petition has been moderated"
+msgstr "%(site_name)s : votre pétition a été modérée"
 
 #: pytition/petition/helpers.py:145
 #, python-format
 msgid "%(site_name)s: your petition has been monitered"
 msgstr "%(site_name)s : votre pétition a été mise sous surveillance"
+
+#: pytition/petition/helpers.py:156
+msgid "New petition moderated"
+msgstr "Nouvelle pétition modérée"
 
 #: pytition/petition/helpers.py:167
 msgid "New petition monitored"
@@ -808,6 +812,10 @@ msgstr "Nouvelle pétition sous surveillance"
 #: pytition/petition/helpers.py:178
 msgid "Information"
 msgstr "Information"
+
+#: pytition/petition/helpers.py:189
+msgid "New petition reported"
+msgstr "Nouvelle pétition signalée"
 
 #: pytition/petition/models.py:39 pytition/petition/models.py:122
 msgid "Default petition template"
@@ -2939,9 +2947,16 @@ msgstr ""
 "          "
 
 #: pytition/petition/templates/petition/search.html:10
-#, python-format
-msgid "Search results for %(q)s"
-msgstr "Résultats de recherche pour %(q)s"
+msgid "Search results for \"%(q)s\""
+msgstr "Résultats de recherche pour « %(q)s »"
+
+#: pytition/petition/templates/petition/search.html:36
+msgid "No results found"
+msgstr "Aucun résultat trouvé"
+
+#: pytition/petition/templates/petition/search.html:37
+msgid "Back to homepage"
+msgstr "Retourner à la page d'accueil"
 
 #: pytition/petition/templates/petition/signature_data.html:22
 msgid "Export <strong>ALL</strong> signatures as CSV"
@@ -3083,8 +3098,9 @@ msgstr "Vos pétitions supprimées"
 msgid ""
 "Your account is currently moderated. You can't create new petitions, "
 "organisations or templates."
-msgstr "Votre compte est actuellement modéré. Vous ne pouvez pas "
-"créer de nouvelles pétitions, organisations ou gabarits de pétition."
+msgstr ""
+"Votre compte est actuellement modéré. Vous ne pouvez pas créer de nouvelles "
+"pétitions, organisations ou gabarits de pétition."
 
 #: pytition/petition/templates/petition/user_dashboard.html:10
 msgid "Your petitions"
