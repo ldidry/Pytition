@@ -89,8 +89,12 @@ msgstr "Déclarer les pétitions sélectionnées comme spam"
 msgid "Submit ham"
 msgstr "Déclarer les pétitions sélectionnées comme ham"
 
-#: pytition/petition/admin.py:338 pytition/petition/models.py:121
-#: pytition/petition/models.py:656
+#: pytition/petition/admin.py:329
+msgid "Ignore selected petition report"
+msgstr "Ignorer les signalements de pétitions sélectionnés"
+
+#: pytition/petition/admin.py:345 pytition/petition/models.py:121
+#: pytition/petition/models.py:659
 #: pytition/petition/templates/admin/spam_page.html:589
 #: pytition/petition/templates/admin/spam_page.html:666
 msgid "Name"
@@ -784,16 +788,22 @@ msgid "Confirm your signature to our petition"
 msgstr "Confirmez votre signature à notre pétition"
 
 #: pytition/petition/helpers.py:122
-msgid "Account created !"
-msgstr "Compte créé !"
+#, python-format
+msgid "Account created on %(site_name)s!"
+msgstr "Compte créé sur %(site_name)s"
 
 #: pytition/petition/helpers.py:134 pytition/petition/helpers.py:156
 msgid "Moderation"
 msgstr "Modération"
 
-#: pytition/petition/helpers.py:145 pytition/petition/helpers.py:167
-msgid "Strong monitoring"
-msgstr "Haute surveillance"
+#: pytition/petition/helpers.py:145
+#, python-format
+msgid "%(site_name)s: your petition has been monitered"
+msgstr "%(site_name)s : votre pétition a été mise sous surveillance"
+
+#: pytition/petition/helpers.py:167
+msgid "New petition monitored"
+msgstr "Nouvelle pétition sous surveillance"
 
 #: pytition/petition/helpers.py:178
 msgid "Information"
@@ -972,19 +982,47 @@ msgstr "Annuler"
 msgid "Hello"
 msgstr "Bonjour"
 
-#: pytition/petition/templates/admin/emails/email_to_moderation.html:13
-msgid "This user has been moderated: "
-msgstr "Cet utilisateur est modéré: "
+#: pytition/petition/templates/admin/emails/email_to_moderation.html:7
+#, python-format
+msgid ""
+"This user has been moderated <a href=\"%(user_url)s\"><b>%(username)s</b></"
+"a>."
+msgstr ""
+"Cet utilisateur a été modéré <a href=\"%(user_url)s\"><b>%(username)s</b></"
+"a>."
 
-#: pytition/petition/templates/admin/emails/email_to_moderation.html:15
-msgid "This organization has been moderated: "
-msgstr "Cette organisation est modérée: "
+#: pytition/petition/templates/admin/emails/email_to_moderation.html:9
+#, python-format
+msgid ""
+"This organization has been moderated <a "
+"href=\"%(organization_url)s\"><b>%(organization_title)s</b></a>."
+msgstr ""
+"Cette organisation a été modérée <a "
+"href=\"%(organization_url)s\"><b>%(organization_title)s</b></a>."
 
-#: pytition/petition/templates/admin/emails/email_to_moderation.html:17
-msgid "This petition has been moderated: "
-msgstr "Cette pétition est modérée: "
+#: pytition/petition/templates/admin/emails/email_to_moderation.html:11
+#, python-format
+msgid ""
+"This petition has been moderated <a "
+"href=\"%(petition_url)s\"><b>%(petition_title)s</b></a>."
+msgstr ""
+"Cette pétition a été modérée <a "
+"href=\"%(petition_url)s\"><b>%(petition_title)s</b></a>."
+
+#: pytition/petition/templates/admin/emails/email_to_moderation.html:14
+msgid "The reason is: <b>%(reason)s</b>"
+msgstr "La raison est : <b>%(reason)s</b>"
 
 #: pytition/petition/templates/admin/emails/email_to_moderation_monitor.html:13
+#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:17
+#, python-format
+msgid ""
+"<a href=\"%(admin_moderation_url)s\">Access the admin moderation panel</a>."
+msgstr ""
+"<a href=\"%(admin_moderation_url)s\">Accéder au panneau de modération "
+"administrateur</a>."
+
+#: pytition/petition/templates/admin/emails/email_to_moderation_monitor.html:7
 msgid "This user has been monitored with a strong priority: "
 msgstr "Cet utilisateur est surveillé avec une haute priorité: "
 
@@ -992,9 +1030,22 @@ msgstr "Cet utilisateur est surveillé avec une haute priorité: "
 msgid "This organization has been monitored with a strong priority: "
 msgstr "Cette organisation est surveillée avec une haute priorité: "
 
-#: pytition/petition/templates/admin/emails/email_to_moderation_monitor.html:17
-msgid "This petition has been monitored with a strong priority: "
-msgstr "Cette pétition est surveillée avec une haute priorité: "
+#: pytition/petition/templates/admin/emails/email_to_moderation_monitor.html:11
+#, python-format
+msgid ""
+"The petition <a href=\"%(petition_url)s\"><b>%(petition_title)s</b></a> has "
+"been automatically detected as suspicious and is now monitored. The reason "
+"is: <b>%(reason)s</b>."
+msgstr ""
+"La pétition <a href=\"%(petition_url)s\"><b>%(petition_title)s</b></a> a été "
+"automatiquement détectée comme suspecte et est désormais surveillée. La "
+"raison est : <b>%(reason)s</b>."
+
+#: pytition/petition/templates/admin/emails/email_to_moderation_monitor.html:16
+#: pytition/petition/templates/admin/emails/moderation_email.html:22
+#: pytition/petition/templates/admin/emails/monitoring_email.html:22
+msgid "Have a nice day,"
+msgstr "Passez une bonne journée,"
 
 #: pytition/petition/templates/admin/emails/email_to_moderation_report.html:10
 msgid "Hi,"
@@ -1009,69 +1060,151 @@ msgstr ""
 "La pétition de l'utilisateur <b>%(user)s</b> a été signalée : <a "
 "href=\"%(petition_url)s\">%(petition_title)s</a>."
 
-#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:18
+#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:12
 #, python-format
 msgid "The reason of the report is: <b>« %(reason)s »</b>."
 msgstr "La raison du signalement est : <b>« %(reason)s »</b>"
 
-#: pytition/petition/templates/admin/emails/email_to_moderation_report.html:23
-#, python-format
-msgid ""
-"<a href=\"%(admin_moderation_url)s\">Access the admin moderation panel</a>."
-msgstr ""
-"<a href=\"%(admin_moderation_url)s\">Accéder au panneau de modération administrateur</a>."
-
-#: pytition/petition/templates/admin/emails/moderation_email.html:11
+#: pytition/petition/templates/admin/emails/moderation_email.html:5
+#: pytition/petition/templates/admin/emails/monitoring_email.html:4
 #, python-format
 msgid "Hello %(username)s,"
 msgstr "Bonjour %(username)s,"
 
-#: pytition/petition/templates/admin/emails/moderation_email.html:16
+#: pytition/petition/templates/admin/emails/moderation_email.html:9
 #, python-format
 msgid ""
 "Your account <b>%(username)s</b> has been moderated for the following "
-"reason: %(reason)s"
+"reason: <b>%(reason)s</b>"
 msgstr ""
-"Votre compte <b>%(username)s</b> a été modéré pour la raison "
-"suivante: %(reason)s"
+"Votre compte <b>%(username)s</b> a été modéré pour la raison suivante : "
+"<b>%(reason)s</b>"
 
-#: pytition/petition/templates/admin/emails/moderation_email.html:20
-#, python-format
+#: pytition/petition/templates/admin/emails/moderation_email.html:10
 msgid ""
-"Your organization <b>%(element)s</b> has been moderated for the following "
-"reason: %(reason)s"
+"Your petitions have been unpublished, and you can't create new petitions, "
+"organisations or templates."
 msgstr ""
-"Votre organisation <b>%(element)s</b> a été modérée pour la raison "
-"suivante: %(reason)s"
+"Vos pétitions ont été dépubliées, et vous ne pouvez pas créer de nouvelles "
+"pétitions, organisations ou gabarits de pétitions."
 
-#: pytition/petition/templates/admin/emails/moderation_email.html:24
-#, python-format
-msgid ""
-"Your petition <b>%(element)s</b> has been moderated for the following "
-"reason: %(reason)s"
-msgstr ""
-"Votre pétition <b>%(element)s</b> a été modérée pour la raison "
-"suivante: %(reason)s"
-
-#: pytition/petition/templates/admin/emails/moderation_email.html:25
-msgid "It is no longer publicly available."
-msgstr "Elle n'est plus disponible publiquement."
-
-#: pytition/petition/templates/admin/emails/moderation_email.html:26
+#: pytition/petition/templates/admin/emails/moderation_email.html:11
+#: pytition/petition/templates/admin/emails/moderation_email.html:15
+#: pytition/petition/templates/admin/emails/moderation_email.html:19
 msgid "The moderation team has been notified and will act in due time."
 msgstr "L'équipe de modération a été notifiée et agira en temps voulu."
 
-#: pytition/petition/templates/admin/emails/monitoring_email.html:13
+#: pytition/petition/templates/admin/emails/moderation_email.html:13
+#, python-format
+msgid ""
+"Your organization <b>%(element)s</b> has been moderated for the following "
+"reason: <b>%(reason)s</b>"
+msgstr ""
+"Votre organisation <b>%(element)s</b> a été modérée pour la raison "
+"suivante : <b>%(reason)s</b>"
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:14
+msgid ""
+"The organisation's petitions have been unpublished, and it cannot create new "
+"petitions or templates."
+msgstr ""
+"Les pétitions de l'organisation ont été dépubliées, et elle ne peut pas "
+"créer de nouvelles pétitions ou gabarits de pétition."
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:17
+#, python-format
+msgid ""
+"Your petition <b>%(element)s</b> has been moderated for the following "
+"reason: <b>%(reason)s</b>"
+msgstr ""
+"Votre pétition <b>%(element)s</b> a été modérée pour la raison suivante : "
+"<b>%(reason)s</b>"
+
+#: pytition/petition/templates/admin/emails/moderation_email.html:18
+msgid "It is no longer publicly available."
+msgstr "Elle n'est plus disponible publiquement."
+
+#: pytition/petition/templates/admin/emails/monitoring_email.html:7
 msgid "You have been monitored with a strong priority for this reason: "
 msgstr "Vous êtes surveillés avec une haute priorité pour cette raison: "
 
-#: pytition/petition/templates/admin/emails/monitoring_email.html:15
+#: pytition/petition/templates/admin/emails/monitoring_email.html:8
+#, python-format
+msgid ""
+"Your account <a href=\"%(profile_url)s\"><b>%(username)s</b></a> has been "
+"automatically detected as suspicious and is now monitored. The reason is: "
+"<b>%(reason)s</b>. This means it will be reviewed by our moderation team to "
+"make sure it is not violating our terms of service."
+msgstr ""
+"Votre compte <a href=\"%(profile_url)s\"><b>%(username)s</b></a> a été "
+"automatiquement détecté comme suspect et est désormais surveillé. La raison "
+"est : <b>%(reason)s</b>. Cela signifie qu'il sera examiné par notre équipe "
+"de modération afin de s'assurer qu'il ne viole pas nos conditions "
+"d'utilisation."
+
+#: pytition/petition/templates/admin/emails/monitoring_email.html:10
+msgid ""
+"You do not need to take any action at this time. Your petitions will remain "
+"published unless the situation changes or moderation action is taken by our "
+"team."
+msgstr ""
+"Vous n'avez aucune démarche à effectuer pour le moment. Vos pétitions "
+"resteront publiées sauf si la situation évolue ou si notre équipe décide "
+"d'effectuer des actions de modération."
+
+#: pytition/petition/templates/admin/emails/monitoring_email.html:12
 msgid "Your organization has been monitored with a strong priority: "
 msgstr "Votre organisation est surveillée avec une haute priorité: "
 
+#: pytition/petition/templates/admin/emails/monitoring_email.html:13
+#, python-format
+msgid ""
+"Your organisation <a "
+"href=\"%(organisation_url)s\"><b>%(organisation_title)s</b></a> has been "
+"automatically detected as suspicious and is now monitored. The reason is: "
+"<b>%(reason)s</b>. This means it will be reviewed by our moderation team to "
+"make sure it is not violating our terms of service."
+msgstr ""
+"Votre organisation <a "
+"href=\"%(organisation_url)s\"><b>%(organisation_title)s</b></a> a été "
+"automatiquement détectée comme suspecte et est désormais surveillée. La "
+"raison est : <b>%(reason)s</b>. Cela signifie qu'elle sera examinée par "
+"notre équipe de modération afin de s'assurer qu'elle ne viole pas nos "
+"conditions d'utilisation."
+
+#: pytition/petition/templates/admin/emails/monitoring_email.html:15
+msgid ""
+"You do not need to take any action at this time. The organisation's "
+"petitions will remain published unless the situation changes or moderation "
+"action is taken by our team."
+msgstr ""
+"Vous n'avez aucune démarche à effectuer pour le moment. Les pétitions de "
+"l'organisation resteront publiées sauf si la situation évolue ou si notre "
+"équipe décide d'effectuer des actions de modération."
+
 #: pytition/petition/templates/admin/emails/monitoring_email.html:17
-msgid "Your petition has been monitored with a strong priority: "
-msgstr "Votre pétition est surveillée avec une haute priorité: "
+#, python-format
+msgid ""
+"Your petition <a href=\"%(petition_url)s\"><b>%(petition_title)s</b></a> has "
+"been automatically detected as suspicious and is now monitored. The reason "
+"is: <b>%(reason)s</b>. This means it will be reviewed by our moderation team "
+"to make sure it is not violating our terms of service."
+msgstr ""
+"Votre pétition <a href=\"%(petition_url)s\"><b>%(petition_title)s</b></a> a "
+"été automatiquement détectée comme suspecte et est désormais surveillée. La "
+"raison est : <b>%(reason)s</b>. Cela signifie qu'elle sera examinée par "
+"notre équipe de modération afin de s'assurer qu'elle ne viole pas nos "
+"conditions d'utilisation."
+
+#: pytition/petition/templates/admin/emails/monitoring_email.html:19
+msgid ""
+"You do not need to take any action at this time. The petition will remain "
+"published unless the situation changes or moderation action is taken by our "
+"team."
+msgstr ""
+"Vous n'avez aucune démarche à effectuer pour le moment. La pétition restera "
+"publiée sauf si la situation évolue ou si notre équipe décide d'effectuer "
+"des actions de modération."
 
 #: pytition/petition/templates/admin/spam_org.html:13
 msgid "Organization detail: "
@@ -2251,19 +2384,29 @@ msgstr ""
 "Voulez-vous vraiment supprimer DÉFINITIVEMENT la pétition  '%(title)s'\n"
 "          "
 
-#: pytition/petition/templates/petition/confirmation_email.html:10
-msgid "Thank you"
-msgstr "Merci"
-
-#: pytition/petition/templates/petition/confirmation_email.html:12
+#: pytition/petition/templates/petition/confirmation_email.html:5
+#, python-format
 msgid ""
-"\n"
-"Now, in order to confirm your signature, you only need to click here :\n"
+"Thank you for signing the petition “<a "
+"href=\"%(petition_url)s\"><b>%(petition_title)s</b></a>”, %(firstname)s."
 msgstr ""
-"\n"
-"Pour confirmer votre signature, il vous reste simplement à cliquer ici : \n"
+"Merci d'avoir signé la pétition « <a "
+"href=\"%(petition_url)s\"><b>%(petition_title)s</b></a> », %(firstname)s."
 
-#: pytition/petition/templates/petition/confirmation_email.html:17
+#: pytition/petition/templates/petition/confirmation_email.html:7
+#, python-format
+msgid ""
+"Now, in order to <b>confirm your signature</b>, you only need to click here: "
+"<a href=\"%(confirmation_url)s\">%(confirmation_url)s</a>"
+msgstr ""
+"Maintenant, pour <b>confirmer votre signature</b>, il vous suffit de cliquer "
+"ici : <a href=\"%(confirmation_url)s\">%(confirmation_url)s</a>"
+
+#: pytition/petition/templates/petition/confirmation_email.html:9
+msgid "If this message is unsolicited, you can simply ignore it."
+msgstr "Si ce message n'est pas sollicité, vous pouvez simplement l'ignorer."
+
+#: pytition/petition/templates/petition/confirmation_email.html:11
 msgid "See you soon!"
 msgstr "À bientôt !"
 
@@ -2936,7 +3079,14 @@ msgstr "Votre profil public"
 msgid "Your deleted petitions"
 msgstr "Vos pétitions supprimées"
 
-#: pytition/petition/templates/petition/user_dashboard.html:4
+#: pytition/petition/templates/petition/user_dashboard.html:7
+msgid ""
+"Your account is currently moderated. You can't create new petitions, "
+"organisations or templates."
+msgstr "Votre compte est actuellement modéré. Vous ne pouvez pas "
+"créer de nouvelles pétitions, organisations ou gabarits de pétition."
+
+#: pytition/petition/templates/petition/user_dashboard.html:10
 msgid "Your petitions"
 msgstr "Vos pétitions"
 
@@ -3066,18 +3216,23 @@ msgstr ""
 "        Cet utilisateur n'a pas encore créé de pétition\n"
 "   "
 
-#: pytition/petition/templates/registration/confirmation_email.html:10
-msgid "Welcome"
-msgstr "Bienvenu-e"
+#: pytition/petition/templates/registration/confirmation_email.html:5
+#, python-format
+msgid "Welcome %(firstname)s!"
+msgstr "Bienvenue %(firstname)s,"
 
-#: pytition/petition/templates/registration/confirmation_email.html:12
+#: pytition/petition/templates/registration/confirmation_email.html:7
 #, python-format
 msgid ""
-"\n"
-"You successfully created your account ! Your login is %(username)s\n"
+"You successfully created your account! Your login is <b>%(username)s</b>."
 msgstr ""
-"\n"
-"Votre compte a été créé avec succès  ! Votre identifiant est %(username)s\n"
+"Votre compte a été créé avec succès ! Votre identifiant est <b>%(username)s</"
+"b>."
+
+#: pytition/petition/templates/registration/confirmation_email.html:9
+#, python-format
+msgid "Login to %(site_name)s"
+msgstr "Se connecter sur %(site_name)s"
 
 #: pytition/petition/templates/registration/login.html:8
 msgid "Please sign in"

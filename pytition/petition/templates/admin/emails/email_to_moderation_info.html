@@ -1,15 +1,7 @@
+{% extends "layouts/email.base.html" %}
 {% load i18n %}
-{% get_current_language as LANGUAGE_CODE %}
-<!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}">
-<head>
-    <meta charset="UTF-8">
-</head>
-<body>
-
-<h2>{% trans "Hello" %}</h2>
+{% block content %}
+<p>{% trans "Hello" %}</p>
 
 {{ info }}
-
-</body>
-</html>
+{% endblock %}
