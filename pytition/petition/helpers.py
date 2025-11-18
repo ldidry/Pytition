@@ -161,7 +161,7 @@ def send_mail_to_moderation(moderation_email, element, reason, owner_type):
 
 # Send mail to moderation about monitoring
 def send_mail_to_moderation_monitor(moderation_email, element, reason, owner_type, priority):
-    html_message = render_to_string("admin/emails/email_to_moderation_monitor.html", {'element': element, 'reason': reason, 'owner_type': owner_type, 'admin_moderation_url': settings.SITE_URL + reverse('admin:moderatedelement_my_view') + "#monitoredPetitions"})
+    html_message = render_to_string("admin/emails/email_to_moderation_monitor.html", {'element': element, 'reason': reason, 'owner_type': owner_type, 'site_url': settings.SITE_URL, 'admin_moderation_url': settings.SITE_URL + reverse('admin:moderatedelement_my_view') + "#monitoredPetitions"})
     message = strip_tags(html_message)
     with get_connection() as connection:
         msg = EmailMultiAlternatives(_("New petition monitored"),

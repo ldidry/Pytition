@@ -652,7 +652,11 @@ msgstr "Déclarer la pétition comme spam"
 msgid "demoderate petition"
 msgstr "Ne plus modérer la pétition"
 
-#: pytition/petition/forms.py:38
+#: pytition/petition/admin.py:1015 pytition/petition/admin.py:1104
+msgid "ignore report"
+msgstr "Ignorer le signalement"
+
+#: pytition/petition/forms.py:41
 msgid "First name *"
 msgstr "Prénom *"
 
@@ -2177,7 +2181,11 @@ msgstr "Nouvelle organisation"
 msgid "Settings"
 msgstr "Paramètres"
 
-#: pytition/petition/templates/layouts/nav-useractions.html:40
+#: pytition/petition/templates/layouts/nav-useractions.html:49
+msgid "Administration"
+msgstr "Administration"
+
+#: pytition/petition/templates/layouts/nav-useractions.html:54
 msgid "Logout"
 msgstr "Déconnexion"
 
