@@ -415,7 +415,7 @@ class Petition(models.Model):
 
     # Number of signatures yesterday. It is used in check_signature_number.py
     def get_day_before_signature_number(self):
-        today = timezone.now().date()
+        today = timezone.now()
         yesterday_start = today - timedelta(days=1)
         yesterday_end = today
         day_before_signature_count = Signature.objects.filter(
@@ -425,7 +425,7 @@ class Petition(models.Model):
     # Number of signatures this week, excluding today. It is used to check the variation in the number of signatures in check_signature_number.py
     def get_week_signature_number(self):
         week_signature_count = Signature.objects.filter(
-        petition=self, date__gte= timezone.now() - timedelta(weeks=1), date__lt = timezone.now().date()).count()
+        petition=self, date__gte=timezone.now() - timedelta(weeks=1), date__lt = timezone.now()).count()
         return week_signature_count
 
     # Number of signatures in the 24h after creation.

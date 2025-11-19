@@ -535,7 +535,7 @@ class PetitionAdmin(admin.ModelAdmin):
 
         # overload queryset and annotate it to compute signatures number
         queryset = super().get_queryset(request)
-        today = timezone.now().date()
+        today = timezone.now()
         yesterday_start = today - timedelta(days=1)
         yesterday_end = today
         queryset = queryset.annotate(
@@ -899,7 +899,7 @@ class SpamMonitoringAdmin(admin.ModelAdmin):
                     models.Q(signature__date__gte=timezone.now() - timedelta(days=1)))),
             yesterday_num_signatures = Count('signature',
                 filter=(
-                    models.Q(signature__date__gte=timezone.now().date() - timedelta(days=1), signature__date__lt=timezone.now().date()))),
+                    models.Q(signature__date__gte=timezone.now() - timedelta(days=1), signature__date__lt=timezone.now()))),
         )
 
         for petition in petitions_queryset:
