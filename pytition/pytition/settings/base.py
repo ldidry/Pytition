@@ -32,6 +32,8 @@ AKISMET_MODERATION_AUTO = True # decides if Akismet results trigger automatic mo
 
 # Key words that trigger monitoring
 FORBIDDEN_WORDS = ["viagra", "casino"]
+#:| If set to True, send mail to petition’s owner if petition is being monitored.
+SEND_MONITORING_MAIL_TO_USER = True
 
 SPAM_DETECTORS = [
     'petition.spam_management.detectors.keywords_detector.KeywordSpamDetector',

@@ -139,14 +139,15 @@ def send_moderation_mail(email, username, reason, element_type, element):
 
 # Send monitoring mail to user
 def send_monitoring_mail(email, username, element_type, element, reason):
-    html_message = render_to_string("admin/emails/monitoring_email.html", {'username': username, 'reason': reason, 'element_type': element_type, 'element': element, 'site_url': settings.SITE_URL})
-    message = strip_tags(html_message)
-    with get_connection() as connection:
-        msg = EmailMultiAlternatives(_("%(site_name)s: your petition has been monitered") % {'site_name': settings.SITE_NAME},
-                                     message, to=[email], connection=connection,
-                                     reply_to=[settings.DEFAULT_NOREPLY_MAIL])
-        msg.attach_alternative(html_message, "text/html")
-        msg.send(fail_silently=False)        
+    if settings.SEND_MONITORING_MAIL_TO_USER:
+        html_message = render_to_string("admin/emails/monitoring_email.html", {'username': username, 'reason': reason, 'element_type': element_type, 'element': element, 'site_url': settings.SITE_URL})
+        message = strip_tags(html_message)
+        with get_connection() as connection:
+            msg = EmailMultiAlternatives(_("%(site_name)s: your petition has been monitered") % {'site_name': settings.SITE_NAME},
+                                         message, to=[email], connection=connection,
+                                         reply_to=[settings.DEFAULT_NOREPLY_MAIL])
+            msg.attach_alternative(html_message, "text/html")
+            msg.send(fail_silently=False)
 
 # Send mail to moderation about moderation
 def send_mail_to_moderation(moderation_email, element, reason, owner_type):
